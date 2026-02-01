@@ -6,7 +6,7 @@ from fastapi.responses import HTMLResponse, RedirectResponse
 from fastapi.templating import Jinja2Templates
 from sqlalchemy.ext.asyncio import AsyncSession
 from ..database import get_db
-from ..models.enquiry import Enquiry
+from ..config import DATABASE_ENABLED
 
 router = APIRouter()
 templates = Jinja2Templates(directory="app/templates")
@@ -60,6 +60,12 @@ async def contact(request: Request):
     return templates.TemplateResponse("public/contact.html", {"request": request})
 
 
+@router.get("/marketing", response_class=HTMLResponse)
+async def marketing(request: Request):
+    """Digital Marketing services page"""
+    return templates.TemplateResponse("public/marketing.html", {"request": request})
+
+
 @router.post("/submit-enquiry")
 async def submit_enquiry(
     request: Request,
@@ -75,19 +81,27 @@ async def submit_enquiry(
     db: AsyncSession = Depends(get_db)
 ):
     """Handle enquiry form submission"""
-    enquiry = Enquiry(
-        full_name=full_name,
-        mobile=mobile,
-        email=email,
-        city=city,
-        state=state,
-        service_type=service_type,
-        investment_amount=investment_amount,
-        preferred_time=preferred_time,
-        message=message
-    )
-    db.add(enquiry)
-    await db.commit()
+    
+    # If database is enabled, save to database
+    if DATABASE_ENABLED and db is not None:
+        from ..models.enquiry import Enquiry
+        enquiry = Enquiry(
+            full_name=full_name,
+            mobile=mobile,
+            email=email,
+            city=city,
+            state=state,
+            service_type=service_type,
+            investment_amount=investment_amount,
+            preferred_time=preferred_time,
+            message=message
+        )
+        db.add(enquiry)
+        await db.commit()
+    else:
+        # In serverless mode without DB, just log the enquiry
+        # In production, you could send this to an external service (email, webhook, etc.)
+        print(f"📧 New Enquiry (serverless mode): {full_name} - {mobile} - {service_type}")
     
     # Return success page
     return templates.TemplateResponse("public/thank_you.html", {

@@ -7,14 +7,17 @@ from fastapi.templating import Jinja2Templates
 from contextlib import asynccontextmanager
 
 from .database import init_db
-from .routes import public, admin
+from .config import DATABASE_ENABLED
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     """Startup and shutdown events"""
-    # Initialize database tables
-    await init_db()
+    # Initialize database tables (skips if on Vercel without DB)
+    try:
+        await init_db()
+    except Exception as e:
+        print(f"⚠️  Database initialization skipped: {e}")
     yield
 
 
@@ -36,5 +39,10 @@ app.add_middleware(
 app.mount("/static", StaticFiles(directory="app/static"), name="static")
 
 # Include routers
+from .routes import public
 app.include_router(public.router)
-app.include_router(admin.router)
+
+# Only include admin routes if database is enabled
+if DATABASE_ENABLED:
+    from .routes import admin
+    app.include_router(admin.router)

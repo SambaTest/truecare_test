@@ -267,6 +267,40 @@ a:hover {
     cursor: pointer;
 }
 
+/* Marketing Nav Link - Special Styling */
+.nav-marketing {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: var(--radius-md) !important;
+    padding: 0.5rem 1rem !important;
+    font-weight: 600 !important;
+    transition: all var(--transition) !important;
+}
+
+.nav-marketing:hover {
+    background: linear-gradient(135deg, #764ba2 0%, #667eea 100%) !important;
+    transform: scale(1.05);
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+/* Marketing Navbar - Purple Theme */
+.marketing-navbar {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+/* Home Link in Marketing Page */
+.nav-home-link {
+    background: rgba(255, 255, 255, 0.15) !important;
+    border-radius: var(--radius-md) !important;
+    padding: 0.5rem 1rem !important;
+    font-weight: 500 !important;
+    transition: all var(--transition) !important;
+}
+
+.nav-home-link:hover {
+    background: rgba(255, 255, 255, 0.25) !important;
+    transform: scale(1.05);
+}
+
 /* ===== HERO SECTION ===== */
 .hero {
     background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 50%, var(--primary-light) 100%);
@@ -760,6 +794,15 @@ select.form-control {
 
 .footer-links a:hover {
     color: var(--gold);
+}
+
+.footer-links .marketing-link {
+    color: #a78bfa;
+    font-weight: 500;
+}
+
+.footer-links .marketing-link:hover {
+    color: #c4b5fd;
 }
 
 .footer-contact li {
