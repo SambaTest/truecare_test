@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+
+{% block title %}Contact Us | CrawlUp TrueCare{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<div class="page-header">
+    <div class="container">
+        <h1>Contact Us</h1>
+        <p>Get in touch with our team for personalized financial guidance</p>
+    </div>
+</div>
+
+<section class="section">
+    <div class="container">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; max-width: 1000px; margin: 0 auto;">
+            <!-- Contact Info -->
+            <div>
+                <h2 style="margin-bottom: 1.5rem;">Get In Touch</h2>
+                <p style="color: var(--gray-600); margin-bottom: 2rem;">Have questions about our financial services? Our
+                    team is here to help you make informed decisions.</p>
+
+                <div style="margin-bottom: 1.5rem;">
+                    <div style="display: flex; gap: 1rem; align-items: flex-start; margin-bottom: 1.5rem;">
+                        <div
+                            style="width: 50px; height: 50px; background: var(--gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.25rem; flex-shrink: 0;">
+                            📍</div>
+                        <div>
+                            <h4 style="margin-bottom: 0.25rem;">Address</h4>
+                            <p style="margin: 0; color: var(--gray-600);">CrawlUpTrueCare Financial
+                                Advisor<br>Andhra Pradesh
+                                & Telangana</p>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; gap: 1rem; align-items: flex-start; margin-bottom: 1.5rem;">
+                        <div
+                            style="width: 50px; height: 50px; background: var(--gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.25rem; flex-shrink: 0;">
+                            📞</div>
+                        <div>
+                            <h4 style="margin-bottom: 0.25rem;">Phone</h4>
+                            <p style="margin: 0; color: var(--gray-600);">+91 79979 93989</p>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; gap: 1rem; align-items: flex-start; margin-bottom: 1.5rem;">
+                        <div
+                            style="width: 50px; height: 50px; background: var(--gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.25rem; flex-shrink: 0;">
+                            ✉️</div>
+                        <div>
+                            <h4 style="margin-bottom: 0.25rem;">Email</h4>
+                            <p style="margin: 0; color: var(--gray-600);">crawlupdigital@gmail.com</p>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; gap: 1rem; align-items: flex-start;">
+                        <div
+                            style="width: 50px; height: 50px; background: var(--gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.25rem; flex-shrink: 0;">
+                            ⏰</div>
+                        <div>
+                            <h4 style="margin-bottom: 0.25rem;">Working Hours</h4>
+                            <p style="margin: 0; color: var(--gray-600);">Mon - Sat: 9:00 AM - 7:00 PM</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Form -->
+            <div class="card" style="padding: 2rem;">
+                <h3 style="margin-bottom: 1.5rem;">Send us a Message</h3>
+                <form action="/submit-enquiry" method="POST">
+                    <div class="form-group">
+                        <label class="form-label">Full Name *</label>
+                        <input type="text" class="form-control" name="full_name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Mobile Number *</label>
+                        <input type="tel" class="form-control" name="mobile" pattern="[6-9][0-9]{9}" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-control" name="email">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Service Type *</label>
+                        <select class="form-control" name="service_type" required>
+                            <option value="">Select Service</option>
+                            <option value="investment">Investment</option>
+                            <option value="savings">Savings</option>
+                            <option value="borrowing">Borrowing</option>
+                            <option value="property">Property</option>
+                            <option value="insurance">Insurance</option>
+                            <option value="land_house">Land / House</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Message</label>
+                        <textarea class="form-control" name="message" rows="4"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,169 @@
+{% extends "base.html" %}
+
+{% block title %}Property Investment | CrawlUp TrueCare{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<div class="page-header">
+    <div class="container">
+        <h1>Property Investment</h1>
+        <p>Commercial properties with guaranteed rental income in AP & Telangana</p>
+    </div>
+</div>
+
+<section class="section">
+    <div class="container">
+        <!-- Filter Section -->
+        <div
+            style="background: var(--white); padding: 1.5rem; border-radius: 12px; margin-bottom: 2rem; box-shadow: var(--shadow);">
+            <div
+                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; align-items: end;">
+                <div>
+                    <label class="form-label" style="font-size: 0.875rem;">Location</label>
+                    <select class="form-control">
+                        <option>All Locations</option>
+                        <option>Hyderabad</option>
+                        <option>Vijayawada</option>
+                        <option>Visakhapatnam</option>
+                        <option>Guntur</option>
+                        <option>Warangal</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="form-label" style="font-size: 0.875rem;">Budget</label>
+                    <select class="form-control">
+                        <option>All Budgets</option>
+                        <option>Below ₹25 Lakhs</option>
+                        <option>₹25L - 50 Lakhs</option>
+                        <option>₹50L - 1 Crore</option>
+                        <option>Above ₹1 Crore</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="form-label" style="font-size: 0.875rem;">Rental Income</label>
+                    <select class="form-control">
+                        <option>All Ranges</option>
+                        <option>₹10K - 25K/month</option>
+                        <option>₹25K - 50K/month</option>
+                        <option>₹50K - 1L/month</option>
+                        <option>Above ₹1L/month</option>
+                    </select>
+                </div>
+                <div>
+                    <button class="btn btn-primary" style="width: 100%;">Search</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="services-grid">
+            <!-- Commercial Shop -->
+            <div class="service-detail-card">
+                <div class="service-detail-header">
+                    <h3>🏪 Commercial Shops</h3>
+                </div>
+                <div class="service-detail-body">
+                    <p style="margin-bottom: 1.5rem;">Ready-to-rent commercial shops in prime locations with established
+                        tenant base.</p>
+
+                    <ul class="service-features">
+                        <li>
+                            <span class="check">✓</span>
+                            <span><strong>Investment:</strong> ₹15 Lakhs onwards</span>
+                        </li>
+                        <li>
+                            <span class="check">✓</span>
+                            <span><strong>Rental Yield:</strong> 4-6% per annum</span>
+                        </li>
+                        <li>
+                            <span class="check">✓</span>
+                            <span><strong>Locations:</strong> Hyderabad, Vijayawada, Vizag</span>
+                        </li>
+                        <li>
+                            <span class="check">✓</span>
+                            <span><strong>Size:</strong> 200 - 1000 sq.ft</span>
+                        </li>
+                        <li>
+                            <span class="check">✓</span>
+                            <span><strong>EMI Available:</strong> Up to 70% financing</span>
+                        </li>
+                    </ul>
+
+                    <button class="btn btn-primary" data-open-modal data-service="property">I'm Interested</button>
+                </div>
+            </div>
+
+            <!-- Office Spaces -->
+            <div class="service-detail-card">
+                <div class="service-detail-header">
+                    <h3>🏢 Office Spaces</h3>
+                </div>
+                <div class="service-detail-body">
+                    <p style="margin-bottom: 1.5rem;">Modern office spaces in IT corridors and business districts with
+                        long-term tenants.</p>
+
+                    <ul class="service-features">
+                        <li>
+                            <span class="check">✓</span>
+                            <span><strong>Investment:</strong> ₹30 Lakhs onwards</span>
+                        </li>
+                        <li>
+                            <span class="check">✓</span>
+                            <span><strong>Rental Yield:</strong> 5-8% per annum</span>
+                        </li>
+                        <li>
+                            <span class="check">✓</span>
+                            <span><strong>Lease Period:</strong> 3-9 years lock-in</span>
+                        </li>
+                        <li>
+                            <span class="check">✓</span>
+                            <span><strong>Size:</strong> 500 - 5000 sq.ft</span>
+                        </li>
+                        <li>
+                            <span class="check">✓</span>
+                            <span><strong>Annual Escalation:</strong> 5% built-in</span>
+                        </li>
+                    </ul>
+
+                    <button class="btn btn-primary" data-open-modal data-service="property">Get Details</button>
+                </div>
+            </div>
+
+            <!-- Warehouse/Godown -->
+            <div class="service-detail-card">
+                <div class="service-detail-header">
+                    <h3>🏭 Warehouse & Godowns</h3>
+                </div>
+                <div class="service-detail-body">
+                    <p style="margin-bottom: 1.5rem;">Industrial warehouses and storage spaces with high demand from
+                        e-commerce and logistics.</p>
+
+                    <ul class="service-features">
+                        <li>
+                            <span class="check">✓</span>
+                            <span><strong>Investment:</strong> ₹50 Lakhs onwards</span>
+                        </li>
+                        <li>
+                            <span class="check">✓</span>
+                            <span><strong>Rental Yield:</strong> 6-10% per annum</span>
+                        </li>
+                        <li>
+                            <span class="check">✓</span>
+                            <span><strong>Locations:</strong> Industrial zones, highways</span>
+                        </li>
+                        <li>
+                            <span class="check">✓</span>
+                            <span><strong>Size:</strong> 2000 - 50000 sq.ft</span>
+                        </li>
+                        <li>
+                            <span class="check">✓</span>
+                            <span><strong>Tenant Type:</strong> E-commerce, FMCG, Pharma</span>
+                        </li>
+                    </ul>
+
+                    <button class="btn btn-primary" data-open-modal data-service="property">Contact Me</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

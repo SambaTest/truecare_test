@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Admin Dashboard{% endblock %} | CrawlUp TrueCare</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <div class="logo">
+                <div class="logo-icon">CT</div>
+                <span class="logo-text">Admin Panel</span>
+            </div>
+
+            <ul class="admin-nav">
+                <li>
+                    <a href="/admin/dashboard" class="{% if request.url.path == '/admin/dashboard' %}active{% endif %}">
+                        📊 Dashboard
+                    </a>
+                </li>
+                <li>
+                    <a href="/admin/leads" class="{% if '/admin/leads' in request.url.path %}active{% endif %}">
+                        👥 Leads
+                    </a>
+                </li>
+                <li>
+                    <a href="/admin/earnings" class="{% if request.url.path == '/admin/earnings' %}active{% endif %}">
+                        💰 Earnings
+                    </a>
+                </li>
+                <li style="margin-top: auto; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1rem;">
+                    <a href="/" target="_blank">
+                        🌐 View Website
+                    </a>
+                </li>
+                <li>
+                    <a href="/admin/logout">
+                        🚪 Logout
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-content">
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+
+    <script src="/static/js/main.js"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+
+</html>

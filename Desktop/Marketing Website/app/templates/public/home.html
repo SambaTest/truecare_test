@@ -1,0 +1,232 @@
+{% extends "base.html" %}
+
+{% block title %}CrawlUp TrueCare | Expert Investment & Wealth Management{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero">
+    <div class="container">
+        <div class="hero-content">
+            <h1>Secure Your Future with <span>Smart Financial Planning</span></h1>
+            <p>Expert guidance for investments, savings, insurance, and property. Trusted by thousands across Andhra
+                Pradesh & Telangana.</p>
+
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <div class="stat-number">24+</div>
+                    <div class="stat-label">Years Experience</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">5000+</div>
+                    <div class="stat-label">Happy Clients</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">₹50Cr+</div>
+                    <div class="stat-label">Funds Managed</div>
+                </div>
+            </div>
+
+            <div class="hero-buttons">
+                <a href="#" class="btn btn-primary btn-lg" data-open-modal>Get Free Consultation</a>
+                <a href="#services" class="btn btn-secondary btn-lg">Our Services</a>
+            </div>
+        </div>
+
+        <div class="hero-image">
+            <img src="https://images.unsplash.com/photo-1560472355-536de3962603?w=500&h=400&fit=crop"
+                alt="Financial Advisory" style="width: 100%; max-width: 450px; border-radius: 16px;">
+        </div>
+    </div>
+</section>
+
+<!-- Services Section -->
+<section class="section" id="services">
+    <div class="container">
+        <div class="section-title">
+            <h2>Our Services</h2>
+            <p>Comprehensive financial solutions tailored to your needs</p>
+        </div>
+
+        <div class="services-grid">
+            <!-- Investment -->
+            <a href="/investment" class="card service-card">
+                <div class="card-body">
+                    <div class="icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+                        </svg>
+                    </div>
+                    <h3 class="card-title">Investment</h3>
+                    <p class="card-text">Grow your wealth with monthly interest or cumulative returns. Start with as low
+                        as ₹25,000.</p>
+                    <span class="btn btn-outline btn-sm">Learn More →</span>
+                </div>
+            </a>
+
+            <!-- Savings -->
+            <a href="/savings" class="card service-card">
+                <div class="card-body">
+                    <div class="icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path
+                                d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2V5z" />
+                            <path d="M2 9v1c0 1.1.9 2 2 2h1" />
+                        </svg>
+                    </div>
+                    <h3 class="card-title">Savings</h3>
+                    <p class="card-text">Chit funds & monthly savings plans for systematic wealth building and financial
+                        goals.</p>
+                    <span class="btn btn-outline btn-sm">Learn More →</span>
+                </div>
+            </a>
+
+            <!-- Borrowing -->
+            <a href="/borrowing" class="card service-card">
+                <div class="card-body">
+                    <div class="icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="2" y="4" width="20" height="16" rx="2" />
+                            <path d="M6 12h12M6 8h12M6 16h8" />
+                        </svg>
+                    </div>
+                    <h3 class="card-title">Borrowing</h3>
+                    <p class="card-text">Quick loans through chit funds or EMI-based borrowing for emergencies and
+                        business needs.</p>
+                    <span class="btn btn-outline btn-sm">Learn More →</span>
+                </div>
+            </a>
+
+            <!-- Property -->
+            <a href="/property" class="card service-card">
+                <div class="card-body">
+                    <div class="icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                            <polyline points="9 22 9 12 15 12 15 22" />
+                        </svg>
+                    </div>
+                    <h3 class="card-title">Property</h3>
+                    <p class="card-text">Commercial properties with monthly rental income. EMI options available.</p>
+                    <span class="btn btn-outline btn-sm">Learn More →</span>
+                </div>
+            </a>
+
+            <!-- Insurance -->
+            <a href="/insurance" class="card service-card">
+                <div class="card-body">
+                    <div class="icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                        </svg>
+                    </div>
+                    <h3 class="card-title">Insurance</h3>
+                    <p class="card-text">Life, health, vehicle & general insurance to protect you and your family.</p>
+                    <span class="btn btn-outline btn-sm">Learn More →</span>
+                </div>
+            </a>
+
+            <!-- Land & House -->
+            <a href="/land" class="card service-card">
+                <div class="card-body">
+                    <div class="icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                            <circle cx="12" cy="10" r="3" />
+                        </svg>
+                    </div>
+                    <h3 class="card-title">Land & House</h3>
+                    <p class="card-text">Buy, sell or invest in land and houses across AP & Telangana.</p>
+                    <span class="btn btn-outline btn-sm">Learn More →</span>
+                </div>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Experience Section -->
+<section class="section experience">
+    <div class="container">
+        <div>
+            <h2>Why Choose Us?</h2>
+            <p style="opacity: 0.9; margin-bottom: 2rem;">With 24+ years of trusted expertise in financial services</p>
+
+            <ul class="experience-list">
+                <li>
+                    <span class="check">✓</span>
+                    <span><strong>Expert Guidance</strong> - Personalized financial advice based on your goals</span>
+                </li>
+                <li>
+                    <span class="check">✓</span>
+                    <span><strong>Trusted Partners</strong> - Registered chit funds and licensed insurance
+                        companies</span>
+                </li>
+                <li>
+                    <span class="check">✓</span>
+                    <span><strong>Local Expertise</strong> - Deep knowledge of AP & Telangana markets</span>
+                </li>
+                <li>
+                    <span class="check">✓</span>
+                    <span><strong>Complete Support</strong> - From planning to execution, we're with you</span>
+                </li>
+            </ul>
+
+            <a href="#" class="btn btn-primary btn-lg" data-open-modal>Schedule a Consultation</a>
+        </div>
+
+        <div style="text-align: center;">
+            <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=450&h=350&fit=crop"
+                alt="Financial Expert" style="border-radius: 16px; max-width: 100%;">
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="section features">
+    <div class="container">
+        <div class="section-title">
+            <h2>How We Help You</h2>
+            <p>Simple process to achieve your financial goals</p>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-item">
+                <div class="feature-icon">📞</div>
+                <h4 class="feature-title">1. Connect</h4>
+                <p class="feature-text">Fill the enquiry form or call us for a free consultation</p>
+            </div>
+
+            <div class="feature-item">
+                <div class="feature-icon">📋</div>
+                <h4 class="feature-title">2. Plan</h4>
+                <p class="feature-text">We understand your needs and create a personalized plan</p>
+            </div>
+
+            <div class="feature-item">
+                <div class="feature-icon">💰</div>
+                <h4 class="feature-title">3. Invest</h4>
+                <p class="feature-text">Start your investment with expert guidance at every step</p>
+            </div>
+
+            <div class="feature-item">
+                <div class="feature-icon">📈</div>
+                <h4 class="feature-title">4. Grow</h4>
+                <p class="feature-text">Watch your wealth grow with regular updates and support</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="section"
+    style="background: linear-gradient(135deg, var(--gold-dark), var(--gold)); text-align: center;">
+    <div class="container">
+        <h2 style="color: var(--primary-dark); margin-bottom: 1rem;">Ready to Start Your Financial Journey?</h2>
+        <p
+            style="color: var(--primary-dark); opacity: 0.8; margin-bottom: 2rem; max-width: 600px; margin-left: auto; margin-right: auto;">
+            Get personalized advice from our experienced financial advisors. No obligations, completely free
+            consultation.</p>
+        <a href="#" class="btn" style="background: var(--primary-dark); color: var(--white);" data-open-modal>Get Free
+            Consultation</a>
+    </div>
+</section>
+{% endblock %}

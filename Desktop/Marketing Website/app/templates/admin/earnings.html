@@ -1,0 +1,123 @@
+{% extends "admin/base.html" %}
+
+{% block title %}Earnings{% endblock %}
+
+{% block content %}
+<div class="admin-header">
+    <h1>Earnings & Commission</h1>
+</div>
+
+<!-- Summary Cards -->
+<div class="stats-grid" style="margin-bottom: 2rem;">
+    <div class="stat-card">
+        <div class="stat-icon green">💰</div>
+        <div class="stat-info">
+            <h3>₹{{ "{:,.0f}".format(total) }}</h3>
+            <span class="stat-label">Total Earnings</span>
+        </div>
+    </div>
+
+    {% for source, amount in source_totals.items() %}
+    <div class="stat-card">
+        <div class="stat-icon blue">📊</div>
+        <div class="stat-info">
+            <h3>₹{{ "{:,.0f}".format(amount) }}</h3>
+            <span class="stat-label">{{ source | replace('_', ' ') | title }}</span>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<div style="display: grid; grid-template-columns: 2fr 1fr; gap: 2rem;">
+    <!-- Earnings Table -->
+    <div class="table-container">
+        <div class="table-header">
+            <h3>Earnings History</h3>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Source</th>
+                    <th>Client</th>
+                    <th>Amount</th>
+                    <th>Type</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for e in earnings %}
+                <tr>
+                    <td>{{ e.earned_date.strftime('%d %b %Y') }}</td>
+                    <td>
+                        <strong>{{ e.source_type | replace('_', ' ') | title }}</strong>
+                        {% if e.source_name %}
+                        <br><small style="color: var(--gray-500);">{{ e.source_name }}</small>
+                        {% endif %}
+                    </td>
+                    <td>{{ e.lead_name or '-' }}</td>
+                    <td><strong style="color: var(--success);">₹{{ "{:,.0f}".format(e.amount) }}</strong></td>
+                    <td>{{ e.commission_type or 'One-time' }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="5" style="text-align: center; padding: 2rem; color: var(--gray-500);">
+                        No earnings recorded yet
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Add Earning Form -->
+    <div class="lead-actions-card">
+        <div class="card-header">➕ Add Earning</div>
+        <div class="card-body">
+            <form action="/admin/earnings/add" method="POST">
+                <div class="form-group">
+                    <label class="form-label">Source Type *</label>
+                    <select name="source_type" class="form-control" required>
+                        <option value="investment">Investment</option>
+                        <option value="chit_fund">Chit Fund</option>
+                        <option value="insurance">Insurance</option>
+                        <option value="property">Property</option>
+                        <option value="loan">Loan</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Company/Agent Name</label>
+                    <input type="text" name="source_name" class="form-control" placeholder="Source name">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Client Name</label>
+                    <input type="text" name="lead_name" class="form-control" placeholder="Customer name">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Amount (₹) *</label>
+                    <input type="number" name="amount" class="form-control" placeholder="5000" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Commission Type</label>
+                    <select name="commission_type" class="form-control">
+                        <option value="one_time">One-time</option>
+                        <option value="recurring">Recurring</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Description</label>
+                    <textarea name="description" class="form-control" rows="2"
+                        placeholder="Additional details..."></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Add Earning</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

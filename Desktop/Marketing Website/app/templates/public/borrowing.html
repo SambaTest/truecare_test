@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+
+{% block title %}Borrowing & Loans | CrawlUp TrueCare{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<div class="page-header">
+    <div class="container">
+        <h1>Borrowing & Loans</h1>
+        <p>Quick and easy access to funds when you need them most</p>
+    </div>
+</div>
+
+<section class="section">
+    <div class="container">
+        <div class="services-grid">
+            <!-- Chit-Based Borrowing -->
+            <div class="service-detail-card">
+                <div class="service-detail-header">
+                    <h3>🏦 Chit-Based Borrowing</h3>
+                </div>
+                <div class="service-detail-body">
+                    <p style="margin-bottom: 1.5rem;">Access funds through chit fund bidding. Lower cost compared to
+                        personal loans with flexible repayment.</p>
+
+                    <ul class="service-features">
+                        <li>
+                            <span class="check">✓</span>
+                            <span><strong>Amount Range:</strong> ₹50,000 to ₹25,00,000</span>
+                        </li>
+                        <li>
+                            <span class="check">✓</span>
+                            <span><strong>Discount:</strong> 20-35% on chit value</span>
+                        </li>
+                        <li>
+                            <span class="check">✓</span>
+                            <span><strong>Repayment:</strong> Monthly installments</span>
+                        </li>
+                        <li>
+                            <span class="check">✓</span>
+                            <span><strong>No Collateral:</strong> For smaller amounts</span>
+                        </li>
+                        <li>
+                            <span class="check">✓</span>
+                            <span><strong>Quick Processing:</strong> 2-3 days</span>
+                        </li>
+                    </ul>
+
+                    <button class="btn btn-primary" data-open-modal data-service="borrowing">Apply Now</button>
+                </div>
+            </div>
+
+            <!-- Emergency Fund -->
+            <div class="service-detail-card">
+                <div class="service-detail-header">
+                    <h3>🚨 Emergency Fund</h3>
+                </div>
+                <div class="service-detail-body">
+                    <p style="margin-bottom: 1.5rem;">Quick access to funds for medical emergencies, urgent expenses, or
+                        unexpected situations.</p>
+
+                    <ul class="service-features">
+                        <li>
+                            <span class="check">✓</span>
+                            <span><strong>Amount:</strong> ₹10,000 to ₹5,00,000</span>
+                        </li>
+                        <li>
+                            <span class="check">✓</span>
+                            <span><strong>Disbursement:</strong> Within 24 hours</span>
+                        </li>
+                        <li>
+                            <span class="check">✓</span>
+                            <span><strong>Minimal Documentation:</strong> Fast approval</span>
+                        </li>
+                        <li>
+                            <span class="check">✓</span>
+                            <span><strong>Flexible Tenure:</strong> 3 to 24 months</span>
+                        </li>
+                        <li>
+                            <span class="check">✓</span>
+                            <span><strong>Interest:</strong> Competitive rates</span>
+                        </li>
+                    </ul>
+
+                    <button class="btn btn-primary" data-open-modal data-service="borrowing">Get Emergency Fund</button>
+                </div>
+            </div>
+
+            <!-- EMI-Based Borrowing -->
+            <div class="service-detail-card">
+                <div class="service-detail-header">
+                    <h3>💳 EMI-Based Loans</h3>
+                </div>
+                <div class="service-detail-body">
+                    <p style="margin-bottom: 1.5rem;">Structured EMI loans for business expansion, education, home
+                        improvements, or major purchases.</p>
+
+                    <ul class="service-features">
+                        <li>
+                            <span class="check">✓</span>
+                            <span><strong>Loan Amount:</strong> ₹1,00,000 to ₹50,00,000</span>
+                        </li>
+                        <li>
+                            <span class="check">✓</span>
+                            <span><strong>EMI Options:</strong> 12 to 84 months</span>
+                        </li>
+                        <li>
+                            <span class="check">✓</span>
+                            <span><strong>Interest Rate:</strong> Starting 10.5% p.a.</span>
+                        </li>
+                        <li>
+                            <span class="check">✓</span>
+                            <span><strong>Processing:</strong> 5-7 working days</span>
+                        </li>
+                        <li>
+                            <span class="check">✓</span>
+                            <span><strong>Pre-closure:</strong> Available after 12 EMIs</span>
+                        </li>
+                    </ul>
+
+                    <button class="btn btn-primary" data-open-modal data-service="borrowing">Check Eligibility</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- EMI Calculator Note -->
+        <div
+            style="margin-top: 3rem; text-align: center; background: var(--gray-50); padding: 2rem; border-radius: 12px;">
+            <h3 style="margin-bottom: 0.5rem;">Need Help Calculating EMI?</h3>
+            <p style="color: var(--gray-600); margin-bottom: 1rem;">Our advisors will help you understand the exact EMI
+                and total cost before you commit.</p>
+            <button class="btn btn-primary" data-open-modal data-service="borrowing">Talk to an Advisor</button>
+        </div>
+    </div>
+</section>
+{% endblock %}

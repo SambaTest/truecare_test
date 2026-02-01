@@ -1,0 +1,167 @@
+{% extends "base.html" %}
+
+{% block title %}Land & House | CrawlUp TrueCare{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<div class="page-header">
+    <div class="container">
+        <h1>Land & House Requirements</h1>
+        <p>Buy, sell or invest in land and properties across Andhra Pradesh & Telangana</p>
+    </div>
+</div>
+
+<section class="section">
+    <div class="container">
+        <!-- Location Tabs -->
+        <div style="display: flex; gap: 1rem; margin-bottom: 2rem; justify-content: center; flex-wrap: wrap;">
+            <button class="btn btn-primary" style="min-width: 180px;">📍 Andhra Pradesh</button>
+            <button class="btn btn-outline" style="min-width: 180px;">📍 Telangana</button>
+        </div>
+
+        <div class="services-grid">
+            <!-- Buy Property -->
+            <div class="service-detail-card">
+                <div class="service-detail-header" style="background: linear-gradient(135deg, #38a169, #48bb78);">
+                    <h3>🏠 Looking to Buy</h3>
+                </div>
+                <div class="service-detail-body">
+                    <p style="margin-bottom: 1.5rem;">Find your perfect land or house with our verified listings and
+                        expert guidance.</p>
+
+                    <ul class="service-features">
+                        <li>
+                            <span class="check">✓</span>
+                            <span><strong>Residential Plots:</strong> 100 sq.yards onwards</span>
+                        </li>
+                        <li>
+                            <span class="check">✓</span>
+                            <span><strong>Agricultural Land:</strong> 1 acre onwards</span>
+                        </li>
+                        <li>
+                            <span class="check">✓</span>
+                            <span><strong>Ready Houses:</strong> 2BHK to Villas</span>
+                        </li>
+                        <li>
+                            <span class="check">✓</span>
+                            <span><strong>Budget:</strong> ₹10 Lakhs to ₹5 Crore+</span>
+                        </li>
+                        <li>
+                            <span class="check">✓</span>
+                            <span><strong>Verification:</strong> Legal due diligence included</span>
+                        </li>
+                    </ul>
+
+                    <button class="btn btn-success" data-open-modal data-service="land_house"
+                        style="width: 100%;">Submit Requirement</button>
+                </div>
+            </div>
+
+            <!-- Sell Property -->
+            <div class="service-detail-card">
+                <div class="service-detail-header" style="background: linear-gradient(135deg, #dd6b20, #ed8936);">
+                    <h3>🏷️ Want to Sell</h3>
+                </div>
+                <div class="service-detail-body">
+                    <p style="margin-bottom: 1.5rem;">List your property with us for a quick sale at the best market
+                        price.</p>
+
+                    <ul class="service-features">
+                        <li>
+                            <span class="check">✓</span>
+                            <span><strong>Free Listing:</strong> No upfront charges</span>
+                        </li>
+                        <li>
+                            <span class="check">✓</span>
+                            <span><strong>Valuation:</strong> Expert property assessment</span>
+                        </li>
+                        <li>
+                            <span class="check">✓</span>
+                            <span><strong>Marketing:</strong> Wide buyer network</span>
+                        </li>
+                        <li>
+                            <span class="check">✓</span>
+                            <span><strong>Documentation:</strong> Complete legal support</span>
+                        </li>
+                        <li>
+                            <span class="check">✓</span>
+                            <span><strong>Commission:</strong> Only on successful sale</span>
+                        </li>
+                    </ul>
+
+                    <button class="btn" style="background: #dd6b20; color: white; width: 100%;" data-open-modal
+                        data-service="land_house">List Your Property</button>
+                </div>
+            </div>
+
+            <!-- Investment Purpose -->
+            <div class="service-detail-card">
+                <div class="service-detail-header" style="background: linear-gradient(135deg, #805ad5, #9f7aea);">
+                    <h3>📈 Investment Purpose</h3>
+                </div>
+                <div class="service-detail-body">
+                    <p style="margin-bottom: 1.5rem;">Strategic land investments for long-term appreciation and
+                        portfolio diversification.</p>
+
+                    <ul class="service-features">
+                        <li>
+                            <span class="check">✓</span>
+                            <span><strong>Growth Zones:</strong> Near upcoming projects</span>
+                        </li>
+                        <li>
+                            <span class="check">✓</span>
+                            <span><strong>ROI Potential:</strong> 15-30% annually</span>
+                        </li>
+                        <li>
+                            <span class="check">✓</span>
+                            <span><strong>Types:</strong> Farm land, plotting ventures</span>
+                        </li>
+                        <li>
+                            <span class="check">✓</span>
+                            <span><strong>Group Investments:</strong> Pool with others</span>
+                        </li>
+                        <li>
+                            <span class="check">✓</span>
+                            <span><strong>Exit Strategy:</strong> Planned appreciation</span>
+                        </li>
+                    </ul>
+
+                    <button class="btn" style="background: #805ad5; color: white; width: 100%;" data-open-modal
+                        data-service="land_house">Explore Opportunities</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Popular Locations -->
+        <div style="margin-top: 3rem;">
+            <h3 style="text-align: center; margin-bottom: 1.5rem;">Popular Locations</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem;">
+                <div class="card" style="padding: 1rem; text-align: center;">
+                    <strong>Hyderabad</strong>
+                    <p style="color: var(--gray-500); font-size: 0.875rem; margin: 0;">IT Corridor</p>
+                </div>
+                <div class="card" style="padding: 1rem; text-align: center;">
+                    <strong>Vijayawada</strong>
+                    <p style="color: var(--gray-500); font-size: 0.875rem; margin: 0;">Capital Region</p>
+                </div>
+                <div class="card" style="padding: 1rem; text-align: center;">
+                    <strong>Visakhapatnam</strong>
+                    <p style="color: var(--gray-500); font-size: 0.875rem; margin: 0;">Port City</p>
+                </div>
+                <div class="card" style="padding: 1rem; text-align: center;">
+                    <strong>Guntur</strong>
+                    <p style="color: var(--gray-500); font-size: 0.875rem; margin: 0;">Agricultural Hub</p>
+                </div>
+                <div class="card" style="padding: 1rem; text-align: center;">
+                    <strong>Warangal</strong>
+                    <p style="color: var(--gray-500); font-size: 0.875rem; margin: 0;">Heritage City</p>
+                </div>
+                <div class="card" style="padding: 1rem; text-align: center;">
+                    <strong>Tirupati</strong>
+                    <p style="color: var(--gray-500); font-size: 0.875rem; margin: 0;">Temple Town</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

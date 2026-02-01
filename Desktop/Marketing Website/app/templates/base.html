@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="CrawlUpTrueCare Financial Advisor - Professional financial services for investments, savings, borrowing, property, and insurance in Andhra Pradesh and Telangana.">
+    <title>{% block title %}CrawlUpTrueCare Financial Advisor{% endblock %}</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="/static/css/style.css?v=3.0">
+
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+    {% block navbar %}
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="/" class="navbar-brand">
+                <div class="logo">CT</div>
+                <div class="brand-text">
+                    <div class="brand-name">CrawlUpTrueCare</div>
+                    <div class="brand-tagline">24+ Years of Trust</div>
+                </div>
+            </a>
+
+            <button class="mobile-menu-btn" aria-label="Toggle menu">☰</button>
+
+            <ul class="navbar-nav">
+                <li><a href="/" class="{% if request.url.path == '/' %}active{% endif %}">Home</a></li>
+                <li><a href="/investment"
+                        class="{% if request.url.path == '/investment' %}active{% endif %}">Investment</a></li>
+                <li><a href="/savings" class="{% if request.url.path == '/savings' %}active{% endif %}">Savings</a></li>
+                <li><a href="/borrowing"
+                        class="{% if request.url.path == '/borrowing' %}active{% endif %}">Borrowing</a></li>
+                <li><a href="/property" class="{% if request.url.path == '/property' %}active{% endif %}">Property</a>
+                </li>
+                <li><a href="/insurance"
+                        class="{% if request.url.path == '/insurance' %}active{% endif %}">Insurance</a></li>
+                <li><a href="#" class="navbar-cta" data-open-modal>Enquire Now</a></li>
+            </ul>
+        </div>
+    </nav>
+    {% endblock %}
+
+    <!-- Main Content -->
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    {% block footer %}
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <div class="logo-icon">CT</div>
+                        <span style="color: white; font-weight: 600;">CrawlUpTrueCare</span>
+                    </div>
+                    <p>With over 24 years of experience in financial services, we help individuals and families achieve
+                        their financial goals through expert guidance and trusted solutions.</p>
+                </div>
+
+                <div>
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="/">Home</a></li>
+                        <li><a href="/investment">Investment</a></li>
+                        <li><a href="/savings">Savings</a></li>
+                        <li><a href="/borrowing">Borrowing</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4>Services</h4>
+                    <ul class="footer-links">
+                        <li><a href="/property">Property</a></li>
+                        <li><a href="/insurance">Insurance</a></li>
+                        <li><a href="/land">Land & House</a></li>
+                        <li><a href="/contact">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4>Contact Us</h4>
+                    <ul class="footer-links footer-contact">
+                        <li>📍 Andhra Pradesh & Telangana</li>
+                        <li>📞 +91 79979 93989</li>
+                        <li>✉️ crawlupdigital@gmail.com</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2024 CrawlUpTrueCare Financial Advisor. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    {% endblock %}
+
+    <!-- Enquiry Modal -->
+    <div class="modal-overlay" id="enquiryModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Request a Callback</h3>
+                <button class="modal-close" aria-label="Close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="enquiryForm" action="/submit-enquiry" method="POST">
+                    <div class="form-group">
+                        <label class="form-label" for="full_name">Full Name *</label>
+                        <input type="text" class="form-control" id="full_name" name="full_name"
+                            placeholder="Enter your full name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="mobile">Mobile Number *</label>
+                        <input type="tel" class="form-control" id="mobile" name="mobile"
+                            placeholder="Enter 10-digit mobile number" pattern="[6-9][0-9]{9}" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="email">Email</label>
+                        <input type="email" class="form-control" id="email" name="email" placeholder="Enter your email">
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group">
+                            <label class="form-label" for="city">City</label>
+                            <input type="text" class="form-control" id="city" name="city" placeholder="Your city">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="state">State</label>
+                            <select class="form-control" id="state" name="state">
+                                <option value="">Select State</option>
+                                <option value="Andhra Pradesh">Andhra Pradesh</option>
+                                <option value="Telangana">Telangana</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="service_type">Service Type *</label>
+                        <select class="form-control" id="service_type" name="service_type" required>
+                            <option value="">Select Service</option>
+                            <option value="investment">Investment</option>
+                            <option value="savings">Savings (Chit Funds)</option>
+                            <option value="borrowing">Borrowing / Loans</option>
+                            <option value="property">Property</option>
+                            <option value="insurance">Insurance</option>
+                            <option value="land_house">Land / House</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="investment_amount">Investment / Budget Amount</label>
+                        <select class="form-control" id="investment_amount" name="investment_amount">
+                            <option value="">Select Amount Range</option>
+                            <option value="Below 1 Lakh">Below ₹1 Lakh</option>
+                            <option value="1-5 Lakhs">₹1 - 5 Lakhs</option>
+                            <option value="5-10 Lakhs">₹5 - 10 Lakhs</option>
+                            <option value="10-25 Lakhs">₹10 - 25 Lakhs</option>
+                            <option value="25-50 Lakhs">₹25 - 50 Lakhs</option>
+                            <option value="Above 50 Lakhs">Above ₹50 Lakhs</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="preferred_time">Preferred Contact Time</label>
+                        <select class="form-control" id="preferred_time" name="preferred_time">
+                            <option value="">Select Time</option>
+                            <option value="Morning (9 AM - 12 PM)">Morning (9 AM - 12 PM)</option>
+                            <option value="Afternoon (12 PM - 4 PM)">Afternoon (12 PM - 4 PM)</option>
+                            <option value="Evening (4 PM - 7 PM)">Evening (4 PM - 7 PM)</option>
+                            <option value="Any Time">Any Time</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="message">Message</label>
+                        <textarea class="form-control" id="message" name="message"
+                            placeholder="Tell us more about your requirements..." rows="3"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label style="display: flex; align-items: flex-start; gap: 0.5rem; cursor: pointer;">
+                            <input type="checkbox" required style="margin-top: 4px;">
+                            <span style="font-size: 0.875rem; color: var(--gray-600);">I agree to be contacted regarding
+                                my enquiry and accept the privacy policy.</span>
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;">
+                        Submit Enquiry
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="/static/js/main.js"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login | CrawlUp TrueCare</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+    <div class="login-page">
+        <div class="login-card">
+            <div class="login-header">
+                <div class="logo-icon">CT</div>
+                <h2>Admin Dashboard</h2>
+                <p>CrawlUpTrueCare Financial Advisor</p>
+            </div>
+            <div class="login-body">
+                {% if error %}
+                <div class="login-error">{{ error }}</div>
+                {% endif %}
+
+                <form action="/admin/login" method="POST">
+                    <div class="form-group">
+                        <label class="form-label" for="username">Username</label>
+                        <input type="text" class="form-control" id="username" name="username"
+                            placeholder="Enter username" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="password">Password</label>
+                        <input type="password" class="form-control" id="password" name="password"
+                            placeholder="Enter password" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-lg">Login</button>
+                </form>
+
+                <p style="text-align: center; margin-top: 1.5rem; color: var(--gray-500); font-size: 0.875rem;">
+                    <a href="/" style="color: var(--primary);">← Back to Website</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,195 @@
+{% extends "admin/base.html" %}
+
+{% block title %}Lead Detail{% endblock %}
+
+{% block content %}
+<div class="admin-header">
+    <div>
+        <a href="/admin/leads" style="color: var(--primary); font-size: 0.875rem;">← Back to Leads</a>
+        <h1 style="margin-top: 0.5rem;">{{ lead.full_name }}</h1>
+    </div>
+    <a href="tel:{{ lead.mobile }}" class="btn btn-call">📞 Call Now</a>
+</div>
+
+<div class="lead-detail-grid">
+    <!-- Lead Info -->
+    <div>
+        <!-- Basic Info Card -->
+        <div class="lead-info-card" style="margin-bottom: 1.5rem;">
+            <div class="card-header">📋 Lead Information</div>
+            <div class="card-body">
+                <div class="info-row">
+                    <span class="info-label">Full Name</span>
+                    <span class="info-value">{{ lead.full_name }}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Mobile</span>
+                    <span class="info-value"><a href="tel:{{ lead.mobile }}">{{ lead.mobile }}</a></span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Email</span>
+                    <span class="info-value">{{ lead.email or '-' }}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">City</span>
+                    <span class="info-value">{{ lead.city or '-' }}, {{ lead.state or '' }}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Service Type</span>
+                    <span class="info-value"><strong>{{ lead.service_type | replace('_', ' ') | title }}</strong></span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Amount</span>
+                    <span class="info-value">{{ lead.investment_amount or '-' }}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Preferred Time</span>
+                    <span class="info-value">{{ lead.preferred_time or 'Any Time' }}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Message</span>
+                    <span class="info-value">{{ lead.message or 'No message' }}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Status</span>
+                    <span class="info-value"><span class="badge badge-{{ lead.status }}">{{ lead.status | replace('_', '
+                            ') | title }}</span></span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Received</span>
+                    <span class="info-value">{{ lead.created_at.strftime('%d %b %Y, %I:%M %p') }}</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Notes -->
+        {% if lead.notes %}
+        <div class="lead-info-card">
+            <div class="card-header">📝 Notes</div>
+            <div class="card-body">
+                <pre style="white-space: pre-wrap; font-family: inherit; margin: 0;">{{ lead.notes }}</pre>
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Follow-ups -->
+        {% if lead.follow_ups %}
+        <div class="lead-info-card" style="margin-top: 1.5rem;">
+            <div class="card-header">📅 Follow-ups</div>
+            <div class="card-body">
+                {% for fu in lead.follow_ups %}
+                <div style="padding: 0.75rem; background: var(--gray-50); border-radius: 8px; margin-bottom: 0.5rem;">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <strong>{{ fu.scheduled_date.strftime('%d %b %Y, %I:%M %p') }}</strong>
+                        {% if fu.completed %}
+                        <span class="badge badge-converted">Completed</span>
+                        {% else %}
+                        <span class="badge badge-new">Pending</span>
+                        {% endif %}
+                    </div>
+                    {% if fu.notes %}
+                    <p style="margin: 0.5rem 0 0; color: var(--gray-600);">{{ fu.notes }}</p>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Assignments -->
+        {% if lead.assignments %}
+        <div class="lead-info-card" style="margin-top: 1.5rem;">
+            <div class="card-header">👤 Assignments</div>
+            <div class="card-body">
+                {% for a in lead.assignments %}
+                <div style="padding: 0.75rem; background: var(--gray-50); border-radius: 8px; margin-bottom: 0.5rem;">
+                    <strong>{{ a.agent_name }}</strong> ({{ a.agent_type | replace('_', ' ') | title }})
+                    {% if a.agent_phone %}
+                    <br><a href="tel:{{ a.agent_phone }}">{{ a.agent_phone }}</a>
+                    {% endif %}
+                    <br><small style="color: var(--gray-500);">Assigned on {{ a.assigned_at.strftime('%d %b %Y')
+                        }}</small>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Actions -->
+    <div>
+        <!-- Update Status -->
+        <div class="lead-actions-card" style="margin-bottom: 1.5rem;">
+            <div class="card-header">📊 Update Status</div>
+            <div class="card-body">
+                <form action="/admin/leads/{{ lead.id }}/update-status" method="POST">
+                    <div class="form-group">
+                        <label class="form-label">Status</label>
+                        <select name="status" class="form-control">
+                            {% for s in statuses %}
+                            <option value="{{ s }}" {% if lead.status==s %}selected{% endif %}>{{ s | replace('_', ' ')
+                                | title }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Add Note</label>
+                        <textarea name="notes" class="form-control" rows="3"
+                            placeholder="Add a note about this update..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Update Status</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Add Follow-up -->
+        <div class="lead-actions-card" style="margin-bottom: 1.5rem;">
+            <div class="card-header">📅 Schedule Follow-up</div>
+            <div class="card-body">
+                <form action="/admin/leads/{{ lead.id }}/add-followup" method="POST">
+                    <div class="form-group">
+                        <label class="form-label">Date & Time</label>
+                        <input type="datetime-local" name="scheduled_date" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Reminder Note</label>
+                        <input type="text" name="notes" class="form-control" placeholder="What to discuss...">
+                    </div>
+                    <button type="submit" class="btn btn-outline" style="width: 100%;">Add Follow-up</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Assign Lead -->
+        <div class="lead-actions-card">
+            <div class="card-header">👤 Assign to Agent</div>
+            <div class="card-body">
+                <form action="/admin/leads/{{ lead.id }}/assign" method="POST">
+                    <div class="form-group">
+                        <label class="form-label">Agent Name</label>
+                        <input type="text" name="agent_name" class="form-control" placeholder="Agent name" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Agent Type</label>
+                        <select name="agent_type" class="form-control" required>
+                            <option value="chit_fund">Chit Fund Manager</option>
+                            <option value="insurance">Insurance Agent</option>
+                            <option value="property">Property Seller</option>
+                            <option value="investment">Investment Advisor</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Agent Phone</label>
+                        <input type="tel" name="agent_phone" class="form-control" placeholder="Phone number">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Notes</label>
+                        <input type="text" name="notes" class="form-control" placeholder="Assignment notes...">
+                    </div>
+                    <button type="submit" class="btn btn-outline" style="width: 100%;">Assign Lead</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

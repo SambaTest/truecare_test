@@ -1,0 +1,122 @@
+{% extends "admin/base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="admin-header">
+    <h1>Dashboard</h1>
+    <p style="color: var(--gray-500);">Welcome back, {{ admin.full_name or admin.username }}!</p>
+</div>
+
+<!-- Stats Grid -->
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-icon blue">👥</div>
+        <div class="stat-info">
+            <h3>{{ stats.total_leads }}</h3>
+            <span class="stat-label">Total Leads</span>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon gold">📥</div>
+        <div class="stat-info">
+            <h3>{{ stats.today_leads }}</h3>
+            <span class="stat-label">Today's Leads</span>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon green">✅</div>
+        <div class="stat-info">
+            <h3>{{ stats.converted_leads }}</h3>
+            <span class="stat-label">Converted</span>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon orange">📅</div>
+        <div class="stat-info">
+            <h3>{{ stats.pending_followups }}</h3>
+            <span class="stat-label">Pending Follow-ups</span>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon green">💰</div>
+        <div class="stat-info">
+            <h3>₹{{ "{:,.0f}".format(stats.total_earnings) }}</h3>
+            <span class="stat-label">Total Earnings</span>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Leads -->
+<div class="table-container">
+    <div class="table-header">
+        <h3>Recent Leads</h3>
+        <a href="/admin/leads" class="btn btn-outline btn-sm">View All →</a>
+    </div>
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Mobile</th>
+                <th>Service</th>
+                <th>City</th>
+                <th>Status</th>
+                <th>Date</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for lead in recent_leads %}
+            <tr>
+                <td><strong>{{ lead.full_name }}</strong></td>
+                <td>
+                    <a href="tel:{{ lead.mobile }}" class="btn btn-call btn-sm">📞 {{ lead.mobile }}</a>
+                </td>
+                <td>{{ lead.service_type | title }}</td>
+                <td>{{ lead.city or '-' }}</td>
+                <td><span class="badge badge-{{ lead.status }}">{{ lead.status | replace('_', ' ') | title }}</span>
+                </td>
+                <td>{{ lead.created_at.strftime('%d %b %Y') }}</td>
+                <td>
+                    <a href="/admin/leads/{{ lead.id }}" class="btn btn-outline btn-sm">View</a>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="7" style="text-align: center; padding: 2rem; color: var(--gray-500);">
+                    No leads yet. Enquiries will appear here.
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<!-- Quick Actions -->
+<div style="margin-top: 2rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem;">
+    <div class="card" style="padding: 1.5rem;">
+        <h4 style="margin-bottom: 0.5rem;">📊 Quick Stats</h4>
+        <p style="color: var(--gray-500); font-size: 0.875rem;">Conversion Rate:
+            {% if stats.total_leads > 0 %}
+            {{ ((stats.converted_leads / stats.total_leads) * 100) | round(1) }}%
+            {% else %}
+            0%
+            {% endif %}
+        </p>
+    </div>
+
+    <div class="card" style="padding: 1.5rem;">
+        <h4 style="margin-bottom: 0.5rem;">🎯 This Month</h4>
+        <p style="color: var(--gray-500); font-size: 0.875rem;">{{ stats.total_leads }} leads received</p>
+    </div>
+
+    <div class="card" style="padding: 1.5rem;">
+        <h4 style="margin-bottom: 0.5rem;">💡 Tip</h4>
+        <p style="color: var(--gray-500); font-size: 0.875rem;">Follow up within 24 hours for best conversion</p>
+    </div>
+</div>
+{% endblock %}

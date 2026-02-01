@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+
+{% block title %}Investment Services | CrawlUp TrueCare{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<div class="page-header">
+    <div class="container">
+        <h1>Investment Services</h1>
+        <p>Grow your wealth with secure investment options offering attractive returns</p>
+    </div>
+</div>
+
+<section class="section">
+    <div class="container">
+        <div class="services-grid">
+            <!-- Monthly Interest -->
+            <div class="service-detail-card">
+                <div class="service-detail-header">
+                    <h3>💰 Monthly Interest Plan</h3>
+                </div>
+                <div class="service-detail-body">
+                    <p style="margin-bottom: 1.5rem;">Receive regular monthly income on your investment. Ideal for
+                        retirees and those seeking passive income.</p>
+
+                    <ul class="service-features">
+                        <li>
+                            <span class="check">✓</span>
+                            <span><strong>Minimum Investment:</strong> ₹1,00,000</span>
+                        </li>
+                        <li>
+                            <span class="check">✓</span>
+                            <span><strong>Interest Rate:</strong> 12-15% per annum</span>
+                        </li>
+                        <li>
+                            <span class="check">✓</span>
+                            <span><strong>Monthly Payout:</strong> Direct to your bank account</span>
+                        </li>
+                        <li>
+                            <span class="check">✓</span>
+                            <span><strong>Duration:</strong> 12 to 60 months</span>
+                        </li>
+                        <li>
+                            <span class="check">✓</span>
+                            <span><strong>Risk Level:</strong> Low to Medium</span>
+                        </li>
+                    </ul>
+
+                    <div style="background: var(--gray-50); padding: 1rem; border-radius: 8px; margin-bottom: 1.5rem;">
+                        <strong>Example:</strong> Invest ₹5,00,000 and receive ₹5,000 - ₹6,250 monthly
+                    </div>
+
+                    <button class="btn btn-primary" data-open-modal data-service="investment">Request Details</button>
+                </div>
+            </div>
+
+            <!-- Cumulative Plan -->
+            <div class="service-detail-card">
+                <div class="service-detail-header">
+                    <h3>📈 Cumulative Growth Plan</h3>
+                </div>
+                <div class="service-detail-body">
+                    <p style="margin-bottom: 1.5rem;">Interest compounded and paid at maturity. Maximum wealth growth
+                        through compounding.</p>
+
+                    <ul class="service-features">
+                        <li>
+                            <span class="check">✓</span>
+                            <span><strong>Minimum Investment:</strong> ₹50,000</span>
+                        </li>
+                        <li>
+                            <span class="check">✓</span>
+                            <span><strong>Expected Returns:</strong> 14-18% per annum</span>
+                        </li>
+                        <li>
+                            <span class="check">✓</span>
+                            <span><strong>Compounding:</strong> Quarterly / Half-yearly</span>
+                        </li>
+                        <li>
+                            <span class="check">✓</span>
+                            <span><strong>Duration:</strong> 24 to 84 months</span>
+                        </li>
+                        <li>
+                            <span class="check">✓</span>
+                            <span><strong>Risk Level:</strong> Medium</span>
+                        </li>
+                    </ul>
+
+                    <div style="background: var(--gray-50); padding: 1rem; border-radius: 8px; margin-bottom: 1.5rem;">
+                        <strong>Example:</strong> ₹1,00,000 becomes ₹1,50,000+ in 3 years
+                    </div>
+
+                    <button class="btn btn-primary" data-open-modal data-service="investment">Request Details</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Why Invest Section -->
+        <div style="margin-top: 3rem; text-align: center;">
+            <h2 style="margin-bottom: 1rem;">Why Invest With Us?</h2>
+            <p style="color: var(--gray-600); max-width: 600px; margin: 0 auto 2rem;">24+ years of trusted service with
+                complete transparency and regular updates</p>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem;">
+                <div class="card" style="padding: 1.5rem; text-align: center;">
+                    <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">🔒</div>
+                    <h4>Secure</h4>
+                    <p style="color: var(--gray-500); margin: 0;">Your investment is protected</p>
+                </div>
+                <div class="card" style="padding: 1.5rem; text-align: center;">
+                    <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">📊</div>
+                    <h4>Transparent</h4>
+                    <p style="color: var(--gray-500); margin: 0;">Regular reports & updates</p>
+                </div>
+                <div class="card" style="padding: 1.5rem; text-align: center;">
+                    <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">👨‍💼</div>
+                    <h4>Expert Advice</h4>
+                    <p style="color: var(--gray-500); margin: 0;">Personalized guidance</p>
+                </div>
+                <div class="card" style="padding: 1.5rem; text-align: center;">
+                    <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">⏰</div>
+                    <h4>Flexible</h4>
+                    <p style="color: var(--gray-500); margin: 0;">Multiple tenure options</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

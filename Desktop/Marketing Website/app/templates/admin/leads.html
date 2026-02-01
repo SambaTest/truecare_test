@@ -1,0 +1,89 @@
+{% extends "admin/base.html" %}
+
+{% block title %}Lead Management{% endblock %}
+
+{% block content %}
+<div class="admin-header">
+    <h1>Lead Management</h1>
+</div>
+
+<!-- Filters -->
+<div class="filters">
+    <form action="/admin/leads" method="GET" style="display: flex; gap: 1rem; flex-wrap: wrap;">
+        <select name="status" onchange="this.form.submit()">
+            <option value="">All Status</option>
+            {% for s in statuses %}
+            <option value="{{ s }}" {% if filter_status==s %}selected{% endif %}>{{ s | replace('_', ' ') | title }}
+            </option>
+            {% endfor %}
+        </select>
+
+        <select name="service" onchange="this.form.submit()">
+            <option value="">All Services</option>
+            {% for s in services %}
+            <option value="{{ s }}" {% if filter_service==s %}selected{% endif %}>{{ s | replace('_', ' ') | title }}
+            </option>
+            {% endfor %}
+        </select>
+
+        {% if filter_status or filter_service %}
+        <a href="/admin/leads" class="btn btn-outline btn-sm">Clear Filters</a>
+        {% endif %}
+    </form>
+</div>
+
+<!-- Leads Table -->
+<div class="table-container">
+    <div class="table-header">
+        <h3>All Leads ({{ leads | length }})</h3>
+    </div>
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Contact</th>
+                <th>Service</th>
+                <th>Amount</th>
+                <th>City</th>
+                <th>Status</th>
+                <th>Date</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for lead in leads %}
+            <tr>
+                <td>
+                    <strong>{{ lead.full_name }}</strong>
+                    {% if lead.email %}
+                    <br><small style="color: var(--gray-500);">{{ lead.email }}</small>
+                    {% endif %}
+                </td>
+                <td>
+                    <a href="tel:{{ lead.mobile }}" class="btn btn-call btn-sm">📞 {{ lead.mobile }}</a>
+                </td>
+                <td>{{ lead.service_type | replace('_', ' ') | title }}</td>
+                <td>{{ lead.investment_amount or '-' }}</td>
+                <td>{{ lead.city or '-' }}, {{ lead.state or '' }}</td>
+                <td><span class="badge badge-{{ lead.status }}">{{ lead.status | replace('_', ' ') | title }}</span>
+                </td>
+                <td>{{ lead.created_at.strftime('%d %b %Y') }}<br><small style="color: var(--gray-500);">{{
+                        lead.created_at.strftime('%I:%M %p') }}</small></td>
+                <td>
+                    <div class="action-buttons">
+                        <a href="/admin/leads/{{ lead.id }}" class="btn btn-primary btn-sm">View</a>
+                    </div>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="8" style="text-align: center; padding: 3rem; color: var(--gray-500);">
+                    <p style="font-size: 1.25rem; margin-bottom: 0.5rem;">📭 No leads found</p>
+                    <p style="margin: 0;">Leads from website enquiries will appear here.</p>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
