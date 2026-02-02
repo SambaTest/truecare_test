@@ -9,7 +9,13 @@ import os
 sys.path.insert(0, os.path.dirname(__file__))
 
 # Set environment variables
-os.environ.setdefault('DATABASE_URL', 'sqlite:///./financial_advisory.db')
+# Use absolute path for database and async driver for SQLAlchemy
+basedir = os.path.dirname(os.path.abspath(__file__))
+db_path = os.path.join(basedir, 'financial_advisory.db')
+if os.name == 'nt':
+    db_path = db_path.replace('\\', '/')
+    
+os.environ.setdefault('DATABASE_URL', f'sqlite+aiosqlite:///{db_path}')
 
 def application(environ, start_response):
     """
@@ -17,7 +23,7 @@ def application(environ, start_response):
     Uses wsgiref to run ASGI app in sync mode.
     """
     try:
-        # Try to import and use a2wsgi if available
+        # Try to import and use a2wsgi if available (Preferred)
         from a2wsgi import ASGIMiddleware
         from app.main import app as fastapi_app
         wsgi_app = ASGIMiddleware(fastapi_app)
@@ -27,8 +33,8 @@ def application(environ, start_response):
         try:
             from asgiref.wsgi import WsgiToAsgi
             from app.main import app as fastapi_app
-            # This won't work directly, but provides error info
-            pass
+            wsgi_app = WsgiToAsgi(fastapi_app)
+            return wsgi_app(environ, start_response)
         except ImportError:
             pass
         
