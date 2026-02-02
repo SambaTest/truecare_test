@@ -1,4 +1,6 @@
 .
+./generated_list.html
+./passenger_wsgi.py
 ./run.py
 ./financial_advisory.db
 ./.DS_Store
@@ -20,15 +22,24 @@
 ./app/__pycache__
 ./app/__pycache__/main.cpython-313.pyc
 ./app/__pycache__/config.cpython-313.pyc
+./app/__pycache__/seo_data.cpython-313.pyc
 ./app/__pycache__/__init__.cpython-313.pyc
 ./app/__pycache__/database.cpython-313.pyc
 ./app/static
 ./app/static/.DS_Store
 ./app/static/css
 ./app/static/css/style.css
+./app/static/images
+./app/static/images/hero_home.png
+./app/static/images/hero_business.png
+./app/static/images/hero_student.png
+./app/static/images/hero_family.png
+./app/static/images/hero_wedding.png
+./app/static/images/kapil_logo.png
 ./app/static/js
 ./app/static/js/main.js
 ./app/templates
+./app/templates/base_services.html
 ./app/templates/.DS_Store
 ./app/templates/base.html
 ./app/templates/admin
@@ -50,6 +61,7 @@
 ./app/templates/public/marketing.html
 ./app/templates/public/borrowing.html
 ./app/templates/public/investment.html
+./app/seo_data.py
 ./app/main.py
 ./app/routes
 ./app/routes/public.py
@@ -61,6 +73,9 @@
 ./app/routes/admin.py
 ./vercel.json
 ./requirements.txt
+./generate_list_html.py
+./DEPLOY_TO_GITHUB.md
+./README.md
 ./.gitignore
 ./venv
 ./venv/bin
@@ -3974,3 +3989,5 @@
 ./venv/lib/python3.13/site-packages/passlib/handlers/mysql.py
 ./venv/lib/python3.13/site-packages/passlib/handlers/fshp.py
 ./structure.txt
+./verify_home.py
+./.htaccess
