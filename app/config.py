@@ -10,10 +10,19 @@ BASE_DIR = Path(__file__).resolve().parent
 # Check if running on Vercel (serverless environment)
 IS_VERCEL = os.getenv("VERCEL", False) or os.getenv("AWS_LAMBDA_FUNCTION_NAME", False)
 
+# Check if running on shared hosting (cPanel/Passenger - WSGI mode)
+# Shared hosting doesn't support async properly
+IS_SHARED_HOSTING = os.path.exists("/home/mrcuygdh") or os.getenv("PASSENGER_BASE_URI", False)
+
 # Database configuration
+# For shared hosting: Disable database (async not supported with WSGI)
 # For Vercel: Use external database URL from environment variable
 # For local: Use SQLite
-if os.getenv("DATABASE_URL"):
+if IS_SHARED_HOSTING:
+    # Shared hosting - disable async database features
+    DATABASE_URL = None
+    DATABASE_ENABLED = False
+elif os.getenv("DATABASE_URL"):
     # External database (PostgreSQL, etc.)
     DATABASE_URL = os.getenv("DATABASE_URL")
     # Convert postgres:// to postgresql:// for SQLAlchemy compatibility
