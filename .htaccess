@@ -1,0 +1,18 @@
+# .htaccess for cPanel Python App
+# This file helps route requests to the Python application
+
+# Redirect all requests to the Python app
+PassengerEnabled on
+PassengerAppType wsgi
+PassengerStartupFile passenger_wsgi.py
+
+# Set the Python path
+PassengerPython /home/YOUR_CPANEL_USERNAME/virtualenv/crawluptruecare/3.11/bin/python
+
+# Serve static files directly
+RewriteEngine On
+RewriteRule ^static/(.*)$ /app/static/$1 [L]
+
+# Error documents
+ErrorDocument 404 /404.html
+ErrorDocument 500 /500.html
