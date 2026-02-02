@@ -4699,3 +4699,142 @@ tbody tr:hover {
 .navbar-nav {
     overflow: visible;
 }
+/* =========================================
+   Smart Filter Section (Missing Styles Fixed)
+   ========================================= */
+.chit-smart-filter {
+    background: #fff;
+    padding: 2rem 0;
+    margin-top: -3rem; /* Overlap hero */
+    position: relative;
+    z-index: 10;
+}
+
+.filter-container {
+    background: #fff;
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+    max-width: 900px;
+    margin: 0 auto;
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+.filter-header {
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.filter-title {
+    font-size: 1.5rem;
+    color: var(--primary-dark);
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+}
+
+.filter-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+
+.filter-compact-item label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: var(--secondary-color);
+    font-size: 0.95rem;
+}
+
+.compact-inputs {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    background: #f8fafc;
+    padding: 0.5rem 1rem;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+}
+
+.budget-dropdown {
+    border: none;
+    background: transparent;
+    font-weight: 600;
+    color: var(--primary-dark);
+    font-size: 1rem;
+    padding: 0.4rem;
+    cursor: pointer;
+    outline: none;
+}
+
+.budget-separator {
+    color: #94a3b8;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.plan-count-badge {
+    background: var(--gold);
+    color: var(--primary-dark);
+    padding: 0.8rem 1.5rem;
+    border-radius: 12px;
+    text-align: center;
+    min-width: 100px;
+    box-shadow: 0 4px 15px rgba(243, 188, 88, 0.3);
+}
+
+.plan-count-badge span {
+    display: block;
+    font-size: 1.8rem;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.plan-count-badge small {
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    opacity: 0.9;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .chit-smart-filter {
+        margin-top: -2rem;
+        padding: 1rem;
+    }
+    
+    .filter-container {
+        padding: 1.5rem;
+    }
+    
+    .filter-row {
+        gap: 1.5rem;
+        flex-direction: column;
+    }
+    
+    .compact-inputs {
+        width: 100%;
+        justify-content: space-between;
+    }
+    
+    .plan-count-badge {
+        width: 100%;
+        padding: 1rem;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 1rem;
+    }
+    
+    .plan-count-badge span {
+        font-size: 1.5rem;
+        margin-bottom: 0;
+    }
+}
+
