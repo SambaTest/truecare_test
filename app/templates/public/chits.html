@@ -1314,9 +1314,9 @@
 
         let visibleCount = 0;
 
-        // Filter Cards (Desktop)
-        document.querySelectorAll('.chit-plan-card').forEach(card => {
-            const value = parseInt(card.dataset.value);
+        // Filter Table Rows (Desktop)
+        document.querySelectorAll('.chit-plans-table tbody tr').forEach(row => {
+            const value = parseInt(row.dataset.value);
             const emiRange = chitEmiRanges[value];
 
             // Check if EMI range overlaps with budget range
@@ -1324,11 +1324,10 @@
             const matchesBudget = emiRange && (emiRange.min <= currentMaxBudget && emiRange.max >= currentMinBudget);
 
             if (matchesBudget) {
-                card.style.display = 'block';
-                card.style.animation = 'fadeInUp 0.4s ease forwards';
+                row.style.display = '';
                 visibleCount++;
             } else {
-                card.style.display = 'none';
+                row.style.display = 'none';
             }
         });
 
@@ -1357,14 +1356,20 @@
             document.querySelectorAll('.chit-filter-btn').forEach(b => b.classList.remove('active'));
             this.classList.add('active');
             const filter = this.dataset.filter;
-            document.querySelectorAll('.chit-plan-card').forEach(card => {
-                if (filter === 'all' || card.dataset.duration === filter) {
-                    card.style.display = 'block';
-                    card.style.animation = 'fadeInUp 0.4s ease forwards';
+            let visibleCount = 0;
+
+            // Filter table rows
+            document.querySelectorAll('.chit-plans-table tbody tr').forEach(row => {
+                if (filter === 'all' || row.dataset.duration === filter) {
+                    row.style.display = '';
+                    visibleCount++;
                 } else {
-                    card.style.display = 'none';
+                    row.style.display = 'none';
                 }
             });
+
+            // Update plan count
+            document.getElementById('planCount').textContent = visibleCount;
         });
     });
 
@@ -1445,8 +1450,8 @@
 
 Please contact me with more information.`;
 
-        // WhatsApp number (replace with actual business number)
-        const whatsappNumber = '919876543210'; // TODO: Update with actual number
+        // WhatsApp number
+        const whatsappNumber = '918333879899';
         const encodedMessage = encodeURIComponent(message);
         const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
 
