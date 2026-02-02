@@ -5396,3 +5396,135 @@ tbody tr:hover {
     }
 }
 
+
+
+/* Interested Button for Advance Cards (Fixed Interest Chits) */
+.advance-card .btn-interested {
+    width: 100%;
+    margin-top: 1rem;
+    padding: 0.8rem 1.5rem;
+    background: linear-gradient(135deg, #1e3a5f 0%, #2d5a87 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(30, 58, 95, 0.3);
+}
+
+.advance-card .btn-interested:hover {
+    background: linear-gradient(135deg, #2d5a87 0%, #1e3a5f 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(30, 58, 95, 0.4);
+}
+
+.advance-card .btn-interested:active {
+    transform: translateY(0);
+}
+
+
+
+/* ============================================
+   MOBILE/DESKTOP VISIBILITY FOR CHIT PLANS
+   ============================================ */
+
+/* Desktop: Show table, hide accordion */
+@media (min-width: 769px) {
+    .chit-plans-accordion {
+        display: none !important;
+    }
+    .chit-plans-table {
+        display: table !important;
+    }
+}
+
+/* Mobile: Show accordion, hide table */
+@media (max-width: 768px) {
+    .chit-plans-accordion {
+        display: block !important;
+    }
+    .chit-plans-table {
+        display: none !important;
+    }
+    
+    /* Speak to Advisor button - ensure visibility on mobile */
+    .floating-advisor-btn {
+        position: fixed !important;
+        bottom: 15px !important;
+        right: 15px !important;
+        z-index: 99999 !important;
+        padding: 0.7rem 1.2rem !important;
+        font-size: 0.85rem !important;
+        display: flex !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+    }
+}
+
+/* Very small screens */
+@media (max-width: 480px) {
+    .floating-advisor-btn {
+        bottom: 10px !important;
+        right: 10px !important;
+        padding: 0.6rem 1rem !important;
+        font-size: 0.8rem !important;
+    }
+}
+
+
+
+/* Contact Page Grid Layout */
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* Mobile Stack for Contact Page */
+@media (max-width: 768px) {
+    .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+}
+
+
+
+/* Mobile width fix for all filter items */
+@media (max-width: 768px) {
+    .budget-filter-item, 
+    .filter-result-item {
+        width: 100%;
+    }
+    .budget-dropdown {
+        width: 100%;
+    }
+}
+
+
+
+/* ============================================
+   FIXED INTEREST PLANS RESPONSIVENESS
+   ============================================ */
+
+/* Default (Desktop): Show Grid, Hide Accordion */
+.fixed-interest-accordion {
+    display: none;
+}
+
+/* Mobile: Show Accordion, Hide Grid */
+@media (max-width: 768px) {
+    .chit-advance-section .advance-grid {
+        display: none !important;
+    }
+    
+    .fixed-interest-accordion {
+        display: block !important;
+        margin-top: 1.5rem;
+    }
+}
+

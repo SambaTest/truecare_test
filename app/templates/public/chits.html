@@ -5,6 +5,106 @@
 {% block extra_css %}
 <!-- Swiper CSS -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+<style>
+    /* Custom fix for WhatsApp Modal */
+    #chitEnquiryModal .chit-modal-content {
+        max-width: 400px !important;
+        /* Smaller box */
+        padding: 0 !important;
+        /* Find padding handled by children */
+        border-radius: 16px;
+        overflow: hidden;
+    }
+
+    /* New Header Style */
+    #chitEnquiryModal .modal-header {
+        background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);
+        padding: 2rem 1.5rem;
+        text-align: center;
+        position: relative;
+        color: white;
+    }
+
+    #chitEnquiryModal .modal-icon {
+        font-size: 2.5rem;
+        color: #25D366;
+        background: white;
+        width: 70px;
+        height: 70px;
+        border-radius: 50%;
+        margin: 0 auto 1rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    }
+
+    #chitEnquiryModal .modal-title {
+        color: white !important;
+        font-size: 1.5rem !important;
+        margin-bottom: 0.5rem !important;
+        font-weight: 700;
+    }
+
+    #chitEnquiryModal .modal-plan-badge {
+        background: #fbbf24;
+        /* Gold */
+        color: #1e3a8a;
+        display: inline-block;
+        padding: 0.5rem 1.2rem;
+        border-radius: 50px;
+        font-size: 0.95rem;
+        font-weight: 700;
+        margin-top: 0.5rem;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Plan Summary section */
+    #chitEnquiryModal .plan-summary {
+        padding: 1.5rem;
+        background: white;
+    }
+
+    #chitEnquiryModal .plan-summary-row {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 1rem;
+        font-size: 0.95rem;
+        border-bottom: 1px dashed #e2e8f0;
+        padding-bottom: 0.5rem;
+    }
+
+    #chitEnquiryModal .plan-summary-row:last-child {
+        border-bottom: none;
+        margin-bottom: 0;
+    }
+
+    #chitEnquiryModal .plan-summary-row span {
+        color: #64748b;
+    }
+
+    #chitEnquiryModal .plan-summary-row strong {
+        color: #1e293b;
+    }
+
+    /* Form Section */
+    #chitEnquiryModal .chit-enquiry-form {
+        padding: 0 1.5rem 2rem;
+    }
+
+    #chitEnquiryModal .modal-close {
+        background: rgba(255, 255, 255, 0.2) !important;
+        color: white !important;
+        top: 1rem !important;
+        right: 1rem !important;
+        transition: all 0.3s ease;
+    }
+
+    #chitEnquiryModal .modal-close:hover {
+        background: rgba(255, 255, 255, 0.4) !important;
+        transform: rotate(90deg);
+    }
+</style>
 {% endblock %}
 
 
@@ -116,58 +216,63 @@
 </section>
 
 
-
-<!-- Smart Filter Section -->
-<section class="chit-smart-filter" id="find-plan">
+<!-- Plans Section -->
+<section class="chit-plans-section" id="chit-plans">
     <div class="container">
-        <div class="filter-card">
-            <h2 class="filter-title">🎯 Find Your Perfect Chit Plan</h2>
+        <div class="section-header">
+            <span class="section-badge">Complete Chit Plans</span>
+            <h2 class="section-title">Choose Your Perfect Plan</h2>
+            <p class="section-subtitle">From ₹1 Lakh to ₹2 Crore - Transparent & Trustworthy</p>
+        </div>
 
+        <!-- Filter Card -->
+        <div class="filter-card" id="find-plan" style="margin: 2rem 0;">
             <div class="filter-compact-row">
-                <!-- Chit Amount Range -->
+                <!-- Minimum Amount (Monthly Installment) -->
                 <div class="filter-compact-item budget-filter-item">
-                    <label class="filter-label">💰 Select Chit Amount</label>
-                    <div class="budget-dropdowns">
-                        <select id="minChitAmount" class="budget-dropdown" onchange="filterByChitAmount()">
-                            <option value="0">Min ₹</option>
-                            <option value="100000">₹1 Lakh</option>
-                            <option value="200000">₹2 Lakh</option>
-                            <option value="300000">₹3 Lakh</option>
-                            <option value="500000">₹5 Lakh</option>
-                            <option value="600000">₹6 Lakh</option>
-                            <option value="1000000">₹10 Lakh</option>
-                            <option value="1500000">₹15 Lakh</option>
-                            <option value="2000000">₹20 Lakh</option>
-                            <option value="2500000">₹25 Lakh</option>
-                            <option value="3000000">₹30 Lakh</option>
-                            <option value="5000000">₹50 Lakh</option>
-                            <option value="10000000">₹1 Crore</option>
-                        </select>
-                        <span class="budget-separator">to</span>
-                        <select id="maxChitAmount" class="budget-dropdown" onchange="filterByChitAmount()">
-                            <option value="999999999">Max ₹</option>
-                            <option value="100000">₹1 Lakh</option>
-                            <option value="200000">₹2 Lakh</option>
-                            <option value="300000">₹3 Lakh</option>
-                            <option value="500000">₹5 Lakh</option>
-                            <option value="600000">₹6 Lakh</option>
-                            <option value="1000000">₹10 Lakh</option>
-                            <option value="1500000">₹15 Lakh</option>
-                            <option value="2000000">₹20 Lakh</option>
-                            <option value="2500000">₹25 Lakh</option>
-                            <option value="3000000">₹30 Lakh</option>
-                            <option value="5000000">₹50 Lakh</option>
-                            <option value="10000000">₹1 Crore</option>
-                            <option value="20000000">₹2 Crore</option>
-                        </select>
-                    </div>
+                    <label class="filter-label">Minimum Amount</label>
+                    <select id="minBudget" class="budget-dropdown" onchange="filterByBudget()">
+                        <option value="0">Select Min</option>
+                        <option value="1000">₹1,000</option>
+                        <option value="2000">₹2,000</option>
+                        <option value="3000">₹3,000</option>
+                        <option value="5000">₹5,000</option>
+                        <option value="10000">₹10,000</option>
+                        <option value="20000">₹20,000</option>
+                        <option value="30000">₹30,000</option>
+                        <option value="50000">₹50,000</option>
+                        <option value="75000">₹75,000</option>
+                        <option value="100000">₹1,00,000</option>
+                        <option value="150000">₹1,50,000</option>
+                        <option value="200000">₹2,00,000</option>
+                    </select>
                 </div>
 
-                <!-- Months Filter (Middle) -->
+                <!-- Maximum Amount (Monthly Installment) -->
+                <div class="filter-compact-item budget-filter-item">
+                    <label class="filter-label">Maximum Amount</label>
+                    <select id="maxBudget" class="budget-dropdown" onchange="filterByBudget()">
+                        <option value="999999999">Select Max</option>
+                        <option value="3000">₹3,000</option>
+                        <option value="5000">₹5,000</option>
+                        <option value="10000">₹10,000</option>
+                        <option value="20000">₹20,000</option>
+                        <option value="30000">₹30,000</option>
+                        <option value="50000">₹50,000</option>
+                        <option value="75000">₹75,000</option>
+                        <option value="100000">₹1,00,000</option>
+                        <option value="150000">₹1,50,000</option>
+                        <option value="200000">₹2,00,000</option>
+                        <option value="300000">₹3,00,000</option>
+                        <option value="400000">₹4,00,000</option>
+                    </select>
+                </div>
+
+                <!-- Time Period -->
                 <div class="filter-compact-item months-filter-item">
-                    <label class="filter-label">📅 Duration</label>
-                    <select id="monthsFilter" class="budget-dropdown months-dropdown" onchange="filterByChitAmount()">
-                        <option value="all">All Months</option>
+                    <label class="filter-label">Time Period</label>
+                    <select id="monthsFilter" class="budget-dropdown months-dropdown" onchange="filterByBudget()">
+                        <option value="all">All</option>
                         <option value="25">25 Months</option>
                         <option value="30">30 Months</option>
                         <option value="40">40 Months</option>
@@ -183,26 +288,6 @@
                     </div>
                 </div>
             </div>
-        </div>
-    </div>
-</section>
-
-<!-- Plans Section -->
-<section class="chit-plans-section" id="chit-plans">
-    <div class="container">
-        <div class="section-header">
-            <span class="section-badge">💰 Complete Chit Plans</span>
-            <h2 class="section-title">Choose Your Perfect Plan</h2>
-            <p class="section-subtitle">From ₹1 Lakh to ₹2 Crore - Transparent & Trustworthy</p>
-        </div>
-
-        <!-- Filter Tabs -->
-        <div class="chit-filter-tabs">
-            <button class="chit-filter-btn active" data-filter="all">All Plans</button>
-            <button class="chit-filter-btn" data-filter="25">25 Months</button>
-            <button class="chit-filter-btn" data-filter="30">30 Months</button>
-            <button class="chit-filter-btn" data-filter="40">40 Months</button>
-            <button class="chit-filter-btn" data-filter="50">50 Months</button>
         </div>
 
         <!-- Mobile Accordion View (Hidden on Desktop) -->
@@ -813,6 +898,8 @@
                     <div class="adv-row"><span>Monthly Interest</span><strong>₹1,250</strong></div>
                     <div class="adv-row highlight"><span>Total Interest</span><strong>₹62,500</strong></div>
                 </div>
+                <button class="btn-interested"
+                    onclick="openEnquiryModal('Fixed Interest - ₹1 Lakh - 50 months - 15%')">Interested</button>
             </div>
             <div class="advance-card">
                 <div class="advance-header"><span class="advance-amount">₹5 Lakh</span><span class="advance-period">50
@@ -822,6 +909,8 @@
                     <div class="adv-row"><span>Monthly Interest</span><strong>₹6,250</strong></div>
                     <div class="adv-row highlight"><span>Total Interest</span><strong>₹3,12,500</strong></div>
                 </div>
+                <button class="btn-interested"
+                    onclick="openEnquiryModal('Fixed Interest - ₹5 Lakh - 50 months - 15%')">Interested</button>
             </div>
             <div class="advance-card popular">
                 <div class="advance-header"><span class="advance-amount">₹10 Lakh</span><span class="advance-period">50
@@ -831,6 +920,8 @@
                     <div class="adv-row"><span>Monthly Interest</span><strong>₹12,500</strong></div>
                     <div class="adv-row highlight"><span>Total Interest</span><strong>₹6,25,000</strong></div>
                 </div>
+                <button class="btn-interested"
+                    onclick="openEnquiryModal('Fixed Interest - ₹10 Lakh - 50 months - 15%')">Interested</button>
             </div>
             <div class="advance-card">
                 <div class="advance-header"><span class="advance-amount">₹15 Lakh</span><span class="advance-period">60
@@ -840,6 +931,8 @@
                     <div class="adv-row"><span>Monthly Interest</span><strong>₹22,500</strong></div>
                     <div class="adv-row highlight"><span>Total Interest</span><strong>₹13,50,000</strong></div>
                 </div>
+                <button class="btn-interested"
+                    onclick="openEnquiryModal('Fixed Interest - ₹15 Lakh - 60 months - 18%')">Interested</button>
             </div>
             <div class="advance-card">
                 <div class="advance-header"><span class="advance-amount">₹30 Lakh</span><span class="advance-period">60
@@ -849,89 +942,114 @@
                     <div class="adv-row"><span>Monthly Interest</span><strong>₹45,000</strong></div>
                     <div class="adv-row highlight"><span>Total Interest</span><strong>₹27,00,000</strong></div>
                 </div>
+                <button class="btn-interested"
+                    onclick="openEnquiryModal('Fixed Interest - ₹30 Lakh - 60 months - 18%')">Interested</button>
             </div>
         </div>
     </div>
-</section>
 
-<!-- Interactive Chit Calculator -->
-<section class="chit-calculator-section" id="chit-calculator">
-    <div class="container">
-        <div class="section-header" style="text-align: center; margin-bottom: 3rem;">
-            <span class="section-badge reveal">🧮 Smart Calculator</span>
-            <h2 class="section-title reveal">Calculate Your Returns</h2>
-            <p class="section-subtitle reveal">See how much you can save or borrow with our transparent plans</p>
-        </div>
-
-        <div class="calculator-card glass-effect reveal-scale">
-            <!-- Left: Inputs -->
-            <!-- Left: Inputs -->
-            <div class="calc-inputs">
-                <div class="calc-input-group">
-                    <label
-                        style="display: block; margin-bottom: 0.8rem; color: var(--primary-dark); font-weight: 600;">Select
-                        Chit Value</label>
-                    <select id="calcChitValue" class="budget-dropdown"
-                        style="width: 100%; padding: 1rem; border-radius: 12px; border: 2px solid #e2e8f0; font-size: 1rem; font-weight: 600; color: var(--primary-dark); background: white;"
-                        onchange="updateDurationOptions()">
-                        <option value="20000000">₹2 Crore</option>
-                        <option value="10000000">₹1 Crore</option>
-                        <option value="5000000">₹50 Lakh</option>
-                        <option value="3000000">₹30 Lakh</option>
-                        <option value="2500000">₹25 Lakh</option>
-                        <option value="2000000">₹20 Lakh</option>
-                        <option value="1500000">₹15 Lakh</option>
-                        <option value="1000000">₹10 Lakh</option>
-                        <option value="600000">₹6 Lakh</option>
-                        <option value="500000" selected>₹5 Lakh</option>
-                        <option value="300000">₹3 Lakh</option>
-                        <option value="200000">₹2 Lakh</option>
-                        <option value="100000">₹1 Lakh</option>
-                    </select>
-                </div>
-
-                <div class="calc-input-group" style="margin-top: 2rem;">
-                    <label
-                        style="display: block; margin-bottom: 0.8rem; color: var(--primary-dark); font-weight: 600;">Select
-                        Duration</label>
-                    <select id="calcDuration" class="budget-dropdown"
-                        style="width: 100%; padding: 1rem; border-radius: 12px; border: 2px solid #e2e8f0; font-size: 1rem; font-weight: 600; color: var(--primary-dark); background: white;"
-                        onchange="calculateSmartChit()">
-                        <option value="50">50 Months</option>
-                        <option value="40">40 Months</option>
-                        <option value="30">30 Months</option>
-                        <option value="25">25 Months</option>
-                    </select>
-                </div>
-
-                <div style="margin-top: 2rem; padding: 1rem; background: #f1f5f9; border-radius: 12px;">
-                    <p style="font-size: 0.9rem; color: var(--gray-600);"><i class="fas fa-info-circle"></i>
-                        <strong>Note:</strong> Subscription amount varies monthly based on the auction discount. This is
-                        an approximate calculation.
-                    </p>
+    <!-- Mobile Accordion View for Fixed Interest (Hidden on Desktop) -->
+    <div class="chit-plans-accordion fixed-interest-accordion" id="fixedPlansAccordion">
+        <!-- ₹1 Lakh Plan -->
+        <div class="accordion-group">
+            <div class="accordion-header">
+                <div class="acc-amount">₹1 Lakh</div>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="accordion-body">
+                <div class="acc-plan-row">
+                    <div class="acc-plan-info">
+                        <span class="acc-duration">50 Months</span>
+                        <span class="acc-emi">15% Interest</span>
+                        <span class="acc-takehome">Monthly Int: ₹1,250</span>
+                        <span class="acc-takehome">Total Int: ₹62,500</span>
+                    </div>
+                    <button class="acc-enquiry-btn"
+                        onclick="openEnquiryModal('Fixed Interest - ₹1 Lakh - 50 months - 15%')">I'm Interested</button>
                 </div>
             </div>
+        </div>
 
-            <!-- Right: Results -->
-            <div class="calc-result-box">
-                <div class="result-row">
-                    <span class="result-label">Monthly Subscription (Approx)</span>
-                    <span class="result-value" id="res-subscription">₹2,000</span>
+        <!-- ₹5 Lakh Plan -->
+        <div class="accordion-group">
+            <div class="accordion-header">
+                <div class="acc-amount">₹5 Lakh</div>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="accordion-body">
+                <div class="acc-plan-row">
+                    <div class="acc-plan-info">
+                        <span class="acc-duration">50 Months</span>
+                        <span class="acc-emi">15% Interest</span>
+                        <span class="acc-takehome">Monthly Int: ₹6,250</span>
+                        <span class="acc-takehome">Total Int: ₹3,12,500</span>
+                    </div>
+                    <button class="acc-enquiry-btn"
+                        onclick="openEnquiryModal('Fixed Interest - ₹5 Lakh - 50 months - 15%')">I'm Interested</button>
                 </div>
+            </div>
+        </div>
 
-                <div class="result-row">
-                    <span class="result-label">Total Amount Payable</span>
-                    <span class="result-value" id="res-payable" style="color: white;">₹85,000</span>
+        <!-- ₹10 Lakh Plan -->
+        <div class="accordion-group">
+            <div class="accordion-header">
+                <div class="acc-amount">₹10 Lakh</div>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="accordion-body">
+                <div class="acc-plan-row">
+                    <div class="acc-plan-info">
+                        <span class="acc-duration">50 Months</span>
+                        <span class="acc-emi">15% Interest</span>
+                        <span class="acc-takehome">Monthly Int: ₹12,500</span>
+                        <span class="acc-takehome">Total Int: ₹6,25,000</span>
+                    </div>
+                    <button class="acc-enquiry-btn"
+                        onclick="openEnquiryModal('Fixed Interest - ₹10 Lakh - 50 months - 15%')">I'm
+                        Interested</button>
                 </div>
+            </div>
+        </div>
 
-                <div class="result-row" style="margin-bottom: 0;">
-                    <span class="result-label">Max Bid Amount (Borrow)</span>
-                    <span class="result-value" id="res-borrow" style="font-size: 1.8rem;">₹95,000</span>
+        <!-- ₹15 Lakh Plan -->
+        <div class="accordion-group">
+            <div class="accordion-header">
+                <div class="acc-amount">₹15 Lakh</div>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="accordion-body">
+                <div class="acc-plan-row">
+                    <div class="acc-plan-info">
+                        <span class="acc-duration">60 Months</span>
+                        <span class="acc-emi">18% Interest</span>
+                        <span class="acc-takehome">Monthly Int: ₹22,500</span>
+                        <span class="acc-takehome">Total Int: ₹13,50,000</span>
+                    </div>
+                    <button class="acc-enquiry-btn"
+                        onclick="openEnquiryModal('Fixed Interest - ₹15 Lakh - 60 months - 18%')">I'm
+                        Interested</button>
                 </div>
+            </div>
+        </div>
 
-                <a href="#chit-plans" class="btn-chit-secondary"
-                    style="margin-top: 2rem; width: 100%; justify-content: center; background: white; color: var(--primary);">View
-                    Matching Plans</a>
+        <!-- ₹30 Lakh Plan -->
+        <div class="accordion-group">
+            <div class="accordion-header">
+                <div class="acc-amount">₹30 Lakh</div>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="accordion-body">
+                <div class="acc-plan-row">
+                    <div class="acc-plan-info">
+                        <span class="acc-duration">60 Months</span>
+                        <span class="acc-emi">18% Interest</span>
+                        <span class="acc-takehome">Monthly Int: ₹45,000</span>
+                        <span class="acc-takehome">Total Int: ₹27,00,000</span>
+                    </div>
+                    <button class="acc-enquiry-btn"
+                        onclick="openEnquiryModal('Fixed Interest - ₹30 Lakh - 60 months - 18%')">I'm
+                        Interested</button>
+                </div>
             </div>
         </div>
     </div>
@@ -1311,26 +1429,31 @@
     let currentMinBudget = 0;
     let currentMaxBudget = 999999999;
 
-    // Filter by Chit Amount and Months
-    function filterByChitAmount() {
-        const minChit = parseInt(document.getElementById('minChitAmount')?.value) || 0;
-        const maxChit = parseInt(document.getElementById('maxChitAmount')?.value) || 999999999;
+    // Filter by Monthly Installment Budget
+    function filterByBudget() {
+        const minBudget = parseInt(document.getElementById('minBudget')?.value) || 0;
+        const maxBudget = parseInt(document.getElementById('maxBudget')?.value) || 999999999;
         const monthsFilter = document.getElementById('monthsFilter')?.value || 'all';
 
         let visibleCount = 0;
 
-        // Filter Table Rows
+        // Filter Table Rows by installment range
         document.querySelectorAll('.chit-plans-table tbody tr').forEach(row => {
-            const chitValue = parseInt(row.dataset.value);
             const duration = row.dataset.duration;
+            // Get min and max installment from table cells (columns 3 and 4)
+            const cells = row.querySelectorAll('td');
+            const maxInstText = cells[2]?.textContent.replace(/,/g, '') || '0';
+            const minInstText = cells[3]?.textContent.replace(/,/g, '') || '0';
+            const maxInstallment = parseInt(maxInstText) || 999999999;
+            const minInstallment = parseInt(minInstText) || 0;
 
-            // Check chit amount range
-            const matchesChitAmount = chitValue >= minChit && chitValue <= maxChit;
+            // Check if installment range overlaps with filter range
+            const matchesBudget = maxInstallment >= minBudget && minInstallment <= maxBudget;
 
             // Check months filter
             const matchesMonths = monthsFilter === 'all' || duration === monthsFilter;
 
-            if (matchesChitAmount && matchesMonths) {
+            if (matchesBudget && matchesMonths) {
                 row.style.display = '';
                 visibleCount++;
             } else {
@@ -1338,39 +1461,16 @@
             }
         });
 
-        // Filter Accordion Groups (Mobile)
-        document.querySelectorAll('.accordion-group').forEach(group => {
-            const chitValue = parseInt(group.dataset.value);
-            const matchesChitAmount = chitValue >= minChit && chitValue <= maxChit;
-            group.style.display = matchesChitAmount ? 'block' : 'none';
-        });
-
         // Update count
         document.getElementById('planCount').textContent = visibleCount;
 
         // Update label
-        const isDefaultFilter = (minChit === 0 && maxChit === 999999999 && monthsFilter === 'all');
+        const isDefaultFilter = (minBudget === 0 && maxBudget === 999999999 && monthsFilter === 'all');
         const labelEl = document.getElementById('planCountLabel');
         if (labelEl) {
             labelEl.textContent = isDefaultFilter ? 'Total Plans' : 'Plans Match';
         }
     }
-
-    // EMI ranges for each chit value (for filtering)
-    const chitEmiRanges = {
-        10000000: { min: 130000, max: 200000 }, // 1 Crore
-        5000000: { min: 65000, max: 100000 },   // 50 Lakh
-        3000000: { min: 39000, max: 100000 },   // 30 Lakh
-        2500000: { min: 32500, max: 100000 },   // 25 Lakh
-        2000000: { min: 26000, max: 50000 },    // 20 Lakh
-        1500000: { min: 19500, max: 50000 },    // 15 Lakh
-        1000000: { min: 13200, max: 25000 },    // 10 Lakh
-        600000: { min: 15000, max: 20000 },     // 6 Lakh
-        500000: { min: 6600, max: 20000 },      // 5 Lakh
-        300000: { min: 4020, max: 10000 },      // 3 Lakh
-        200000: { min: 2680, max: 5000 },       // 2 Lakh
-        100000: { min: 1340, max: 4000 }        // 1 Lakh
-    };
 
     // Smart Filter Function
     function filterPlans() {
