@@ -66,6 +66,12 @@ async def marketing(request: Request):
     return templates.TemplateResponse("public/marketing.html", {"request": request})
 
 
+@router.get("/chits", response_class=HTMLResponse)
+async def chits(request: Request):
+    """Chit Fund services page"""
+    return templates.TemplateResponse("public/chits.html", {"request": request})
+
+
 @router.post("/submit-enquiry")
 async def submit_enquiry(
     request: Request,

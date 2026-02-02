@@ -15,8 +15,11 @@
         href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap"
         rel="stylesheet">
 
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
     <!-- Styles -->
-    <link rel="stylesheet" href="/static/css/style.css?v=3.0">
+    <link rel="stylesheet" href="/static/css/style.css?v=4.0">
 
     {% block extra_css %}{% endblock %}
 </head>
@@ -47,6 +50,7 @@
                 </li>
                 <li><a href="/insurance"
                         class="{% if request.url.path == '/insurance' %}active{% endif %}">Insurance</a></li>
+                <li><a href="/chits" class="nav-chits {% if request.url.path == '/chits' %}active{% endif %}">💰 Chits</a></li>
                 <li><a href="/marketing" class="nav-marketing {% if request.url.path == '/marketing' %}active{% endif %}">🚀 Marketing</a></li>
                 <li><a href="#" class="navbar-cta" data-open-modal>Enquire Now</a></li>
             </ul>
@@ -88,7 +92,7 @@
                     <ul class="footer-links">
                         <li><a href="/property">Property</a></li>
                         <li><a href="/insurance">Insurance</a></li>
-                        <li><a href="/land">Land & House</a></li>
+                        <li><a href="/chits" class="chits-link">💰 Chit Funds</a></li>
                         <li><a href="/marketing" class="marketing-link">🚀 Digital Marketing</a></li>
                     </ul>
                 </div>
