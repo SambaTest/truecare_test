@@ -1435,20 +1435,28 @@
             return;
         }
 
-        // Format WhatsApp message
-        const message = `🙏 Namaste! I'm interested in Kapil Chits.
+        // Format WhatsApp message with detailed fields
+        const message = `🙏 *KAPIL CHITS ENQUIRY*
 
-📋 *Plan Details:*
-• Chit Value: ₹${currentPlanDetails.value || 'N/A'}
-• Duration: ${currentPlanDetails.months || 'N/A'} months
-• Monthly: ₹${currentPlanDetails.minInst || 'N/A'} - ₹${currentPlanDetails.maxInst || 'N/A'}
-• I Can Get: ₹${currentPlanDetails.minPay || 'N/A'} - ₹${currentPlanDetails.maxPay || 'N/A'}
+━━━━━━━━━━━━━━━━━━━━━━
+👤 *CUSTOMER DETAILS*
+━━━━━━━━━━━━━━━━━━━━━━
+📛 Name: ${name}
+📱 Phone: ${mobile}
 
-👤 *My Details:*
-• Name: ${name}
-• Mobile: ${mobile}
+━━━━━━━━━━━━━━━━━━━━━━
+💰 *CHIT PLAN DETAILS*
+━━━━━━━━━━━━━━━━━━━━━━
+🏷️ Chit Amount: ₹${currentPlanDetails.value || 'N/A'}
+📅 Duration: ${currentPlanDetails.months || 'N/A'} months
+💵 Min Installment: ₹${currentPlanDetails.minInst || 'N/A'}
+💵 Max Installment: ₹${currentPlanDetails.maxInst || 'N/A'}
+🎯 Min Bid Payable: ₹${currentPlanDetails.minPay || 'N/A'}
+🎯 Max Bid Payable: ₹${currentPlanDetails.maxPay || 'N/A'}
 
-Please contact me with more information.`;
+━━━━━━━━━━━━━━━━━━━━━━
+Please call me back with more details.
+Thank you! 🙏`;
 
         // WhatsApp number
         const whatsappNumber = '918333879899';
