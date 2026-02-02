@@ -5,8 +5,28 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description"
-        content="CrawlUpTrueCare Financial Advisor - Professional financial services for investments, savings, borrowing, property, and insurance in Andhra Pradesh and Telangana.">
-    <title>{% block title %}CrawlUpTrueCare Financial Advisor{% endblock %}</title>
+        content="{% block meta_description %}CrawlUpTrueCare Financial Advisor - Trusted chit funds, investment, and savings plans in Andhra Pradesh and Telangana.{% endblock %}">
+    <meta name="keywords"
+        content="{% block meta_keywords %}chit funds, savings, investment, finance, loans, Andhra Pradesh, Telangana{% endblock %}">
+    <title>{% block title %}CrawlUpTrueCare - KAPIL CHITS Official Advisor{% endblock %}</title>
+
+    <!-- Schema.org Markup for Local Business -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FinancialService",
+      "name": "Kapil Chits - CrawlUp TrueCare",
+      "image": "/static/images/kapil_logo.png",
+      "description": "Authorized Financial Advisor for Kapil Chits, offering secure savings and investment plans across Andhra Pradesh and Telangana.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressRegion": "Telangana & Andhra Pradesh",
+        "addressCountry": "IN"
+      },
+      "areaServed": ["Telangana", "Andhra Pradesh"],
+      "priceRange": "₹1,00,000 - ₹1,00,00,000"
+    }
+    </script>
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -30,10 +50,10 @@
     <nav class="navbar">
         <div class="container">
             <a href="/" class="navbar-brand">
-                <div class="logo">CT</div>
+                <img src="/static/images/kapil_logo.png" alt="Kapil Chits Logo" class="navbar-logo-img">
                 <div class="brand-text">
-                    <div class="brand-name">CrawlUpTrueCare</div>
-                    <div class="brand-tagline">24+ Years of Trust</div>
+                    <div class="brand-name">Kapil Chits</div>
+                    <div class="brand-tagline">Truecare Financial Advisor</div>
                 </div>
             </a>
 
@@ -41,17 +61,25 @@
 
             <ul class="navbar-nav">
                 <li><a href="/" class="{% if request.url.path == '/' %}active{% endif %}">Home</a></li>
-                <li><a href="/investment"
-                        class="{% if request.url.path == '/investment' %}active{% endif %}">Investment</a></li>
-                <li><a href="/savings" class="{% if request.url.path == '/savings' %}active{% endif %}">Savings</a></li>
-                <li><a href="/borrowing"
-                        class="{% if request.url.path == '/borrowing' %}active{% endif %}">Borrowing</a></li>
+                <li><a href="/#chit-plans">Chit Plans</a></li>
                 <li><a href="/property" class="{% if request.url.path == '/property' %}active{% endif %}">Property</a>
                 </li>
                 <li><a href="/insurance"
                         class="{% if request.url.path == '/insurance' %}active{% endif %}">Insurance</a></li>
-                <li><a href="/chits" class="nav-chits {% if request.url.path == '/chits' %}active{% endif %}">💰 Chits</a></li>
-                <li><a href="/marketing" class="nav-marketing {% if request.url.path == '/marketing' %}active{% endif %}">🚀 Marketing</a></li>
+
+                <li class="dropdown">
+                    <a href="#"
+                        class="{% if request.url.path in ['/investment', '/savings', '/borrowing'] %}active{% endif %}">Services</a>
+                    <div class="dropdown-content">
+                        <a href="/investment">Investment</a>
+                        <a href="/savings">Savings</a>
+                        <a href="/borrowing">Borrowings</a>
+                    </div>
+                </li>
+
+                <li><a href="/marketing"
+                        class="nav-marketing {% if request.url.path == '/marketing' %}active{% endif %}">Marketing</a>
+                </li>
                 <li><a href="#" class="navbar-cta" data-open-modal>Enquire Now</a></li>
             </ul>
         </div>
@@ -71,7 +99,7 @@
                 <div class="footer-brand">
                     <div class="logo">
                         <div class="logo-icon">CT</div>
-                        <span style="color: white; font-weight: 600;">CrawlUpTrueCare</span>
+                        <span style="color: white; font-weight: 600;">CrawlUp TrueCare</span>
                     </div>
                     <p>With over 24 years of experience in financial services, we help individuals and families achieve
                         their financial goals through expert guidance and trusted solutions.</p>
@@ -81,6 +109,7 @@
                     <h4>Quick Links</h4>
                     <ul class="footer-links">
                         <li><a href="/">Home</a></li>
+                        <li><a href="/services">Services</a></li> <!-- Added Services -->
                         <li><a href="/investment">Investment</a></li>
                         <li><a href="/savings">Savings</a></li>
                         <li><a href="/borrowing">Borrowing</a></li>
@@ -92,16 +121,21 @@
                     <ul class="footer-links">
                         <li><a href="/property">Property</a></li>
                         <li><a href="/insurance">Insurance</a></li>
-                        <li><a href="/chits" class="chits-link">💰 Chit Funds</a></li>
-                        <li><a href="/marketing" class="marketing-link">🚀 Digital Marketing</a></li>
+                        <li><a href="/" class="chits-link">💰 Chit Funds</a></li> <!-- Updated link -->
+                        <li><a href="/marketing" class="marketing-link">Digital Marketing</a></li>
                     </ul>
+
                 </div>
 
                 <div>
                     <h4>Contact Us</h4>
                     <ul class="footer-links footer-contact">
                         <li>📍 Andhra Pradesh & Telangana</li>
-                        <li>📞 +91 79979 93989</li>
+                        <li><a href="tel:+918333879899" style="color: inherit; text-decoration: none;"><i
+                                    class="fas fa-phone-alt"></i> +91 83338 79899</a></li>
+                        <li><a href="https://wa.me/918333879899" target="_blank"
+                                style="color: inherit; text-decoration: none;"><i class="fab fa-whatsapp"
+                                    style="font-size: 1.5rem; vertical-align: middle; color: #25D366;"></i></a></li>
                         <li>✉️ crawlupdigital@gmail.com</li>
                     </ul>
                 </div>

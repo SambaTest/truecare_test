@@ -7,6 +7,7 @@ from fastapi.templating import Jinja2Templates
 from sqlalchemy.ext.asyncio import AsyncSession
 from ..database import get_db
 from ..config import DATABASE_ENABLED
+from ..seo_data import get_combined_keywords, get_all_districts
 
 router = APIRouter()
 templates = Jinja2Templates(directory="app/templates")
@@ -14,7 +15,20 @@ templates = Jinja2Templates(directory="app/templates")
 
 @router.get("/", response_class=HTMLResponse)
 async def home(request: Request):
-    """Home page"""
+    """Home page - Now serving Chits page as requested"""
+    keywords = get_combined_keywords()
+    districts = get_all_districts()
+    return templates.TemplateResponse("public/chits.html", {
+        "request": request,
+        "meta_keywords": keywords,
+        "districts": districts,
+        "meta_description": "Official Kapil Chits Authorized Advisor. Secure savings and investment plans available in " + ", ".join(districts[:5]) + " and all across Andhra Pradesh & Telangana."
+    })
+
+
+@router.get("/services", response_class=HTMLResponse)
+async def services(request: Request):
+    """Services page - Previously the Home page"""
     return templates.TemplateResponse("public/home.html", {"request": request})
 
 
@@ -68,8 +82,9 @@ async def marketing(request: Request):
 
 @router.get("/chits", response_class=HTMLResponse)
 async def chits(request: Request):
-    """Chit Fund services page"""
+    """Chits page"""
     return templates.TemplateResponse("public/chits.html", {"request": request})
+
 
 
 @router.post("/submit-enquiry")
@@ -108,6 +123,72 @@ async def submit_enquiry(
         # In serverless mode without DB, just log the enquiry
         # In production, you could send this to an external service (email, webhook, etc.)
         print(f"📧 New Enquiry (serverless mode): {full_name} - {mobile} - {service_type}")
+    
+    # Return success page
+    return templates.TemplateResponse("public/thank_you.html", {
+        "request": request,
+        "name": full_name
+    })
+
+
+@router.post("/submit-chit-enquiry")
+async def submit_chit_enquiry(
+    request: Request,
+    full_name: str = Form(...),
+    mobile: str = Form(...),
+    chit_value: str = Form(None),
+    goal: str = Form(None),
+    min_budget: str = Form(None),
+    max_budget: str = Form(None),
+    description: str = Form(None),
+    db: AsyncSession = Depends(get_db)
+):
+    """Handle chit fund enquiry form submission with budget details"""
+    
+    # Format the service type with all chit details
+    goal_labels = {
+        'all': 'General Interest',
+        'save': 'Save Money',
+        'advance': 'Get Advance',
+        'grow': 'Grow Wealth'
+    }
+    goal_text = goal_labels.get(goal, goal) if goal else 'Not specified'
+    
+    # Format budget range
+    budget_range = ""
+    if min_budget:
+        budget_range += f"Min: ₹{int(min_budget):,}/month"
+    if max_budget:
+        budget_range += f" | Max: ₹{int(max_budget):,}/month" if budget_range else f"Max: ₹{int(max_budget):,}/month"
+    
+    service_type = f"Chit Fund - {chit_value}" if chit_value else "Chit Fund Enquiry"
+    
+    # Compile message with all details
+    full_message = f"""
+Goal: {goal_text}
+Budget: {budget_range if budget_range else 'Not specified'}
+Interested In: {chit_value if chit_value else 'General'}
+---
+{description if description else 'No additional comments'}
+    """.strip()
+    
+    # If database is enabled, save to database
+    if DATABASE_ENABLED and db is not None:
+        from ..models.enquiry import Enquiry
+        enquiry = Enquiry(
+            full_name=full_name,
+            mobile=mobile,
+            service_type=service_type,
+            investment_amount=budget_range if budget_range else None,
+            message=full_message
+        )
+        db.add(enquiry)
+        await db.commit()
+    else:
+        # In serverless mode without DB, just log the enquiry
+        print(f"📧 New Chit Enquiry: {full_name} - {mobile} - {chit_value}")
+        print(f"   Goal: {goal_text} | Budget: {budget_range}")
+        print(f"   Description: {description}")
     
     # Return success page
     return templates.TemplateResponse("public/thank_you.html", {

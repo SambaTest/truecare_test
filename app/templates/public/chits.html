@@ -1,82 +1,163 @@
 {% extends "base.html" %}
 
-{% block title %}Chit Plans | CrawlUpTrueCare - ₹1 Lakh to ₹2 Crore{% endblock %}
+{% block title %}Chit Plans | Kapil Chits - ₹1 Lakh to ₹2 Crore{% endblock %}
+
+{% block extra_css %}
+<!-- Swiper CSS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+{% endblock %}
+
+
 
 {% block content %}
-<!-- Hero Section -->
-<section class="chit-hero">
-    <div class="chit-hero-overlay"></div>
-    <div class="chit-hero-content">
-        <div class="chit-hero-left">
-            <span class="chit-badge">🏆 24+ Years of Proven Trust</span>
-            <h1 class="chit-hero-title">
-                <span class="chit-title-highlight">SMART SAVINGS</span>
-                Secure Your Future with <span class="chit-gradient-text">Trusted Chits</span>
-            </h1>
-            <p class="chit-hero-subtitle">From ₹1 Lakh to ₹2 Crore - Plans for Every Budget. Village to City - For Everyone!</p>
-            
-            <div class="chit-hero-stats">
-                <div class="chit-stat-item"><span class="chit-stat-number">24+</span><span class="chit-stat-label">Years Experience</span></div>
-                <div class="chit-stat-item"><span class="chit-stat-number">₹200Cr+</span><span class="chit-stat-label">Funds Managed</span></div>
-                <div class="chit-stat-item"><span class="chit-stat-number">10L+</span><span class="chit-stat-label">Happy Customers</span></div>
-            </div>
-            
-            <div class="chit-hero-buttons">
-                <a href="#chit-plans" class="btn-chit-primary"><i class="fas fa-coins"></i> Explore Plans</a>
-                <a href="/contact" class="btn-chit-secondary"><i class="fas fa-phone-alt"></i> Speak to Advisor</a>
-            </div>
-        </div>
-        
-        <div class="chit-hero-right">
-            <div class="chit-earnings-card">
-                <div class="earnings-header">
-                    <span class="earnings-label">Maximum Bid Payable</span>
-                    <span class="earnings-trend"><i class="fas fa-arrow-up"></i> Up to 95L</span>
-                </div>
-                <div class="earnings-amount">₹95,00,000</div>
-                <div class="earnings-subtitle">On ₹1 Crore Chit (50 months)</div>
-                <div class="earnings-graph">
-                    <div class="graph-bar" style="height: 30%;"></div>
-                    <div class="graph-bar" style="height: 45%;"></div>
-                    <div class="graph-bar" style="height: 55%;"></div>
-                    <div class="graph-bar" style="height: 70%;"></div>
-                    <div class="graph-bar" style="height: 80%;"></div>
-                    <div class="graph-bar active" style="height: 95%;"></div>
+<!-- Hero Slider Section -->
+<section class="hero-slider-container">
+    <div class="swiper heroSwiper" style="height: 100%;">
+        <div class="swiper-wrapper">
+            <!-- Slide 1: Family Future (Trust & Savings) -->
+            <div class="swiper-slide hero-slide" style="background-image: url('/static/images/hero_family.png');">
+                <div class="hero-slide-overlay"
+                    style="background: linear-gradient(90deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.4) 100%);"></div>
+                <div class="hero-slide-content">
+                    <span class="chit-badge glass-effect"
+                        style="color: var(--white); background: rgba(255, 255, 255, 0.2); border: 1px solid rgba(255,255,255,0.4);">🕊️
+                        Trusted by Lakhs</span>
+                    <h1 class="hero-slide-title">Sow the Seeds of a<br><span style="color: var(--gold);">Prosperous
+                            Tomorrow</span>
+                    </h1>
+                    <p class="hero-slide-subtitle">Secure your family's future with India's most trusted financial
+                        companion. Save smart, live proud.</p>
+                    <div class="chit-hero-buttons" style="justify-content: center;">
+                        <a href="#chit-plans" class="btn-chit-primary pulsate">Start Saving Today</a>
+                    </div>
                 </div>
             </div>
-            <div class="chit-trust-badge"><i class="fas fa-shield-alt"></i><div><span class="trust-title">Govt. Registered</span><span class="trust-subtitle">100% Secure</span></div></div>
+
+            <!-- Slide 2: Dream Home (Construction) -->
+            <div class="swiper-slide hero-slide" style="background-image: url('/static/images/hero_home.png');">
+                <div class="hero-slide-overlay"
+                    style="background: linear-gradient(90deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.4) 100%);"></div>
+                <div class="hero-slide-content">
+                    <span class="chit-badge glass-effect"
+                        style="color: var(--white); background: rgba(255, 255, 255, 0.2); border: 1px solid rgba(255,255,255,0.4);">🏠
+                        Dream Home</span>
+                    <h1 class="hero-slide-title">Build Your<br><span style="color: var(--gold);">Own House</span></h1>
+                    <p class="hero-slide-subtitle">Get the lump sum you need for construction or renovation without the
+                        hassle of bank loans.</p>
+                    <div class="chit-hero-buttons" style="justify-content: center;">
+                        <a href="#chit-plans" class="btn-chit-primary pulsate">Plan Your Home</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 3: Wedding (Gold & Celebration) -->
+            <div class="swiper-slide hero-slide" style="background-image: url('/static/images/hero_wedding.png');">
+                <div class="hero-slide-overlay"
+                    style="background: linear-gradient(90deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.4) 100%);"></div>
+                <div class="hero-slide-content">
+                    <span class="chit-badge glass-effect"
+                        style="color: var(--white); background: rgba(255, 255, 255, 0.2); border: 1px solid rgba(255,255,255,0.4);">💍
+                        Wedding Goals</span>
+                    <h1 class="hero-slide-title">Celebrate Life's<br><span style="color: var(--gold);">Biggest
+                            Moments</span></h1>
+                    <p class="hero-slide-subtitle">From gold jewellery to grand celebrations, plan your daughter's
+                        marriage with ease and dignity.</p>
+                    <div class="chit-hero-buttons" style="justify-content: center;">
+                        <a href="#chit-plans" class="btn-chit-primary pulsate">Plan Wedding</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 4: Business Growth (Shop/Trade) -->
+            <div class="swiper-slide hero-slide" style="background-image: url('/static/images/hero_business.png');">
+                <div class="hero-slide-overlay"
+                    style="background: linear-gradient(90deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.4) 100%);"></div>
+                <div class="hero-slide-content">
+                    <span class="chit-badge glass-effect"
+                        style="color: var(--white); background: rgba(255, 255, 255, 0.2); border: 1px solid rgba(255,255,255,0.4);">🚀
+                        Business Expansion</span>
+                    <h1 class="hero-slide-title">Fuel Your<br><span style="color: var(--gold);">Business Dreams</span>
+                    </h1>
+                    <p class="hero-slide-subtitle">Instant working capital for stock, expansion, or new equipment. Grow
+                        your business on your terms.</p>
+                    <div class="chit-hero-buttons" style="justify-content: center;">
+                        <a href="#chit-plans" class="btn-chit-primary pulsate">Grow Business</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 5: Education (Child Future) -->
+            <div class="swiper-slide hero-slide" style="background-image: url('/static/images/hero_student.png');">
+                <div class="hero-slide-overlay"
+                    style="background: linear-gradient(90deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.4) 100%);"></div>
+                <div class="hero-slide-content">
+                    <span class="chit-badge glass-effect"
+                        style="color: var(--white); background: rgba(255, 255, 255, 0.2); border: 1px solid rgba(255,255,255,0.4);">🎓
+                        Child's Education</span>
+                    <h1 class="hero-slide-title">Empower Their<br><span style="color: var(--gold);">Future
+                            Success</span></h1>
+                    <p class="hero-slide-subtitle">Give them the best engineering or medical education. Start investing
+                        in their dreams today.</p>
+                    <div class="chit-hero-buttons" style="justify-content: center;">
+                        <a href="#chit-plans" class="btn-chit-primary pulsate">Secure Future</a>
+                    </div>
+                </div>
+            </div>
         </div>
+
+        <!-- Constant Speak to Advisor Button -->
+        <a href="/contact" class="floating-advisor-btn glass-effect pulsate">Speak to Advisor</a>
+
+        <!-- Slider Controls -->
+        <div class="slider-nav-btn prev-btn"><i class="fas fa-chevron-left"></i></div>
+        <div class="slider-nav-btn next-btn"><i class="fas fa-chevron-right"></i></div>
+        <div class="slider-dots"></div>
     </div>
 </section>
 
-<!-- Audience Selector -->
-<section class="audience-selector-section">
+
+
+<!-- Smart Filter Section -->
+<section class="chit-smart-filter" id="find-plan">
     <div class="container">
-        <h2 class="audience-title">Who Are You?</h2>
-        <p class="audience-subtitle">Select your profile to see plans tailored for you</p>
-        <div class="audience-cards">
-            <div class="audience-card active" data-audience="all" onclick="filterByAudience('all')">
-                <div class="audience-icon"><i class="fas fa-users"></i></div>
-                <h3>All Plans</h3>
-                <p>View complete range</p>
-            </div>
-            <div class="audience-card" data-audience="village" onclick="filterByAudience('village')">
-                <div class="audience-icon village"><i class="fas fa-home"></i></div>
-                <h3>Village Level</h3>
-                <p>₹1L - ₹5L Plans</p>
-                <span class="audience-tag">Starting ₹1,340/month</span>
-            </div>
-            <div class="audience-card" data-audience="town" onclick="filterByAudience('town')">
-                <div class="audience-icon town"><i class="fas fa-building"></i></div>
-                <h3>Town Level</h3>
-                <p>₹5L - ₹25L Plans</p>
-                <span class="audience-tag">Starting ₹6,600/month</span>
-            </div>
-            <div class="audience-card" data-audience="city" onclick="filterByAudience('city')">
-                <div class="audience-icon city"><i class="fas fa-city"></i></div>
-                <h3>City Level</h3>
-                <p>₹25L - ₹2Cr Plans</p>
-                <span class="audience-tag">High Value Returns</span>
+        <div class="filter-card">
+            <h2 class="filter-title">🎯 Find Your Perfect Chit Plan</h2>
+
+            <div class="filter-compact-row">
+                <!-- Budget Range Dropdowns -->
+                <div class="filter-compact-item budget-filter-item">
+                    <label class="filter-label">💵 Select Your Monthly Budget</label>
+                    <div class="budget-dropdowns">
+                        <select id="minAmount" class="budget-dropdown" onchange="filterPlans()">
+                            <option value="0">Min ₹</option>
+                            <option value="1000">₹1,000</option>
+                            <option value="2000">₹2,000</option>
+                            <option value="5000">₹5,000</option>
+                            <option value="10000">₹10,000</option>
+                            <option value="20000">₹20,000</option>
+                            <option value="50000">₹50,000</option>
+                            <option value="100000">₹1 Lakh</option>
+                        </select>
+                        <span class="budget-separator">to</span>
+                        <select id="maxAmount" class="budget-dropdown" onchange="filterPlans()">
+                            <option value="999999999">Max ₹</option>
+                            <option value="5000">₹5,000</option>
+                            <option value="10000">₹10,000</option>
+                            <option value="20000">₹20,000</option>
+                            <option value="50000">₹50,000</option>
+                            <option value="100000">₹1 Lakh</option>
+                            <option value="200000">₹2 Lakh</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Plan Count -->
+                <div class="filter-compact-item filter-result-item">
+                    <div class="plan-count-badge">
+                        <span id="planCount">23</span>
+                        <small id="planCountLabel">Total Plans</small>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
@@ -90,7 +171,7 @@
             <h2 class="section-title">Choose Your Perfect Plan</h2>
             <p class="section-subtitle">From ₹1 Lakh to ₹2 Crore - Transparent & Trustworthy</p>
         </div>
-        
+
         <!-- Filter Tabs -->
         <div class="chit-filter-tabs">
             <button class="chit-filter-btn active" data-filter="all">All Plans</button>
@@ -99,10 +180,364 @@
             <button class="chit-filter-btn" data-filter="40">40 Months</button>
             <button class="chit-filter-btn" data-filter="50">50 Months</button>
         </div>
-        
+
+        <!-- Mobile Accordion View (Hidden on Desktop) -->
+        <div class="chit-plans-accordion" id="plansAccordion">
+
+            <!-- ₹1 Crore Plans -->
+            <div class="accordion-group" data-value="10000000">
+                <div class="accordion-header">
+                    <div class="acc-amount">₹1 Crore</div>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="accordion-body">
+                    <div class="acc-plan-row" data-duration="50">
+                        <div class="acc-plan-info">
+                            <span class="acc-duration">50 Months</span>
+                            <span class="acc-emi">EMI: ₹1,30,000 - ₹2,00,000</span>
+                            <span class="acc-takehome">Take Home: ₹60L - ₹95L</span>
+                        </div>
+                        <button class="acc-enquiry-btn" onclick="openEnquiryModal('₹1 Crore - 50 months')">I'm
+                            Interested</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ₹50 Lakh Plans -->
+            <div class="accordion-group" data-value="5000000">
+                <div class="accordion-header">
+                    <div class="acc-amount">₹50 Lakh</div>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="accordion-body">
+                    <div class="acc-plan-row" data-duration="50">
+                        <div class="acc-plan-info">
+                            <span class="acc-duration">50 Months</span>
+                            <span class="acc-emi">EMI: ₹65,000 - ₹1,00,000</span>
+                            <span class="acc-takehome">Take Home: ₹30L - ₹47.5L</span>
+                        </div>
+                        <button class="acc-enquiry-btn" onclick="openEnquiryModal('₹50 Lakh - 50 months')">I'm
+                            Interested</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ₹30 Lakh Plans -->
+            <div class="accordion-group" data-value="3000000">
+                <div class="accordion-header">
+                    <div class="acc-amount">₹30 Lakh</div>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="accordion-body">
+                    <div class="acc-plan-row" data-duration="50">
+                        <div class="acc-plan-info">
+                            <span class="acc-duration">50 Months</span>
+                            <span class="acc-emi">EMI: ₹39,000 - ₹60,000</span>
+                            <span class="acc-takehome">Take Home: ₹18L - ₹28.5L</span>
+                        </div>
+                        <button class="acc-enquiry-btn" onclick="openEnquiryModal('₹30 Lakh - 50 months')">I'm
+                            Interested</button>
+                    </div>
+                    <div class="acc-plan-row" data-duration="30">
+                        <div class="acc-plan-info">
+                            <span class="acc-duration">30 Months</span>
+                            <span class="acc-emi">EMI: ₹75,000 - ₹1,00,000</span>
+                            <span class="acc-takehome">Take Home: ₹21L - ₹28.5L</span>
+                        </div>
+                        <button class="acc-enquiry-btn" onclick="openEnquiryModal('₹30 Lakh - 30 months')">I'm
+                            Interested</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ₹25 Lakh Plans -->
+            <div class="accordion-group" data-value="2500000">
+                <div class="accordion-header">
+                    <div class="acc-amount">₹25 Lakh</div>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="accordion-body">
+                    <div class="acc-plan-row" data-duration="50">
+                        <div class="acc-plan-info">
+                            <span class="acc-duration">50 Months</span>
+                            <span class="acc-emi">EMI: ₹32,500 - ₹50,000</span>
+                            <span class="acc-takehome">Take Home: ₹15L - ₹23.75L</span>
+                        </div>
+                        <button class="acc-enquiry-btn" onclick="openEnquiryModal('₹25 Lakh - 50 months')">I'm
+                            Interested</button>
+                    </div>
+                    <div class="acc-plan-row" data-duration="25">
+                        <div class="acc-plan-info">
+                            <span class="acc-duration">25 Months</span>
+                            <span class="acc-emi">EMI: ₹75,000 - ₹1,00,000</span>
+                            <span class="acc-takehome">Take Home: ₹17.5L - ₹23.75L</span>
+                        </div>
+                        <button class="acc-enquiry-btn" onclick="openEnquiryModal('₹25 Lakh - 25 months')">I'm
+                            Interested</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ₹20 Lakh Plans -->
+            <div class="accordion-group" data-value="2000000">
+                <div class="accordion-header">
+                    <div class="acc-amount">₹20 Lakh</div>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="accordion-body">
+                    <div class="acc-plan-row" data-duration="50">
+                        <div class="acc-plan-info">
+                            <span class="acc-duration">50 Months</span>
+                            <span class="acc-emi">EMI: ₹26,000 - ₹40,000</span>
+                            <span class="acc-takehome">Take Home: ₹12L - ₹19L</span>
+                        </div>
+                        <button class="acc-enquiry-btn" onclick="openEnquiryModal('₹20 Lakh - 50 months')">I'm
+                            Interested</button>
+                    </div>
+                    <div class="acc-plan-row" data-duration="40">
+                        <div class="acc-plan-info">
+                            <span class="acc-duration">40 Months</span>
+                            <span class="acc-emi">EMI: ₹35,000 - ₹50,000</span>
+                            <span class="acc-takehome">Take Home: ₹13L - ₹19L</span>
+                        </div>
+                        <button class="acc-enquiry-btn" onclick="openEnquiryModal('₹20 Lakh - 40 months')">I'm
+                            Interested</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ₹15 Lakh Plans -->
+            <div class="accordion-group" data-value="1500000">
+                <div class="accordion-header">
+                    <div class="acc-amount">₹15 Lakh</div>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="accordion-body">
+                    <div class="acc-plan-row" data-duration="50">
+                        <div class="acc-plan-info">
+                            <span class="acc-duration">50 Months</span>
+                            <span class="acc-emi">EMI: ₹19,500 - ₹30,000</span>
+                            <span class="acc-takehome">Take Home: ₹9L - ₹14.25L</span>
+                        </div>
+                        <button class="acc-enquiry-btn" onclick="openEnquiryModal('₹15 Lakh - 50 months')">I'm
+                            Interested</button>
+                    </div>
+                    <div class="acc-plan-row" data-duration="30">
+                        <div class="acc-plan-info">
+                            <span class="acc-duration">30 Months</span>
+                            <span class="acc-emi">EMI: ₹37,500 - ₹50,000</span>
+                            <span class="acc-takehome">Take Home: ₹10.5L - ₹14.25L</span>
+                        </div>
+                        <button class="acc-enquiry-btn" onclick="openEnquiryModal('₹15 Lakh - 30 months')">I'm
+                            Interested</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ₹10 Lakh Plans -->
+            <div class="accordion-group" data-value="1000000">
+                <div class="accordion-header">
+                    <div class="acc-amount">₹10 Lakh</div>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="accordion-body">
+                    <div class="acc-plan-row" data-duration="50">
+                        <div class="acc-plan-info">
+                            <span class="acc-duration">50 Months</span>
+                            <span class="acc-emi">EMI: ₹13,200 - ₹20,000</span>
+                            <span class="acc-takehome">Take Home: ₹6L - ₹9.4L</span>
+                        </div>
+                        <button class="acc-enquiry-btn" onclick="openEnquiryModal('₹10 Lakh - 50 months')">I'm
+                            Interested</button>
+                    </div>
+                    <div class="acc-plan-row" data-duration="40">
+                        <div class="acc-plan-info">
+                            <span class="acc-duration">40 Months</span>
+                            <span class="acc-emi">EMI: ₹17,500 - ₹25,000</span>
+                            <span class="acc-takehome">Take Home: ₹6.5L - ₹9.5L</span>
+                        </div>
+                        <button class="acc-enquiry-btn" onclick="openEnquiryModal('₹10 Lakh - 40 months')">I'm
+                            Interested</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ₹6 Lakh Plans -->
+            <div class="accordion-group" data-value="600000">
+                <div class="accordion-header">
+                    <div class="acc-amount">₹6 Lakh</div>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="accordion-body">
+                    <div class="acc-plan-row" data-duration="30">
+                        <div class="acc-plan-info">
+                            <span class="acc-duration">30 Months</span>
+                            <span class="acc-emi">EMI: ₹15,000 - ₹20,000</span>
+                            <span class="acc-takehome">Take Home: ₹4.2L - ₹5.7L</span>
+                        </div>
+                        <button class="acc-enquiry-btn" onclick="openEnquiryModal('₹6 Lakh - 30 months')">I'm
+                            Interested</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ₹5 Lakh Plans -->
+            <div class="accordion-group" data-value="500000">
+                <div class="accordion-header">
+                    <div class="acc-amount">₹5 Lakh</div>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="accordion-body">
+                    <div class="acc-plan-row" data-duration="50">
+                        <div class="acc-plan-info">
+                            <span class="acc-duration">50 Months</span>
+                            <span class="acc-emi">EMI: ₹6,600 - ₹10,000</span>
+                            <span class="acc-takehome">Take Home: ₹3L - ₹4.7L</span>
+                        </div>
+                        <button class="acc-enquiry-btn" onclick="openEnquiryModal('₹5 Lakh - 50 months')">I'm
+                            Interested</button>
+                    </div>
+                    <div class="acc-plan-row" data-duration="40">
+                        <div class="acc-plan-info">
+                            <span class="acc-duration">40 Months</span>
+                            <span class="acc-emi">EMI: ₹8,750 - ₹12,500</span>
+                            <span class="acc-takehome">Take Home: ₹3.25L - ₹4.75L</span>
+                        </div>
+                        <button class="acc-enquiry-btn" onclick="openEnquiryModal('₹5 Lakh - 40 months')">I'm
+                            Interested</button>
+                    </div>
+                    <div class="acc-plan-row" data-duration="25">
+                        <div class="acc-plan-info">
+                            <span class="acc-duration">25 Months</span>
+                            <span class="acc-emi">EMI: ₹15,000 - ₹20,000</span>
+                            <span class="acc-takehome">Take Home: ₹3.5L - ₹4.75L</span>
+                        </div>
+                        <button class="acc-enquiry-btn" onclick="openEnquiryModal('₹5 Lakh - 25 months')">I'm
+                            Interested</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ₹3 Lakh Plans -->
+            <div class="accordion-group" data-value="300000">
+                <div class="accordion-header">
+                    <div class="acc-amount">₹3 Lakh</div>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="accordion-body">
+                    <div class="acc-plan-row" data-duration="50">
+                        <div class="acc-plan-info">
+                            <span class="acc-duration">50 Months</span>
+                            <span class="acc-emi">EMI: ₹4,020 - ₹6,000</span>
+                            <span class="acc-takehome">Take Home: ₹1.8L - ₹2.79L</span>
+                        </div>
+                        <button class="acc-enquiry-btn" onclick="openEnquiryModal('₹3 Lakh - 50 months')">I'm
+                            Interested</button>
+                    </div>
+                    <div class="acc-plan-row" data-duration="30">
+                        <div class="acc-plan-info">
+                            <span class="acc-duration">30 Months</span>
+                            <span class="acc-emi">EMI: ₹7,500 - ₹10,000</span>
+                            <span class="acc-takehome">Take Home: ₹2.1L - ₹2.85L</span>
+                        </div>
+                        <button class="acc-enquiry-btn" onclick="openEnquiryModal('₹3 Lakh - 30 months')">I'm
+                            Interested</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ₹2 Lakh Plans -->
+            <div class="accordion-group" data-value="200000">
+                <div class="accordion-header">
+                    <div class="acc-amount">₹2 Lakh</div>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="accordion-body">
+                    <div class="acc-plan-row" data-duration="50">
+                        <div class="acc-plan-info">
+                            <span class="acc-duration">50 Months</span>
+                            <span class="acc-emi">EMI: ₹2,680 - ₹4,000</span>
+                            <span class="acc-takehome">Take Home: ₹1.2L - ₹1.86L</span>
+                        </div>
+                        <button class="acc-enquiry-btn" onclick="openEnquiryModal('₹2 Lakh - 50 months')">I'm
+                            Interested</button>
+                    </div>
+                    <div class="acc-plan-row" data-duration="40">
+                        <div class="acc-plan-info">
+                            <span class="acc-duration">40 Months</span>
+                            <span class="acc-emi">EMI: ₹3,550 - ₹5,000</span>
+                            <span class="acc-takehome">Take Home: ₹1.3L - ₹1.88L</span>
+                        </div>
+                        <button class="acc-enquiry-btn" onclick="openEnquiryModal('₹2 Lakh - 40 months')">I'm
+                            Interested</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ₹1 Lakh Plans -->
+            <div class="accordion-group" data-value="100000">
+                <div class="accordion-header">
+                    <div class="acc-amount">₹1 Lakh</div>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="accordion-body">
+                    <div class="acc-plan-row" data-duration="50">
+                        <div class="acc-plan-info">
+                            <span class="acc-duration">50 Months</span>
+                            <span class="acc-emi">EMI: ₹1,340 - ₹2,000</span>
+                            <span class="acc-takehome">Take Home: ₹60K - ₹93K</span>
+                        </div>
+                        <button class="acc-enquiry-btn" onclick="openEnquiryModal('₹1 Lakh - 50 months')">I'm
+                            Interested</button>
+                    </div>
+                    <div class="acc-plan-row" data-duration="40">
+                        <div class="acc-plan-info">
+                            <span class="acc-duration">40 Months</span>
+                            <span class="acc-emi">EMI: ₹1,775 - ₹2,500</span>
+                            <span class="acc-takehome">Take Home: ₹65K - ₹94K</span>
+                        </div>
+                        <button class="acc-enquiry-btn" onclick="openEnquiryModal('₹1 Lakh - 40 months')">I'm
+                            Interested</button>
+                    </div>
+                    <div class="acc-plan-row" data-duration="25">
+                        <div class="acc-plan-info">
+                            <span class="acc-duration">25 Months</span>
+                            <span class="acc-emi">EMI: ₹3,000 - ₹4,000</span>
+                            <span class="acc-takehome">Take Home: ₹70K - ₹95K</span>
+                        </div>
+                        <button class="acc-enquiry-btn" onclick="openEnquiryModal('₹1 Lakh - 25 months')">I'm
+                            Interested</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         <!-- Plans Grid -->
         <div class="chit-plans-grid" id="plansGrid">
-            <!-- ₹1 Crore Plan -->
+            <!-- ₹2 Crore - 50 months (Mega) -->
+            <div class="chit-plan-card premium" data-duration="50" data-audience="city" data-value="20000000">
+                <div class="plan-ribbon"
+                    style="background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%); color: #000;">Mega Chit</div>
+                <div class="plan-image" style="background: linear-gradient(135deg, #1a365d 0%, #000 100%);">
+                    <span class="plan-amount-badge">₹2 Crore</span>
+                    <div class="plan-icon"><i class="fas fa-crown"></i></div>
+                </div>
+                <div class="plan-content">
+                    <div class="plan-header">
+                        <h3 class="plan-title">Mega Group</h3><span class="plan-duration">50 months</span>
+                    </div>
+                    <div class="plan-details">
+                        <div class="plan-detail-row"><span>Monthly EMI</span><strong>₹2,60,000 - ₹4,00,000</strong>
+                        </div>
+                        <div class="plan-detail-row highlight"><span>Take Home Amount</span><strong>₹1,20,00,000 -
+                                ₹1,90,00,000</strong></div>
+                    </div>
+                    <button class="plan-view-btn" onclick="openEnquiryModal('₹2 Crore - 50 months')">I'm Interested <i
+                            class="fas fa-arrow-right"></i></button>
+                </div>
+            </div>
+
+            <!-- ₹1 Crore - 50 months (Premium) -->
             <div class="chit-plan-card premium" data-duration="50" data-audience="city" data-value="10000000">
                 <div class="plan-ribbon">Premium</div>
                 <div class="plan-image" style="background: linear-gradient(135deg, #1a365d 0%, #2d4a7c 100%);">
@@ -110,38 +545,61 @@
                     <div class="plan-icon"><i class="fas fa-crown"></i></div>
                 </div>
                 <div class="plan-content">
-                    <div class="plan-header"><h3 class="plan-title">Elite Plan</h3><span class="plan-duration">50 months</span></div>
-                    <div class="plan-audience-tag city"><i class="fas fa-city"></i> City Level</div>
-                    <div class="plan-details">
-                        <div class="plan-detail-row"><span>Monthly (Min)</span><strong>₹1,30,000</strong></div>
-                        <div class="plan-detail-row"><span>Monthly (Max)</span><strong>₹2,00,000</strong></div>
-                        <div class="plan-detail-row highlight"><span>Bid Payable</span><strong>₹60L - ₹95L</strong></div>
-                        <div class="plan-detail-row"><span>1st Installment</span><strong>₹2,01,000</strong></div>
+                    <div class="plan-header">
+                        <h3 class="plan-title">Elite Plan</h3><span class="plan-duration">50 months</span>
                     </div>
-                    <button class="plan-view-btn" onclick="openEnquiryModal('₹1 Crore - 50 months')">Enquire Now <i class="fas fa-arrow-right"></i></button>
+                    <div class="plan-details">
+                        <div class="plan-detail-row"><span>Monthly EMI</span><strong>₹1,30,000 - ₹2,00,000</strong>
+                        </div>
+                        <div class="plan-detail-row highlight"><span>Take Home Amount</span><strong>₹60,00,000 -
+                                ₹95,00,000</strong></div>
+                    </div>
+                    <button class="plan-view-btn" onclick="openEnquiryModal('₹1 Crore - 50 months')">I'm Interested <i
+                            class="fas fa-arrow-right"></i></button>
                 </div>
             </div>
 
-            <!-- ₹50 Lakh Plan -->
+            <!-- ₹50 Lakh - 50 months -->
             <div class="chit-plan-card" data-duration="50" data-audience="city" data-value="5000000">
                 <div class="plan-image" style="background: linear-gradient(135deg, #7c3aed 0%, #a855f7 100%);">
                     <span class="plan-amount-badge">₹50 Lakh</span>
                     <div class="plan-icon"><i class="fas fa-gem"></i></div>
                 </div>
                 <div class="plan-content">
-                    <div class="plan-header"><h3 class="plan-title">Wealth Builder</h3><span class="plan-duration">50 months</span></div>
-                    <div class="plan-audience-tag city"><i class="fas fa-city"></i> City Level</div>
-                    <div class="plan-details">
-                        <div class="plan-detail-row"><span>Monthly (Min)</span><strong>₹65,000</strong></div>
-                        <div class="plan-detail-row"><span>Monthly (Max)</span><strong>₹1,00,000</strong></div>
-                        <div class="plan-detail-row highlight"><span>Bid Payable</span><strong>₹30L - ₹47.5L</strong></div>
-                        <div class="plan-detail-row"><span>1st Installment</span><strong>₹1,01,000</strong></div>
+                    <div class="plan-header">
+                        <h3 class="plan-title">Wealth Builder</h3><span class="plan-duration">50 months</span>
                     </div>
-                    <button class="plan-view-btn" onclick="openEnquiryModal('₹50 Lakh - 50 months')">Enquire Now <i class="fas fa-arrow-right"></i></button>
+                    <div class="plan-details">
+                        <div class="plan-detail-row"><span>Monthly EMI</span><strong>₹65,000 - ₹1,00,000</strong></div>
+                        <div class="plan-detail-row highlight"><span>Take Home Amount</span><strong>₹30,00,000 -
+                                ₹47,50,000</strong></div>
+                    </div>
+                    <button class="plan-view-btn" onclick="openEnquiryModal('₹50 Lakh - 50 months')">I'm Interested <i
+                            class="fas fa-arrow-right"></i></button>
                 </div>
             </div>
 
-            <!-- ₹30 Lakh Plans -->
+            <!-- ₹30 Lakh - 50 months -->
+            <div class="chit-plan-card" data-duration="50" data-audience="city" data-value="3000000">
+                <div class="plan-image" style="background: linear-gradient(135deg, #dc2626 0%, #ef4444 100%);">
+                    <span class="plan-amount-badge">₹30 Lakh</span>
+                    <div class="plan-icon"><i class="fas fa-fire"></i></div>
+                </div>
+                <div class="plan-content">
+                    <div class="plan-header">
+                        <h3 class="plan-title">Growth Pro</h3><span class="plan-duration">50 months</span>
+                    </div>
+                    <div class="plan-details">
+                        <div class="plan-detail-row"><span>Monthly EMI</span><strong>₹39,000 - ₹60,000</strong></div>
+                        <div class="plan-detail-row highlight"><span>Take Home Amount</span><strong>₹18,00,000 -
+                                ₹28,50,000</strong></div>
+                    </div>
+                    <button class="plan-view-btn" onclick="openEnquiryModal('₹30 Lakh - 50 months')">I'm Interested <i
+                            class="fas fa-arrow-right"></i></button>
+                </div>
+            </div>
+
+            <!-- ₹30 Lakh - 30 months (Popular) -->
             <div class="chit-plan-card popular" data-duration="30" data-audience="city" data-value="3000000">
                 <div class="popular-badge">🔥 Popular</div>
                 <div class="plan-image" style="background: linear-gradient(135deg, #dc2626 0%, #ef4444 100%);">
@@ -149,15 +607,36 @@
                     <div class="plan-icon"><i class="fas fa-fire"></i></div>
                 </div>
                 <div class="plan-content">
-                    <div class="plan-header"><h3 class="plan-title">Growth Pro</h3><span class="plan-duration">30 months</span></div>
-                    <div class="plan-audience-tag city"><i class="fas fa-city"></i> City Level</div>
-                    <div class="plan-details">
-                        <div class="plan-detail-row"><span>Monthly (Min)</span><strong>₹75,000</strong></div>
-                        <div class="plan-detail-row"><span>Monthly (Max)</span><strong>₹1,00,000</strong></div>
-                        <div class="plan-detail-row highlight"><span>Bid Payable</span><strong>₹21L - ₹28.5L</strong></div>
-                        <div class="plan-detail-row"><span>Foreman Comm.</span><strong>5%</strong></div>
+                    <div class="plan-header">
+                        <h3 class="plan-title">Growth Pro Fast</h3><span class="plan-duration">30 months</span>
                     </div>
-                    <button class="plan-view-btn" onclick="openEnquiryModal('₹30 Lakh - 30 months')">Enquire Now <i class="fas fa-arrow-right"></i></button>
+                    <div class="plan-details">
+                        <div class="plan-detail-row"><span>Monthly EMI</span><strong>₹75,000 - ₹1,00,000</strong></div>
+                        <div class="plan-detail-row highlight"><span>Take Home Amount</span><strong>₹21,00,000 -
+                                ₹28,50,000</strong></div>
+                    </div>
+                    <button class="plan-view-btn" onclick="openEnquiryModal('₹30 Lakh - 30 months')">I'm Interested <i
+                            class="fas fa-arrow-right"></i></button>
+                </div>
+            </div>
+
+            <!-- ₹25 Lakh - 50 months -->
+            <div class="chit-plan-card" data-duration="50" data-audience="city" data-value="2500000">
+                <div class="plan-image" style="background: linear-gradient(135deg, #0d9488 0%, #14b8a6 100%);">
+                    <span class="plan-amount-badge">₹25 Lakh</span>
+                    <div class="plan-icon"><i class="fas fa-chart-line"></i></div>
+                </div>
+                <div class="plan-content">
+                    <div class="plan-header">
+                        <h3 class="plan-title">Smart Investor</h3><span class="plan-duration">50 months</span>
+                    </div>
+                    <div class="plan-details">
+                        <div class="plan-detail-row"><span>Monthly EMI</span><strong>₹32,500 - ₹50,000</strong></div>
+                        <div class="plan-detail-row highlight"><span>Take Home Amount</span><strong>₹15,00,000 -
+                                ₹23,75,000</strong></div>
+                    </div>
+                    <button class="plan-view-btn" onclick="openEnquiryModal('₹25 Lakh - 50 months')">I'm Interested <i
+                            class="fas fa-arrow-right"></i></button>
                 </div>
             </div>
 
@@ -165,17 +644,19 @@
             <div class="chit-plan-card" data-duration="25" data-audience="city" data-value="2500000">
                 <div class="plan-image" style="background: linear-gradient(135deg, #0d9488 0%, #14b8a6 100%);">
                     <span class="plan-amount-badge">₹25 Lakh</span>
-                    <div class="plan-icon"><i class="fas fa-chart-line"></i></div>
+                    <div class="plan-icon"><i class="fas fa-bolt"></i></div>
                 </div>
                 <div class="plan-content">
-                    <div class="plan-header"><h3 class="plan-title">Smart Investor</h3><span class="plan-duration">25 months</span></div>
-                    <div class="plan-audience-tag city"><i class="fas fa-city"></i> City Level</div>
-                    <div class="plan-details">
-                        <div class="plan-detail-row"><span>Monthly (Min)</span><strong>₹75,000</strong></div>
-                        <div class="plan-detail-row"><span>Monthly (Max)</span><strong>₹1,00,000</strong></div>
-                        <div class="plan-detail-row highlight"><span>Bid Payable</span><strong>₹17.5L - ₹23.75L</strong></div>
+                    <div class="plan-header">
+                        <h3 class="plan-title">Quick Investor</h3><span class="plan-duration">25 months</span>
                     </div>
-                    <button class="plan-view-btn" onclick="openEnquiryModal('₹25 Lakh - 25 months')">Enquire Now <i class="fas fa-arrow-right"></i></button>
+                    <div class="plan-details">
+                        <div class="plan-detail-row"><span>Monthly EMI</span><strong>₹75,000 - ₹1,00,000</strong></div>
+                        <div class="plan-detail-row highlight"><span>Take Home Amount</span><strong>₹17,50,000 -
+                                ₹23,75,000</strong></div>
+                    </div>
+                    <button class="plan-view-btn" onclick="openEnquiryModal('₹25 Lakh - 25 months')">I'm Interested <i
+                            class="fas fa-arrow-right"></i></button>
                 </div>
             </div>
 
@@ -186,15 +667,56 @@
                     <div class="plan-icon"><i class="fas fa-rocket"></i></div>
                 </div>
                 <div class="plan-content">
-                    <div class="plan-header"><h3 class="plan-title">Aspirational</h3><span class="plan-duration">50 months</span></div>
-                    <div class="plan-audience-tag town"><i class="fas fa-building"></i> Town Level</div>
-                    <div class="plan-details">
-                        <div class="plan-detail-row"><span>Monthly (Min)</span><strong>₹26,000</strong></div>
-                        <div class="plan-detail-row"><span>Monthly (Max)</span><strong>₹40,000</strong></div>
-                        <div class="plan-detail-row highlight"><span>Bid Payable</span><strong>₹12L - ₹19L</strong></div>
-                        <div class="plan-detail-row"><span>1st Installment</span><strong>₹40,700</strong></div>
+                    <div class="plan-header">
+                        <h3 class="plan-title">Aspirational</h3><span class="plan-duration">50 months</span>
                     </div>
-                    <button class="plan-view-btn" onclick="openEnquiryModal('₹20 Lakh - 50 months')">Enquire Now <i class="fas fa-arrow-right"></i></button>
+                    <div class="plan-details">
+                        <div class="plan-detail-row"><span>Monthly EMI</span><strong>₹26,000 - ₹40,000</strong></div>
+                        <div class="plan-detail-row highlight"><span>Take Home Amount</span><strong>₹12,00,000 -
+                                ₹19,00,000</strong></div>
+                    </div>
+                    <button class="plan-view-btn" onclick="openEnquiryModal('₹20 Lakh - 50 months')">I'm Interested <i
+                            class="fas fa-arrow-right"></i></button>
+                </div>
+            </div>
+
+            <!-- ₹20 Lakh - 40 months -->
+            <div class="chit-plan-card" data-duration="40" data-audience="town" data-value="2000000">
+                <div class="plan-image" style="background: linear-gradient(135deg, #d97706 0%, #f59e0b 100%);">
+                    <span class="plan-amount-badge">₹20 Lakh</span>
+                    <div class="plan-icon"><i class="fas fa-rocket"></i></div>
+                </div>
+                <div class="plan-content">
+                    <div class="plan-header">
+                        <h3 class="plan-title">Aspirational Fast</h3><span class="plan-duration">40 months</span>
+                    </div>
+                    <div class="plan-details">
+                        <div class="plan-detail-row"><span>Monthly EMI</span><strong>₹35,000 - ₹50,000</strong></div>
+                        <div class="plan-detail-row highlight"><span>Take Home Amount</span><strong>₹13,00,000 -
+                                ₹19,00,000</strong></div>
+                    </div>
+                    <button class="plan-view-btn" onclick="openEnquiryModal('₹20 Lakh - 40 months')">I'm Interested <i
+                            class="fas fa-arrow-right"></i></button>
+                </div>
+            </div>
+
+            <!-- ₹15 Lakh - 50 months -->
+            <div class="chit-plan-card" data-duration="50" data-audience="town" data-value="1500000">
+                <div class="plan-image" style="background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);">
+                    <span class="plan-amount-badge">₹15 Lakh</span>
+                    <div class="plan-icon"><i class="fas fa-star"></i></div>
+                </div>
+                <div class="plan-content">
+                    <div class="plan-header">
+                        <h3 class="plan-title">Value Plus</h3><span class="plan-duration">50 months</span>
+                    </div>
+                    <div class="plan-details">
+                        <div class="plan-detail-row"><span>Monthly EMI</span><strong>₹19,500 - ₹30,000</strong></div>
+                        <div class="plan-detail-row highlight"><span>Take Home Amount</span><strong>₹9,00,000 -
+                                ₹14,25,000</strong></div>
+                    </div>
+                    <button class="plan-view-btn" onclick="openEnquiryModal('₹15 Lakh - 50 months')">I'm Interested <i
+                            class="fas fa-arrow-right"></i></button>
                 </div>
             </div>
 
@@ -205,14 +727,36 @@
                     <div class="plan-icon"><i class="fas fa-star"></i></div>
                 </div>
                 <div class="plan-content">
-                    <div class="plan-header"><h3 class="plan-title">Value Plus</h3><span class="plan-duration">30 months</span></div>
-                    <div class="plan-audience-tag town"><i class="fas fa-building"></i> Town Level</div>
-                    <div class="plan-details">
-                        <div class="plan-detail-row"><span>Monthly (Min)</span><strong>₹37,500</strong></div>
-                        <div class="plan-detail-row"><span>Monthly (Max)</span><strong>₹50,000</strong></div>
-                        <div class="plan-detail-row highlight"><span>Bid Payable</span><strong>₹10.5L - ₹14.25L</strong></div>
+                    <div class="plan-header">
+                        <h3 class="plan-title">Value Plus Fast</h3><span class="plan-duration">30 months</span>
                     </div>
-                    <button class="plan-view-btn" onclick="openEnquiryModal('₹15 Lakh - 30 months')">Enquire Now <i class="fas fa-arrow-right"></i></button>
+                    <div class="plan-details">
+                        <div class="plan-detail-row"><span>Monthly EMI</span><strong>₹37,500 - ₹50,000</strong></div>
+                        <div class="plan-detail-row highlight"><span>Take Home Amount</span><strong>₹10,50,000 -
+                                ₹14,25,000</strong></div>
+                    </div>
+                    <button class="plan-view-btn" onclick="openEnquiryModal('₹15 Lakh - 30 months')">I'm Interested <i
+                            class="fas fa-arrow-right"></i></button>
+                </div>
+            </div>
+
+            <!-- ₹10 Lakh - 50 months -->
+            <div class="chit-plan-card" data-duration="50" data-audience="town" data-value="1000000">
+                <div class="plan-image" style="background: linear-gradient(135deg, #059669 0%, #10b981 100%);">
+                    <span class="plan-amount-badge">₹10 Lakh</span>
+                    <div class="plan-icon"><i class="fas fa-trophy"></i></div>
+                </div>
+                <div class="plan-content">
+                    <div class="plan-header">
+                        <h3 class="plan-title">Milestone</h3><span class="plan-duration">50 months</span>
+                    </div>
+                    <div class="plan-details">
+                        <div class="plan-detail-row"><span>Monthly EMI</span><strong>₹13,200 - ₹20,000</strong></div>
+                        <div class="plan-detail-row highlight"><span>Take Home Amount</span><strong>₹6,00,000 -
+                                ₹9,40,000</strong></div>
+                    </div>
+                    <button class="plan-view-btn" onclick="openEnquiryModal('₹10 Lakh - 50 months')">I'm Interested <i
+                            class="fas fa-arrow-right"></i></button>
                 </div>
             </div>
 
@@ -223,19 +767,40 @@
                     <div class="plan-icon"><i class="fas fa-trophy"></i></div>
                 </div>
                 <div class="plan-content">
-                    <div class="plan-header"><h3 class="plan-title">Milestone</h3><span class="plan-duration">40 months</span></div>
-                    <div class="plan-audience-tag town"><i class="fas fa-building"></i> Town Level</div>
-                    <div class="plan-details">
-                        <div class="plan-detail-row"><span>Monthly (Min)</span><strong>₹17,500</strong></div>
-                        <div class="plan-detail-row"><span>Monthly (Max)</span><strong>₹25,000</strong></div>
-                        <div class="plan-detail-row highlight"><span>Bid Payable</span><strong>₹6.5L - ₹9.5L</strong></div>
-                        <div class="plan-detail-row"><span>1st Installment</span><strong>₹20,700</strong></div>
+                    <div class="plan-header">
+                        <h3 class="plan-title">Milestone Fast</h3><span class="plan-duration">40 months</span>
                     </div>
-                    <button class="plan-view-btn" onclick="openEnquiryModal('₹10 Lakh - 40 months')">Enquire Now <i class="fas fa-arrow-right"></i></button>
+                    <div class="plan-details">
+                        <div class="plan-detail-row"><span>Monthly EMI</span><strong>₹17,500 - ₹25,000</strong></div>
+                        <div class="plan-detail-row highlight"><span>Take Home Amount</span><strong>₹6,50,000 -
+                                ₹9,50,000</strong></div>
+                    </div>
+                    <button class="plan-view-btn" onclick="openEnquiryModal('₹10 Lakh - 40 months')">I'm Interested <i
+                            class="fas fa-arrow-right"></i></button>
                 </div>
             </div>
 
-            <!-- ₹5 Lakh - 50 months -->
+            <!-- ₹6 Lakh - 30 months -->
+            <div class="chit-plan-card" data-duration="30" data-audience="town" data-value="600000">
+                <div class="plan-image" style="background: linear-gradient(135deg, #8b5cf6 0%, #a78bfa 100%);">
+                    <span class="plan-amount-badge">₹6 Lakh</span>
+                    <div class="plan-icon"><i class="fas fa-coins"></i></div>
+                </div>
+                <div class="plan-content">
+                    <div class="plan-header">
+                        <h3 class="plan-title">Smart Choice</h3><span class="plan-duration">30 months</span>
+                    </div>
+                    <div class="plan-details">
+                        <div class="plan-detail-row"><span>Monthly EMI</span><strong>₹15,000 - ₹20,000</strong></div>
+                        <div class="plan-detail-row highlight"><span>Take Home Amount</span><strong>₹4,20,000 -
+                                ₹5,70,000</strong></div>
+                    </div>
+                    <button class="plan-view-btn" onclick="openEnquiryModal('₹6 Lakh - 30 months')">I'm Interested <i
+                            class="fas fa-arrow-right"></i></button>
+                </div>
+            </div>
+
+            <!-- ₹5 Lakh - 50 months (Best Value) -->
             <div class="chit-plan-card popular" data-duration="50" data-audience="village" data-value="500000">
                 <div class="popular-badge">⭐ Best Value</div>
                 <div class="plan-image" style="background: linear-gradient(135deg, #7c3aed 0%, #8b5cf6 100%);">
@@ -243,15 +808,76 @@
                     <div class="plan-icon"><i class="fas fa-piggy-bank"></i></div>
                 </div>
                 <div class="plan-content">
-                    <div class="plan-header"><h3 class="plan-title">Savings Plus</h3><span class="plan-duration">50 months</span></div>
-                    <div class="plan-audience-tag village"><i class="fas fa-home"></i> Village Level</div>
-                    <div class="plan-details">
-                        <div class="plan-detail-row"><span>Monthly (Min)</span><strong>₹6,600</strong></div>
-                        <div class="plan-detail-row"><span>Monthly (Max)</span><strong>₹10,000</strong></div>
-                        <div class="plan-detail-row highlight"><span>Bid Payable</span><strong>₹3L - ₹4.7L</strong></div>
-                        <div class="plan-detail-row"><span>1st Installment</span><strong>₹10,700</strong></div>
+                    <div class="plan-header">
+                        <h3 class="plan-title">Savings Plus</h3><span class="plan-duration">50 months</span>
                     </div>
-                    <button class="plan-view-btn" onclick="openEnquiryModal('₹5 Lakh - 50 months')">Enquire Now <i class="fas fa-arrow-right"></i></button>
+                    <div class="plan-details">
+                        <div class="plan-detail-row"><span>Monthly EMI</span><strong>₹6,600 - ₹10,000</strong></div>
+                        <div class="plan-detail-row highlight"><span>Take Home Amount</span><strong>₹3,00,000 -
+                                ₹4,70,000</strong></div>
+                    </div>
+                    <button class="plan-view-btn" onclick="openEnquiryModal('₹5 Lakh - 50 months')">I'm Interested <i
+                            class="fas fa-arrow-right"></i></button>
+                </div>
+            </div>
+
+            <!-- ₹5 Lakh - 40 months -->
+            <div class="chit-plan-card" data-duration="40" data-audience="village" data-value="500000">
+                <div class="plan-image" style="background: linear-gradient(135deg, #7c3aed 0%, #8b5cf6 100%);">
+                    <span class="plan-amount-badge">₹5 Lakh</span>
+                    <div class="plan-icon"><i class="fas fa-piggy-bank"></i></div>
+                </div>
+                <div class="plan-content">
+                    <div class="plan-header">
+                        <h3 class="plan-title">Savings Fast</h3><span class="plan-duration">40 months</span>
+                    </div>
+                    <div class="plan-details">
+                        <div class="plan-detail-row"><span>Monthly EMI</span><strong>₹8,750 - ₹12,500</strong></div>
+                        <div class="plan-detail-row highlight"><span>Take Home Amount</span><strong>₹3,25,000 -
+                                ₹4,75,000</strong></div>
+                    </div>
+                    <button class="plan-view-btn" onclick="openEnquiryModal('₹5 Lakh - 40 months')">I'm Interested <i
+                            class="fas fa-arrow-right"></i></button>
+                </div>
+            </div>
+
+            <!-- ₹5 Lakh - 25 months -->
+            <div class="chit-plan-card" data-duration="25" data-audience="village" data-value="500000">
+                <div class="plan-image" style="background: linear-gradient(135deg, #7c3aed 0%, #8b5cf6 100%);">
+                    <span class="plan-amount-badge">₹5 Lakh</span>
+                    <div class="plan-icon"><i class="fas fa-bolt"></i></div>
+                </div>
+                <div class="plan-content">
+                    <div class="plan-header">
+                        <h3 class="plan-title">Quick Saver</h3><span class="plan-duration">25 months</span>
+                    </div>
+                    <div class="plan-details">
+                        <div class="plan-detail-row"><span>Monthly EMI</span><strong>₹15,000 - ₹20,000</strong></div>
+                        <div class="plan-detail-row highlight"><span>Take Home Amount</span><strong>₹3,50,000 -
+                                ₹4,75,000</strong></div>
+                    </div>
+                    <button class="plan-view-btn" onclick="openEnquiryModal('₹5 Lakh - 25 months')">I'm Interested <i
+                            class="fas fa-arrow-right"></i></button>
+                </div>
+            </div>
+
+            <!-- ₹3 Lakh - 50 months -->
+            <div class="chit-plan-card" data-duration="50" data-audience="village" data-value="300000">
+                <div class="plan-image" style="background: linear-gradient(135deg, #ea580c 0%, #f97316 100%);">
+                    <span class="plan-amount-badge">₹3 Lakh</span>
+                    <div class="plan-icon"><i class="fas fa-seedling"></i></div>
+                </div>
+                <div class="plan-content">
+                    <div class="plan-header">
+                        <h3 class="plan-title">Smart Start</h3><span class="plan-duration">50 months</span>
+                    </div>
+                    <div class="plan-details">
+                        <div class="plan-detail-row"><span>Monthly EMI</span><strong>₹4,020 - ₹6,000</strong></div>
+                        <div class="plan-detail-row highlight"><span>Take Home Amount</span><strong>₹1,80,000 -
+                                ₹2,79,000</strong></div>
+                    </div>
+                    <button class="plan-view-btn" onclick="openEnquiryModal('₹3 Lakh - 50 months')">I'm Interested <i
+                            class="fas fa-arrow-right"></i></button>
                 </div>
             </div>
 
@@ -262,14 +888,36 @@
                     <div class="plan-icon"><i class="fas fa-seedling"></i></div>
                 </div>
                 <div class="plan-content">
-                    <div class="plan-header"><h3 class="plan-title">Smart Start</h3><span class="plan-duration">30 months</span></div>
-                    <div class="plan-audience-tag village"><i class="fas fa-home"></i> Village Level</div>
-                    <div class="plan-details">
-                        <div class="plan-detail-row"><span>Monthly (Min)</span><strong>₹7,500</strong></div>
-                        <div class="plan-detail-row"><span>Monthly (Max)</span><strong>₹10,000</strong></div>
-                        <div class="plan-detail-row highlight"><span>Bid Payable</span><strong>₹2.1L - ₹2.85L</strong></div>
+                    <div class="plan-header">
+                        <h3 class="plan-title">Smart Start Fast</h3><span class="plan-duration">30 months</span>
                     </div>
-                    <button class="plan-view-btn" onclick="openEnquiryModal('₹3 Lakh - 30 months')">Enquire Now <i class="fas fa-arrow-right"></i></button>
+                    <div class="plan-details">
+                        <div class="plan-detail-row"><span>Monthly EMI</span><strong>₹7,500 - ₹10,000</strong></div>
+                        <div class="plan-detail-row highlight"><span>Take Home Amount</span><strong>₹2,10,000 -
+                                ₹2,85,000</strong></div>
+                    </div>
+                    <button class="plan-view-btn" onclick="openEnquiryModal('₹3 Lakh - 30 months')">I'm Interested <i
+                            class="fas fa-arrow-right"></i></button>
+                </div>
+            </div>
+
+            <!-- ₹2 Lakh - 50 months -->
+            <div class="chit-plan-card" data-duration="50" data-audience="village" data-value="200000">
+                <div class="plan-image" style="background: linear-gradient(135deg, #0891b2 0%, #06b6d4 100%);">
+                    <span class="plan-amount-badge">₹2 Lakh</span>
+                    <div class="plan-icon"><i class="fas fa-hand-holding-usd"></i></div>
+                </div>
+                <div class="plan-content">
+                    <div class="plan-header">
+                        <h3 class="plan-title">Easy Saver</h3><span class="plan-duration">50 months</span>
+                    </div>
+                    <div class="plan-details">
+                        <div class="plan-detail-row"><span>Monthly EMI</span><strong>₹4,000 - ₹2,680</strong></div>
+                        <div class="plan-detail-row highlight"><span>Take Home Amount</span><strong>₹1,20,000 -
+                                ₹1,86,000</strong></div>
+                    </div>
+                    <button class="plan-view-btn" onclick="openEnquiryModal('₹2 Lakh - 50 months')">I'm Interested <i
+                            class="fas fa-arrow-right"></i></button>
                 </div>
             </div>
 
@@ -280,18 +928,20 @@
                     <div class="plan-icon"><i class="fas fa-hand-holding-usd"></i></div>
                 </div>
                 <div class="plan-content">
-                    <div class="plan-header"><h3 class="plan-title">Easy Saver</h3><span class="plan-duration">40 months</span></div>
-                    <div class="plan-audience-tag village"><i class="fas fa-home"></i> Village Level</div>
-                    <div class="plan-details">
-                        <div class="plan-detail-row"><span>Monthly (Min)</span><strong>₹3,550</strong></div>
-                        <div class="plan-detail-row"><span>Monthly (Max)</span><strong>₹5,000</strong></div>
-                        <div class="plan-detail-row highlight"><span>Bid Payable</span><strong>₹1.3L - ₹1.88L</strong></div>
+                    <div class="plan-header">
+                        <h3 class="plan-title">Easy Saver Fast</h3><span class="plan-duration">40 months</span>
                     </div>
-                    <button class="plan-view-btn" onclick="openEnquiryModal('₹2 Lakh - 40 months')">Enquire Now <i class="fas fa-arrow-right"></i></button>
+                    <div class="plan-details">
+                        <div class="plan-detail-row"><span>Monthly EMI</span><strong>₹5,000 - ₹3,550</strong></div>
+                        <div class="plan-detail-row highlight"><span>Take Home Amount</span><strong>₹1,30,000 -
+                                ₹1,88,000</strong></div>
+                    </div>
+                    <button class="plan-view-btn" onclick="openEnquiryModal('₹2 Lakh - 40 months')">I'm Interested <i
+                            class="fas fa-arrow-right"></i></button>
                 </div>
             </div>
 
-            <!-- ₹1 Lakh - 50 months -->
+            <!-- ₹1 Lakh - 50 months (Starter) -->
             <div class="chit-plan-card starter" data-duration="50" data-audience="village" data-value="100000">
                 <div class="plan-ribbon starter">Starter</div>
                 <div class="plan-image" style="background: linear-gradient(135deg, #16a34a 0%, #22c55e 100%);">
@@ -299,15 +949,56 @@
                     <div class="plan-icon"><i class="fas fa-leaf"></i></div>
                 </div>
                 <div class="plan-content">
-                    <div class="plan-header"><h3 class="plan-title">Beginner</h3><span class="plan-duration">50 months</span></div>
-                    <div class="plan-audience-tag village"><i class="fas fa-home"></i> Village Level</div>
-                    <div class="plan-details">
-                        <div class="plan-detail-row"><span>Monthly (Min)</span><strong>₹1,340</strong></div>
-                        <div class="plan-detail-row"><span>Monthly (Max)</span><strong>₹2,000</strong></div>
-                        <div class="plan-detail-row highlight"><span>Bid Payable</span><strong>₹60K - ₹93K</strong></div>
-                        <div class="plan-detail-row"><span>Foreman Comm.</span><strong>7%</strong></div>
+                    <div class="plan-header">
+                        <h3 class="plan-title">Beginner</h3><span class="plan-duration">50 months</span>
                     </div>
-                    <button class="plan-view-btn" onclick="openEnquiryModal('₹1 Lakh - 50 months')">Enquire Now <i class="fas fa-arrow-right"></i></button>
+                    <div class="plan-details">
+                        <div class="plan-detail-row"><span>Monthly EMI</span><strong>₹1,340 - ₹2,000</strong></div>
+                        <div class="plan-detail-row highlight"><span>Take Home Amount</span><strong>₹60,000 -
+                                ₹93,000</strong></div>
+                    </div>
+                    <button class="plan-view-btn" onclick="openEnquiryModal('₹1 Lakh - 50 months')">I'm Interested <i
+                            class="fas fa-arrow-right"></i></button>
+                </div>
+            </div>
+
+            <!-- ₹1 Lakh - 40 months -->
+            <div class="chit-plan-card" data-duration="40" data-audience="village" data-value="100000">
+                <div class="plan-image" style="background: linear-gradient(135deg, #16a34a 0%, #22c55e 100%);">
+                    <span class="plan-amount-badge">₹1 Lakh</span>
+                    <div class="plan-icon"><i class="fas fa-leaf"></i></div>
+                </div>
+                <div class="plan-content">
+                    <div class="plan-header">
+                        <h3 class="plan-title">Beginner Fast</h3><span class="plan-duration">40 months</span>
+                    </div>
+                    <div class="plan-details">
+                        <div class="plan-detail-row"><span>Monthly EMI</span><strong>₹1,775 - ₹2,500</strong></div>
+                        <div class="plan-detail-row highlight"><span>Take Home Amount</span><strong>₹65,000 -
+                                ₹94,000</strong></div>
+                    </div>
+                    <button class="plan-view-btn" onclick="openEnquiryModal('₹1 Lakh - 40 months')">I'm Interested <i
+                            class="fas fa-arrow-right"></i></button>
+                </div>
+            </div>
+
+            <!-- ₹1 Lakh - 25 months -->
+            <div class="chit-plan-card" data-duration="25" data-audience="village" data-value="100000">
+                <div class="plan-image" style="background: linear-gradient(135deg, #16a34a 0%, #22c55e 100%);">
+                    <span class="plan-amount-badge">₹1 Lakh</span>
+                    <div class="plan-icon"><i class="fas fa-bolt"></i></div>
+                </div>
+                <div class="plan-content">
+                    <div class="plan-header">
+                        <h3 class="plan-title">Quick Start</h3><span class="plan-duration">25 months</span>
+                    </div>
+                    <div class="plan-details">
+                        <div class="plan-detail-row"><span>Monthly EMI</span><strong>₹3,000 - ₹4,000</strong></div>
+                        <div class="plan-detail-row highlight"><span>Take Home Amount</span><strong>₹70,000 -
+                                ₹95,000</strong></div>
+                    </div>
+                    <button class="plan-view-btn" onclick="openEnquiryModal('₹1 Lakh - 25 months')">I'm Interested <i
+                            class="fas fa-arrow-right"></i></button>
                 </div>
             </div>
         </div>
@@ -315,17 +1006,18 @@
 </section>
 
 <!-- Chit Advance Section -->
-<section class="chit-advance-section">
+<section class="chit-advance-section" id="chit-advance">
     <div class="container">
         <div class="section-header light">
             <span class="section-badge">📈 Chit Advance</span>
             <h2 class="section-title">Fixed Interest Chit Plans</h2>
             <p class="section-subtitle">Guaranteed returns with 15-18% interest rate</p>
         </div>
-        
+
         <div class="advance-grid">
             <div class="advance-card">
-                <div class="advance-header"><span class="advance-amount">₹1 Lakh</span><span class="advance-period">50 months</span></div>
+                <div class="advance-header"><span class="advance-amount">₹1 Lakh</span><span class="advance-period">50
+                        months</span></div>
                 <div class="advance-rate">15% Interest</div>
                 <div class="advance-details">
                     <div class="adv-row"><span>Monthly Interest</span><strong>₹1,250</strong></div>
@@ -333,7 +1025,8 @@
                 </div>
             </div>
             <div class="advance-card">
-                <div class="advance-header"><span class="advance-amount">₹5 Lakh</span><span class="advance-period">50 months</span></div>
+                <div class="advance-header"><span class="advance-amount">₹5 Lakh</span><span class="advance-period">50
+                        months</span></div>
                 <div class="advance-rate">15% Interest</div>
                 <div class="advance-details">
                     <div class="adv-row"><span>Monthly Interest</span><strong>₹6,250</strong></div>
@@ -341,7 +1034,8 @@
                 </div>
             </div>
             <div class="advance-card popular">
-                <div class="advance-header"><span class="advance-amount">₹10 Lakh</span><span class="advance-period">50 months</span></div>
+                <div class="advance-header"><span class="advance-amount">₹10 Lakh</span><span class="advance-period">50
+                        months</span></div>
                 <div class="advance-rate">15% Interest</div>
                 <div class="advance-details">
                     <div class="adv-row"><span>Monthly Interest</span><strong>₹12,500</strong></div>
@@ -349,7 +1043,8 @@
                 </div>
             </div>
             <div class="advance-card">
-                <div class="advance-header"><span class="advance-amount">₹15 Lakh</span><span class="advance-period">60 months</span></div>
+                <div class="advance-header"><span class="advance-amount">₹15 Lakh</span><span class="advance-period">60
+                        months</span></div>
                 <div class="advance-rate">18% Interest</div>
                 <div class="advance-details">
                     <div class="adv-row"><span>Monthly Interest</span><strong>₹22,500</strong></div>
@@ -357,7 +1052,8 @@
                 </div>
             </div>
             <div class="advance-card">
-                <div class="advance-header"><span class="advance-amount">₹30 Lakh</span><span class="advance-period">60 months</span></div>
+                <div class="advance-header"><span class="advance-amount">₹30 Lakh</span><span class="advance-period">60
+                        months</span></div>
                 <div class="advance-rate">18% Interest</div>
                 <div class="advance-details">
                     <div class="adv-row"><span>Monthly Interest</span><strong>₹45,000</strong></div>
@@ -368,38 +1064,251 @@
     </div>
 </section>
 
-<!-- Why Choose Us -->
-<section class="chit-why-section">
+<!-- Interactive Chit Calculator -->
+<section class="chit-calculator-section" id="chit-calculator">
     <div class="container">
-        <div class="section-header">
-            <span class="section-badge">✨ Why CrawlUpTrueCare</span>
-            <h2 class="section-title">Why Trust Our Chit Services?</h2>
+        <div class="section-header" style="text-align: center; margin-bottom: 3rem;">
+            <span class="section-badge reveal">🧮 Smart Calculator</span>
+            <h2 class="section-title reveal">Calculate Your Returns</h2>
+            <p class="section-subtitle reveal">See how much you can save or borrow with our transparent plans</p>
         </div>
-        <div class="chit-why-grid">
-            <div class="chit-why-card"><div class="why-icon" style="background: linear-gradient(135deg, #3b82f6 0%, #1e40af 100%);"><i class="fas fa-mobile-alt"></i></div><h3>Digital First</h3><p>Manage chits from anywhere with our app</p></div>
-            <div class="chit-why-card"><div class="why-icon" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%);"><i class="fas fa-eye"></i></div><h3>100% Transparency</h3><p>No hidden charges, clear records</p></div>
-            <div class="chit-why-card"><div class="why-icon" style="background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);"><i class="fas fa-credit-card"></i></div><h3>Easy Payments</h3><p>UPI, Net Banking, or offline modes</p></div>
-            <div class="chit-why-card"><div class="why-icon" style="background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);"><i class="fas fa-certificate"></i></div><h3>Govt. Registered</h3><p>Fully compliant with Chit Funds Act</p></div>
-            <div class="chit-why-card"><div class="why-icon" style="background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);"><i class="fas fa-bolt"></i></div><h3>Quick Disbursement</h3><p>Funds released immediately after bid</p></div>
-            <div class="chit-why-card"><div class="why-icon" style="background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);"><i class="fas fa-headset"></i></div><h3>24/7 Support</h3><p>Multi-lingual assistance available</p></div>
+
+        <div class="calculator-card glass-effect reveal-scale">
+            <!-- Left: Inputs -->
+            <!-- Left: Inputs -->
+            <div class="calc-inputs">
+                <div class="calc-input-group">
+                    <label
+                        style="display: block; margin-bottom: 0.8rem; color: var(--primary-dark); font-weight: 600;">Select
+                        Chit Value</label>
+                    <select id="calcChitValue" class="budget-dropdown"
+                        style="width: 100%; padding: 1rem; border-radius: 12px; border: 2px solid #e2e8f0; font-size: 1rem; font-weight: 600; color: var(--primary-dark); background: white;"
+                        onchange="updateDurationOptions()">
+                        <option value="20000000">₹2 Crore</option>
+                        <option value="10000000">₹1 Crore</option>
+                        <option value="5000000">₹50 Lakh</option>
+                        <option value="3000000">₹30 Lakh</option>
+                        <option value="2500000">₹25 Lakh</option>
+                        <option value="2000000">₹20 Lakh</option>
+                        <option value="1500000">₹15 Lakh</option>
+                        <option value="1000000">₹10 Lakh</option>
+                        <option value="600000">₹6 Lakh</option>
+                        <option value="500000" selected>₹5 Lakh</option>
+                        <option value="300000">₹3 Lakh</option>
+                        <option value="200000">₹2 Lakh</option>
+                        <option value="100000">₹1 Lakh</option>
+                    </select>
+                </div>
+
+                <div class="calc-input-group" style="margin-top: 2rem;">
+                    <label
+                        style="display: block; margin-bottom: 0.8rem; color: var(--primary-dark); font-weight: 600;">Select
+                        Duration</label>
+                    <select id="calcDuration" class="budget-dropdown"
+                        style="width: 100%; padding: 1rem; border-radius: 12px; border: 2px solid #e2e8f0; font-size: 1rem; font-weight: 600; color: var(--primary-dark); background: white;"
+                        onchange="calculateSmartChit()">
+                        <option value="50">50 Months</option>
+                        <option value="40">40 Months</option>
+                        <option value="30">30 Months</option>
+                        <option value="25">25 Months</option>
+                    </select>
+                </div>
+
+                <div style="margin-top: 2rem; padding: 1rem; background: #f1f5f9; border-radius: 12px;">
+                    <p style="font-size: 0.9rem; color: var(--gray-600);"><i class="fas fa-info-circle"></i>
+                        <strong>Note:</strong> Subscription amount varies monthly based on the auction discount. This is
+                        an approximate calculation.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Right: Results -->
+            <div class="calc-result-box">
+                <div class="result-row">
+                    <span class="result-label">Monthly Subscription (Approx)</span>
+                    <span class="result-value" id="res-subscription">₹2,000</span>
+                </div>
+
+                <div class="result-row">
+                    <span class="result-label">Total Amount Payable</span>
+                    <span class="result-value" id="res-payable" style="color: white;">₹85,000</span>
+                </div>
+
+                <div class="result-row" style="margin-bottom: 0;">
+                    <span class="result-label">Max Bid Amount (Borrow)</span>
+                    <span class="result-value" id="res-borrow" style="font-size: 1.8rem;">₹95,000</span>
+                </div>
+
+                <a href="#chit-plans" class="btn-chit-secondary"
+                    style="margin-top: 2rem; width: 100%; justify-content: center; background: white; color: var(--primary);">View
+                    Matching Plans</a>
+            </div>
         </div>
     </div>
 </section>
 
-<!-- Documents Required -->
-<section class="docs-section">
+<!-- ============================================
+     HOW CHIT FUND WORKS - Visual Explainer
+     ============================================ -->
+<section class="how-chit-works" id="how-it-works">
     <div class="container">
-        <div class="docs-card">
-            <h3><i class="fas fa-file-alt"></i> Documents Required</h3>
-            <div class="docs-grid">
-                <div class="doc-item"><i class="fas fa-check-circle"></i> Chit Application</div>
-                <div class="doc-item"><i class="fas fa-check-circle"></i> PAN Card</div>
-                <div class="doc-item"><i class="fas fa-check-circle"></i> Aadhar Card</div>
-                <div class="doc-item"><i class="fas fa-check-circle"></i> Bank Account Details</div>
-                <div class="doc-item"><i class="fas fa-check-circle"></i> FL Close Document</div>
-                <div class="doc-item"><i class="fas fa-check-circle"></i> Passport Photo</div>
+        <div class="section-header">
+            <span class="section-badge reveal">🎯 Understanding Chit Funds</span>
+            <h2 class="section-title reveal">How Does a Chit Fund Work?</h2>
+            <p class="section-subtitle reveal">A simple, transparent way to save & access lump sum money</p>
+        </div>
+
+        <!-- Animated Process Timeline -->
+        <div class="chit-process-timeline">
+            <div class="process-step reveal stagger-1">
+                <div class="step-icon" style="background: linear-gradient(135deg, #3b82f6 0%, #1e40af 100%);">
+                    <span class="step-number">1</span>
+                    <i class="fas fa-users"></i>
+                </div>
+                <h4 class="step-title">Members Join</h4>
+                <p class="step-desc">25-50 people form a group, each contributing monthly</p>
             </div>
-            <p class="docs-note"><i class="fas fa-info-circle"></i> TDS Applicable as per Income Tax Department Rules</p>
+
+            <div class="process-step reveal stagger-2">
+                <div class="step-icon" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%);">
+                    <span class="step-number">2</span>
+                    <i class="fas fa-piggy-bank"></i>
+                </div>
+                <h4 class="step-title">Monthly Contribution</h4>
+                <p class="step-desc">Everyone pays a fixed monthly amount into the pool</p>
+            </div>
+
+            <div class="process-step reveal stagger-3">
+                <div class="step-icon" style="background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);">
+                    <span class="step-number">3</span>
+                    <i class="fas fa-gavel"></i>
+                </div>
+                <h4 class="step-title">Monthly Auction</h4>
+                <p class="step-desc">Members bid for the lump sum; lowest bidder wins</p>
+            </div>
+
+            <div class="process-step reveal stagger-4">
+                <div class="step-icon" style="background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);">
+                    <span class="step-number">4</span>
+                    <i class="fas fa-trophy"></i>
+                </div>
+                <h4 class="step-title">Winner Gets Lumpsum</h4>
+                <p class="step-desc">Winning member receives the pooled amount minus discount</p>
+            </div>
+
+            <div class="process-step reveal stagger-5">
+                <div class="step-icon" style="background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);">
+                    <span class="step-number">5</span>
+                    <i class="fas fa-sync-alt"></i>
+                </div>
+                <h4 class="step-title">Cycle Continues</h4>
+                <p class="step-desc">Process repeats until everyone gets their turn</p>
+            </div>
+        </div>
+
+        <!-- Comparison Cards -->
+        <div class="chit-comparison">
+            <div class="comparison-card reveal stagger-1">
+                <div class="comparison-icon" style="background: #fee2e2; color: #dc2626;">
+                    <i class="fas fa-landmark"></i>
+                </div>
+                <h3>Bank Savings</h3>
+                <p>Low returns, locked deposits</p>
+                <ul class="comparison-features">
+                    <li><i class="fas fa-times" style="color: #dc2626;"></i> 3-6% annual returns</li>
+                    <li><i class="fas fa-times" style="color: #dc2626;"></i> Fixed lock-in period</li>
+                    <li><i class="fas fa-times" style="color: #dc2626;"></i> No early withdrawal</li>
+                </ul>
+            </div>
+
+            <div class="comparison-card highlight reveal stagger-2">
+                <div class="comparison-icon"
+                    style="background: linear-gradient(135deg, var(--gold) 0%, #f59e0b 100%); color: white;">
+                    <i class="fas fa-coins"></i>
+                </div>
+                <h3>🏆 Chit Fund</h3>
+                <p>Best of savings + borrowing</p>
+                <ul class="comparison-features">
+                    <li><i class="fas fa-check"></i> Earn dividends on savings</li>
+                    <li><i class="fas fa-check"></i> Access lump sum when needed</li>
+                    <li><i class="fas fa-check"></i> No interest on advance</li>
+                    <li><i class="fas fa-check"></i> Flexible & transparent</li>
+                </ul>
+            </div>
+
+            <div class="comparison-card reveal stagger-3">
+                <div class="comparison-icon" style="background: #fef3c7; color: #d97706;">
+                    <i class="fas fa-credit-card"></i>
+                </div>
+                <h3>Personal Loan</h3>
+                <p>High interest, debt burden</p>
+                <ul class="comparison-features">
+                    <li><i class="fas fa-times" style="color: #dc2626;"></i> 12-24% interest rate</li>
+                    <li><i class="fas fa-times" style="color: #dc2626;"></i> Processing fees</li>
+                    <li><i class="fas fa-times" style="color: #dc2626;"></i> EMI pressure</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Quick Benefits -->
+        <div class="chit-quick-benefits reveal" style="text-align: center; margin-top: 3rem;">
+            <p style="font-size: 1.1rem; color: var(--gray-600); margin-bottom: 1.5rem;">
+                <strong style="color: var(--primary-dark);">Bottom Line:</strong>
+                With chit funds, you <strong style="color: var(--gold-dark);">save regularly</strong>,
+                <strong style="color: var(--success);">earn dividends</strong>, and
+                <strong style="color: var(--primary);">access lump sum with zero interest</strong> when you need it!
+            </p>
+            <a href="#chit-plans" class="btn-chit-primary animate-pulse" style="display: inline-flex;">
+                <i class="fas fa-arrow-down"></i> Explore Our Plans
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Why Choose Us -->
+<section class="chit-why-section" id="chit-why">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-badge">✨ Why Kapil Chits</span>
+            <h2 class="section-title">Why Trust Our Chit Services?</h2>
+        </div>
+        <div class="chit-why-grid">
+            <div class="chit-why-card">
+                <div class="why-icon" style="background: linear-gradient(135deg, #3b82f6 0%, #1e40af 100%);"><i
+                        class="fas fa-mobile-alt"></i></div>
+                <h3>Digital First</h3>
+                <p>Manage chits from anywhere with our app</p>
+            </div>
+            <div class="chit-why-card">
+                <div class="why-icon" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%);"><i
+                        class="fas fa-eye"></i></div>
+                <h3>100% Transparency</h3>
+                <p>No hidden charges, clear records</p>
+            </div>
+            <div class="chit-why-card">
+                <div class="why-icon" style="background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);"><i
+                        class="fas fa-credit-card"></i></div>
+                <h3>Easy Payments</h3>
+                <p>UPI, Net Banking, or offline modes</p>
+            </div>
+            <div class="chit-why-card">
+                <div class="why-icon" style="background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);"><i
+                        class="fas fa-certificate"></i></div>
+                <h3>Govt. Registered</h3>
+                <p>Fully compliant with Chit Funds Act</p>
+            </div>
+            <div class="chit-why-card">
+                <div class="why-icon" style="background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);"><i
+                        class="fas fa-bolt"></i></div>
+                <h3>Quick Disbursement</h3>
+                <p>Funds released immediately after bid</p>
+            </div>
+            <div class="chit-why-card">
+                <div class="why-icon" style="background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);"><i
+                        class="fas fa-headset"></i></div>
+                <h3>24/7 Support</h3>
+                <p>Multi-lingual assistance available</p>
+            </div>
         </div>
     </div>
 </section>
@@ -411,70 +1320,498 @@
         <p>From ₹1 Lakh to ₹2 Crore - Join thousands of satisfied customers</p>
         <div class="chit-cta-buttons">
             <a href="/contact" class="btn-cta-primary"><i class="fas fa-phone-alt"></i> Get Free Consultation</a>
-            <a href="tel:+917997993989" class="btn-cta-secondary"><i class="fas fa-headset"></i> Call: +91 79979 93989</a>
+            <a href="tel:+918333879899" class="btn-cta-secondary"><i class="fas fa-phone-alt"></i> +91 83338 79899</a>
+            <a href="https://wa.me/918333879899" target="_blank" class="btn-cta-secondary"
+                style="background: #25D366; border-color: #25D366;"><i class="fab fa-whatsapp"></i> WhatsApp</a>
         </div>
     </div>
 </section>
 
-<!-- Modal -->
+<!-- SEO Footer: Serving Areas -->
+<section class="seo-footer-section"
+    style="background: #f8fafc; padding: 2rem 0; border-top: 1px solid #e2e8f0; font-size: 0.9rem; color: #64748b;">
+    <div class="container">
+        <h5 style="color: #334155; margin-bottom: 1rem; font-weight: 600;">Authorized Kapil Chits Advisor Serving All
+            Districts in AP & Telangana</h5>
+        <div class="seo-districts-list" style="display: flex; flex-wrap: wrap; gap: 0.5rem; line-height: 1.6;">
+            {% if districts %}
+            {% for district in districts %}
+            <span>{{ district }}{% if not loop.last %}, {% endif %}</span>
+            {% endfor %}
+            {% else %}
+            <span>Hyderabad, Vijayawada, Visakhapatnam, Warangal, Guntur, Tirupati, Kurnool, Nellore, Nizamabad,
+                Khammam, Karimnagar... and all other districts.</span>
+            {% endif %}
+        </div>
+        <p style="margin-top: 1rem; font-size: 0.85rem;">
+            Offering <strong>{{ meta_keywords }}</strong>.
+        </p>
+    </div>
+</section>
+
+<!-- Enhanced Enquiry Modal -->
 <div id="chitEnquiryModal" class="chit-modal">
     <div class="chit-modal-content">
         <button class="modal-close" onclick="closeEnquiryModal()">&times;</button>
-        <h3>Enquire About <span id="selectedPlan"></span></h3>
-        <form action="/submit-enquiry" method="POST" class="chit-enquiry-form">
-            <input type="hidden" name="service_type" id="planInput" value="">
-            <div class="form-group"><input type="text" name="full_name" placeholder="Your Full Name" required></div>
-            <div class="form-group"><input type="tel" name="mobile" placeholder="Mobile Number" required></div>
-            <div class="form-group"><input type="email" name="email" placeholder="Email Address"></div>
-            <div class="form-group"><textarea name="message" placeholder="Any specific requirements?"></textarea></div>
-            <button type="submit" class="btn-submit-enquiry">Submit Enquiry <i class="fas fa-arrow-right"></i></button>
+        <h3>🎯 Enquire About <span id="selectedPlan"></span></h3>
+        <form action="/submit-chit-enquiry" method="POST" class="chit-enquiry-form" id="chitEnquiryForm">
+            <input type="hidden" name="chit_value" id="chitValueInput" value="">
+            <input type="hidden" name="goal" id="goalInput" value="">
+
+            <!-- Contact Details -->
+            <div class="form-row">
+                <div class="form-group">
+                    <label><i class="fas fa-user"></i> Your Name *</label>
+                    <input type="text" name="full_name" placeholder="Enter your full name" required>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-phone"></i> Mobile Number *</label>
+                    <input type="tel" name="mobile" placeholder="10-digit mobile number" required
+                        pattern="[6-9][0-9]{9}">
+                </div>
+            </div>
+
+            <!-- Budget Range -->
+            <div class="form-row">
+                <div class="form-group">
+                    <label><i class="fas fa-rupee-sign"></i> Min Monthly Budget</label>
+                    <select name="min_budget" id="modalMinBudget">
+                        <option value="">Select Min</option>
+                        <option value="1000">₹1,000</option>
+                        <option value="2000">₹2,000</option>
+                        <option value="5000">₹5,000</option>
+                        <option value="10000">₹10,000</option>
+                        <option value="20000">₹20,000</option>
+                        <option value="50000">₹50,000</option>
+                        <option value="100000">₹1 Lakh+</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-rupee-sign"></i> Max Monthly Budget</label>
+                    <select name="max_budget" id="modalMaxBudget">
+                        <option value="">Select Max</option>
+                        <option value="5000">₹5,000</option>
+                        <option value="10000">₹10,000</option>
+                        <option value="20000">₹20,000</option>
+                        <option value="50000">₹50,000</option>
+                        <option value="100000">₹1 Lakh</option>
+                        <option value="200000">₹2 Lakh+</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Description -->
+            <div class="form-group full-width">
+                <label><i class="fas fa-comment-alt"></i> Tell us your requirement</label>
+                <textarea name="description"
+                    placeholder="E.g., Need advance for house construction, Want to save for daughter's wedding, etc."
+                    rows="3"></textarea>
+            </div>
+
+            <button type="submit" class="btn-submit-enquiry">
+                <i class="fas fa-paper-plane"></i> Submit Enquiry
+            </button>
+            <p class="form-note"><i class="fas fa-lock"></i> Your details are secure. We'll call you within 24 hours.
+            </p>
         </form>
     </div>
 </div>
 
+
+{% endblock %}
+
+{% block extra_js %}
+<!-- Swiper JS -->
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
 <script>
-// Duration Filter
-document.querySelectorAll('.chit-filter-btn').forEach(btn => {
-    btn.addEventListener('click', function() {
-        document.querySelectorAll('.chit-filter-btn').forEach(b => b.classList.remove('active'));
-        this.classList.add('active');
-        const filter = this.dataset.filter;
+    // Initialize Hero Swiper
+    var swiper = new Swiper(".heroSwiper", {
+        spaceBetween: 0,
+        effect: "slide", // Changed from fade to slide for better reliability
+        centeredSlides: true,
+        loop: true, // Enable looping
+        autoplay: {
+            delay: 5000,
+            disableOnInteraction: false,
+        },
+        pagination: {
+            el: ".slider-dots",
+            clickable: true,
+            renderBullet: function (index, className) {
+                return '<span class="' + className + ' slider-dot"></span>';
+            },
+        },
+        navigation: {
+            nextEl: ".next-btn",
+            prevEl: ".prev-btn",
+        },
+    });
+
+    // Calculator Logic
+    // Calculator Logic
+    const chitPlanData = {
+        20000000: [50],
+        10000000: [50],
+        5000000: [50],
+        3000000: [50, 40],
+        2500000: [50, 40],
+        2000000: [50, 40],
+        1500000: [50, 40],
+        1000000: [50, 40],
+        600000: [30],
+        500000: [50, 40, 25],
+        300000: [50, 30],
+        200000: [50, 40],
+        100000: [50, 40, 25]
+    };
+
+    function updateDurationOptions() {
+        const valSelect = document.getElementById('calcChitValue');
+        const durSelect = document.getElementById('calcDuration');
+        const value = parseInt(valSelect.value);
+
+        const durations = chitPlanData[value] || [50];
+
+        // Save current selection if possible
+        const currentDur = parseInt(durSelect.value);
+
+        durSelect.innerHTML = '';
+        durations.forEach(d => {
+            const opt = document.createElement('option');
+            opt.value = d;
+            opt.textContent = d + ' Months';
+            durSelect.appendChild(opt);
+        });
+
+        // Select logic
+        if (durations.includes(currentDur)) {
+            durSelect.value = currentDur;
+        } else {
+            durSelect.value = durations[0];
+        }
+
+        calculateSmartChit();
+    }
+
+    function calculateSmartChit() {
+        const val = parseInt(document.getElementById('calcChitValue').value);
+        const dur = parseInt(document.getElementById('calcDuration').value);
+
+        const maxEMI = Math.round(val / dur);
+        // Estimate Min EMI (approx 70% of Max for high value, 65% for lower)
+        const minEMI = Math.round(maxEMI * 0.7);
+
+        // Approx Total Payable (Avg EMI * Duration) -> Avg EMI ~ 80% of Max
+        const avgEMI = maxEMI * 0.8;
+        const totalPayable = Math.round(avgEMI * dur);
+
+        // Approx Borrow (Prize Money) -> Value - 5% Commission - Min Bid (5%)
+        const maxBorrow = Math.round(val * 0.90);
+
+        // Update DOM
+        const subDisplay = document.getElementById('res-subscription');
+        if (subDisplay) subDisplay.textContent = '₹' + minEMI.toLocaleString('en-IN') + ' - ₹' + maxEMI.toLocaleString('en-IN');
+
+        const payDisplay = document.getElementById('res-payable');
+        if (payDisplay) payDisplay.textContent = '₹' + totalPayable.toLocaleString('en-IN');
+
+        const borrowDisplay = document.getElementById('res-borrow');
+        if (borrowDisplay) borrowDisplay.textContent = '₹' + maxBorrow.toLocaleString('en-IN');
+    }
+
+    // Initialize
+    document.addEventListener('DOMContentLoaded', () => {
+        updateDurationOptions();
+    });
+    // Calculator initialized
+</script>
+
+<script>
+    // Current filter state
+    let currentGoal = 'all';
+    let currentMinBudget = 0;
+    let currentMaxBudget = 999999999;
+
+    // EMI ranges for each chit value (for filtering)
+    const chitEmiRanges = {
+        10000000: { min: 130000, max: 200000 }, // 1 Crore
+        5000000: { min: 65000, max: 100000 },   // 50 Lakh
+        3000000: { min: 39000, max: 100000 },   // 30 Lakh
+        2500000: { min: 32500, max: 100000 },   // 25 Lakh
+        2000000: { min: 26000, max: 50000 },    // 20 Lakh
+        1500000: { min: 19500, max: 50000 },    // 15 Lakh
+        1000000: { min: 13200, max: 25000 },    // 10 Lakh
+        600000: { min: 15000, max: 20000 },     // 6 Lakh
+        500000: { min: 6600, max: 20000 },      // 5 Lakh
+        300000: { min: 4020, max: 10000 },      // 3 Lakh
+        200000: { min: 2680, max: 5000 },       // 2 Lakh
+        100000: { min: 1340, max: 4000 }        // 1 Lakh
+    };
+
+    // Smart Filter Function
+    function filterPlans() {
+        // Get budget from dropdowns
+        const minSelect = document.getElementById('minAmount');
+        const maxSelect = document.getElementById('maxAmount');
+
+        currentMinBudget = parseInt(minSelect?.value) || 0;
+        currentMaxBudget = parseInt(maxSelect?.value) || 999999999;
+
+        let visibleCount = 0;
+
+        // Filter Cards (Desktop)
         document.querySelectorAll('.chit-plan-card').forEach(card => {
-            if (filter === 'all' || card.dataset.duration === filter) {
+            const value = parseInt(card.dataset.value);
+            const emiRange = chitEmiRanges[value];
+
+            // Check if EMI range overlaps with budget range
+            // Show if plan's min EMI <= user's max budget AND plan's max EMI >= user's min budget
+            const matchesBudget = emiRange && (emiRange.min <= currentMaxBudget && emiRange.max >= currentMinBudget);
+
+            if (matchesBudget) {
                 card.style.display = 'block';
                 card.style.animation = 'fadeInUp 0.4s ease forwards';
+                visibleCount++;
             } else {
                 card.style.display = 'none';
             }
         });
-    });
-});
 
-// Audience Filter
-function filterByAudience(audience) {
-    document.querySelectorAll('.audience-card').forEach(c => c.classList.remove('active'));
-    document.querySelector(`[data-audience="${audience}"]`).classList.add('active');
-    document.querySelectorAll('.chit-plan-card').forEach(card => {
-        if (audience === 'all' || card.dataset.audience === audience) {
-            card.style.display = 'block';
-            card.style.animation = 'fadeInUp 0.4s ease forwards';
-        } else {
-            card.style.display = 'none';
+        // Filter Accordion Groups (Mobile)
+        document.querySelectorAll('.accordion-group').forEach(group => {
+            const value = parseInt(group.dataset.value);
+            const emiRange = chitEmiRanges[value];
+            const matchesBudget = emiRange && (emiRange.min <= currentMaxBudget && emiRange.max >= currentMinBudget);
+            group.style.display = matchesBudget ? 'block' : 'none';
+        });
+
+        // Update count
+        document.getElementById('planCount').textContent = visibleCount;
+
+        // Update label
+        const isDefaultFilter = (currentMinBudget === 0 && currentMaxBudget === 999999999);
+        const labelEl = document.getElementById('planCountLabel');
+        if (labelEl) {
+            labelEl.textContent = isDefaultFilter ? 'Total Plans' : 'Plans Match';
         }
-    });
-}
+    }
 
-// Modal
-function openEnquiryModal(plan) {
-    document.getElementById('selectedPlan').textContent = plan;
-    document.getElementById('planInput').value = 'Chit Fund - ' + plan;
-    document.getElementById('chitEnquiryModal').style.display = 'flex';
-    document.body.style.overflow = 'hidden';
-}
-function closeEnquiryModal() {
-    document.getElementById('chitEnquiryModal').style.display = 'none';
-    document.body.style.overflow = 'auto';
-}
-document.getElementById('chitEnquiryModal').addEventListener('click', function(e) { if (e.target === this) closeEnquiryModal(); });
+    // Duration Filter
+    document.querySelectorAll('.chit-filter-btn').forEach(btn => {
+        btn.addEventListener('click', function () {
+            document.querySelectorAll('.chit-filter-btn').forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+            const filter = this.dataset.filter;
+            document.querySelectorAll('.chit-plan-card').forEach(card => {
+                if (filter === 'all' || card.dataset.duration === filter) {
+                    card.style.display = 'block';
+                    card.style.animation = 'fadeInUp 0.4s ease forwards';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+    });
+
+    // Modal Functions
+    function openEnquiryModal(plan) {
+        document.getElementById('selectedPlan').textContent = plan;
+        document.getElementById('chitValueInput').value = plan;
+        document.getElementById('goalInput').value = currentGoal;
+
+        // Pre-fill budget from filter
+        if (currentMinBudget > 0) {
+            const minSelect = document.getElementById('modalMinBudget');
+            for (let option of minSelect.options) {
+                if (parseInt(option.value) === currentMinBudget) {
+                    option.selected = true;
+                    break;
+                }
+            }
+        }
+        if (currentMaxBudget < 999999999) {
+            const maxSelect = document.getElementById('modalMaxBudget');
+            for (let option of maxSelect.options) {
+                if (parseInt(option.value) === currentMaxBudget) {
+                    option.selected = true;
+                    break;
+                }
+            }
+        }
+
+        document.getElementById('chitEnquiryModal').style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeEnquiryModal() {
+        document.getElementById('chitEnquiryModal').style.display = 'none';
+        document.body.style.overflow = 'auto';
+    }
+
+    document.getElementById('chitEnquiryModal').addEventListener('click', function (e) {
+        if (e.target === this) closeEnquiryModal();
+    });
+
+    // Accordion Toggle for Mobile
+    document.querySelectorAll('.accordion-header').forEach(header => {
+        header.addEventListener('click', function () {
+            const group = this.closest('.accordion-group');
+            const wasOpen = group.classList.contains('open');
+
+            // Close all other accordions
+            document.querySelectorAll('.accordion-group').forEach(g => {
+                g.classList.remove('open');
+            });
+
+            // Toggle this one
+            if (!wasOpen) {
+                group.classList.add('open');
+            }
+        });
+    });
+
+    // Filter accordion rows based on duration
+    document.querySelectorAll('.chit-filter-btn').forEach(btn => {
+        btn.addEventListener('click', function () {
+            const filter = this.dataset.filter;
+
+            // Filter accordion rows
+            document.querySelectorAll('.acc-plan-row').forEach(row => {
+                if (filter === 'all' || row.dataset.duration === filter) {
+                    row.style.display = 'flex';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+
+            // Show/hide accordion groups based on visible rows
+            document.querySelectorAll('.accordion-group').forEach(group => {
+                const visibleRows = group.querySelectorAll('.acc-plan-row[style="display: flex;"], .acc-plan-row:not([style*="display: none"])');
+                const hasVisibleRows = Array.from(group.querySelectorAll('.acc-plan-row')).some(row => {
+                    return filter === 'all' || row.dataset.duration === filter;
+                });
+                group.style.display = hasVisibleRows ? 'block' : 'none';
+            });
+        });
+    });
+
+    // ==========================================
+    // Scroll Reveal & Animations Script
+    // ==========================================
+
+    document.addEventListener('DOMContentLoaded', function () {
+        // Observer for Reveal Animations
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+
+                    // Special handling for process steps to trigger icon animations
+                    if (entry.target.classList.contains('process-step')) {
+                        entry.target.classList.add('visible');
+                    }
+
+                    // Special handling for why-us cards
+                    if (entry.target.classList.contains('chit-why-card')) {
+                        entry.target.classList.add('visible');
+                    }
+
+                    // Stop observing once revealed
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.15,
+            rootMargin: '0px 0px -50px 0px'
+        });
+
+        // Elements to observe
+        document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale, .process-step, .chit-why-card').forEach(el => {
+            revealObserver.observe(el);
+        });
+
+        // Number Counter Animation
+        const countValues = [
+            { id: 'stat-exp', end: 24, suffix: '+' },
+            { id: 'stat-funds', end: 200, suffix: 'Cr+' },
+            { id: 'stat-customers', end: 10, suffix: 'L+' }
+        ];
+
+        // Add IDs to stat numbers if they don't exist yet
+        const statNumbers = document.querySelectorAll('.chit-stat-number');
+        if (statNumbers.length >= 3) {
+            statNumbers[0].id = 'stat-exp';
+            statNumbers[0].textContent = '0+';
+
+            statNumbers[1].id = 'stat-funds';
+            statNumbers[1].textContent = '0Cr+';
+
+            statNumbers[2].id = 'stat-customers';
+            statNumbers[2].textContent = '0L+';
+        }
+
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const target = entry.target;
+                    const endVal = parseInt(target.getAttribute('data-end'));
+                    const suffix = target.getAttribute('data-suffix');
+                    animateValue(target, 0, endVal, 2000, suffix);
+                    counterObserver.unobserve(target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        // Initialize counters
+        if (statNumbers.length >= 3) {
+            statNumbers[0].setAttribute('data-end', 24);
+            statNumbers[0].setAttribute('data-suffix', '+');
+
+            statNumbers[1].setAttribute('data-end', 200);
+            statNumbers[1].setAttribute('data-suffix', 'Cr+');
+
+            statNumbers[2].setAttribute('data-end', 10);
+            statNumbers[2].setAttribute('data-suffix', 'L+');
+
+            statNumbers.forEach(stat => counterObserver.observe(stat));
+        }
+
+        function animateValue(obj, start, end, duration, suffix) {
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                obj.innerHTML = Math.floor(progress * (end - start) + start) + suffix;
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+
+        // Add 3D Tilt Effect to Premium Cards
+        const cards = document.querySelectorAll('.chit-plan-card.premium, .comparison-card');
+
+        cards.forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+
+                const rotateX = ((y - centerY) / centerY) * -5; // Max 5deg rotation
+                const rotateY = ((x - centerX) / centerX) * 5;
+
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
+            });
+
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale(1)';
+            });
+        });
+    });
 </script>
 {% endblock %}
