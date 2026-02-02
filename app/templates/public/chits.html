@@ -124,37 +124,61 @@
             <h2 class="filter-title">🎯 Find Your Perfect Chit Plan</h2>
 
             <div class="filter-compact-row">
-                <!-- Budget Range Dropdowns -->
+                <!-- Chit Amount Range -->
                 <div class="filter-compact-item budget-filter-item">
-                    <label class="filter-label">💵 Select Your Monthly Budget</label>
+                    <label class="filter-label">💰 Select Chit Amount</label>
                     <div class="budget-dropdowns">
-                        <select id="minAmount" class="budget-dropdown" onchange="filterPlans()">
+                        <select id="minChitAmount" class="budget-dropdown" onchange="filterByChitAmount()">
                             <option value="0">Min ₹</option>
-                            <option value="1000">₹1,000</option>
-                            <option value="2000">₹2,000</option>
-                            <option value="5000">₹5,000</option>
-                            <option value="10000">₹10,000</option>
-                            <option value="20000">₹20,000</option>
-                            <option value="50000">₹50,000</option>
-                            <option value="100000">₹1 Lakh</option>
-                        </select>
-                        <span class="budget-separator">to</span>
-                        <select id="maxAmount" class="budget-dropdown" onchange="filterPlans()">
-                            <option value="999999999">Max ₹</option>
-                            <option value="5000">₹5,000</option>
-                            <option value="10000">₹10,000</option>
-                            <option value="20000">₹20,000</option>
-                            <option value="50000">₹50,000</option>
                             <option value="100000">₹1 Lakh</option>
                             <option value="200000">₹2 Lakh</option>
+                            <option value="300000">₹3 Lakh</option>
+                            <option value="500000">₹5 Lakh</option>
+                            <option value="600000">₹6 Lakh</option>
+                            <option value="1000000">₹10 Lakh</option>
+                            <option value="1500000">₹15 Lakh</option>
+                            <option value="2000000">₹20 Lakh</option>
+                            <option value="2500000">₹25 Lakh</option>
+                            <option value="3000000">₹30 Lakh</option>
+                            <option value="5000000">₹50 Lakh</option>
+                            <option value="10000000">₹1 Crore</option>
+                        </select>
+                        <span class="budget-separator">to</span>
+                        <select id="maxChitAmount" class="budget-dropdown" onchange="filterByChitAmount()">
+                            <option value="999999999">Max ₹</option>
+                            <option value="100000">₹1 Lakh</option>
+                            <option value="200000">₹2 Lakh</option>
+                            <option value="300000">₹3 Lakh</option>
+                            <option value="500000">₹5 Lakh</option>
+                            <option value="600000">₹6 Lakh</option>
+                            <option value="1000000">₹10 Lakh</option>
+                            <option value="1500000">₹15 Lakh</option>
+                            <option value="2000000">₹20 Lakh</option>
+                            <option value="2500000">₹25 Lakh</option>
+                            <option value="3000000">₹30 Lakh</option>
+                            <option value="5000000">₹50 Lakh</option>
+                            <option value="10000000">₹1 Crore</option>
+                            <option value="20000000">₹2 Crore</option>
                         </select>
                     </div>
+                </div>
+
+                <!-- Months Filter (Middle) -->
+                <div class="filter-compact-item months-filter-item">
+                    <label class="filter-label">📅 Duration</label>
+                    <select id="monthsFilter" class="budget-dropdown months-dropdown" onchange="filterByChitAmount()">
+                        <option value="all">All Months</option>
+                        <option value="25">25 Months</option>
+                        <option value="30">30 Months</option>
+                        <option value="40">40 Months</option>
+                        <option value="50">50 Months</option>
+                    </select>
                 </div>
 
                 <!-- Plan Count -->
                 <div class="filter-compact-item filter-result-item">
                     <div class="plan-count-badge">
-                        <span id="planCount">23</span>
+                        <span id="planCount">24</span>
                         <small id="planCountLabel">Total Plans</small>
                     </div>
                 </div>
@@ -1286,6 +1310,51 @@
     let currentGoal = 'all';
     let currentMinBudget = 0;
     let currentMaxBudget = 999999999;
+
+    // Filter by Chit Amount and Months
+    function filterByChitAmount() {
+        const minChit = parseInt(document.getElementById('minChitAmount')?.value) || 0;
+        const maxChit = parseInt(document.getElementById('maxChitAmount')?.value) || 999999999;
+        const monthsFilter = document.getElementById('monthsFilter')?.value || 'all';
+
+        let visibleCount = 0;
+
+        // Filter Table Rows
+        document.querySelectorAll('.chit-plans-table tbody tr').forEach(row => {
+            const chitValue = parseInt(row.dataset.value);
+            const duration = row.dataset.duration;
+
+            // Check chit amount range
+            const matchesChitAmount = chitValue >= minChit && chitValue <= maxChit;
+
+            // Check months filter
+            const matchesMonths = monthsFilter === 'all' || duration === monthsFilter;
+
+            if (matchesChitAmount && matchesMonths) {
+                row.style.display = '';
+                visibleCount++;
+            } else {
+                row.style.display = 'none';
+            }
+        });
+
+        // Filter Accordion Groups (Mobile)
+        document.querySelectorAll('.accordion-group').forEach(group => {
+            const chitValue = parseInt(group.dataset.value);
+            const matchesChitAmount = chitValue >= minChit && chitValue <= maxChit;
+            group.style.display = matchesChitAmount ? 'block' : 'none';
+        });
+
+        // Update count
+        document.getElementById('planCount').textContent = visibleCount;
+
+        // Update label
+        const isDefaultFilter = (minChit === 0 && maxChit === 999999999 && monthsFilter === 'all');
+        const labelEl = document.getElementById('planCountLabel');
+        if (labelEl) {
+            labelEl.textContent = isDefaultFilter ? 'Total Plans' : 'Plans Match';
+        }
+    }
 
     // EMI ranges for each chit value (for filtering)
     const chitEmiRanges = {
