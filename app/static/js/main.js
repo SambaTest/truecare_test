@@ -11,6 +11,14 @@ document.addEventListener('DOMContentLoaded', function () {
         mobileMenuBtn.addEventListener('click', function () {
             navbarNav.classList.toggle('active');
         });
+
+        // Close menu when a link is clicked
+        const navLinks = navbarNav.querySelectorAll('a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                navbarNav.classList.remove('active');
+            });
+        });
     }
 
     // Enquiry Modal
@@ -97,3 +105,58 @@ document.addEventListener('DOMContentLoaded', function () {
         }, 5000);
     });
 });
+
+
+// Filter Logic for Chit Plans (Budget & Duration)
+function filterByBudget() {
+    const minVal = parseInt(document.getElementById('minBudget').value) || 0;
+    const maxVal = parseInt(document.getElementById('maxBudget').value) || 999999999;
+    const monthVal = document.getElementById('monthsFilter').value;
+
+    let visibleCount = 0;
+
+    // Iterate through all plan rows INSIDE the plansAccordion only
+    // This prevents hiding "Fixed Interest" cards which are in a different section
+    const container = document.getElementById('plansAccordion');
+    if (!container) return;
+
+    container.querySelectorAll('.acc-plan-row').forEach(row => {
+        // Find parent group to get Chit Value
+        const group = row.closest('.accordion-group');
+        if (!group) return;
+
+        const chitValue = parseInt(group.getAttribute('data-value')) || 0;
+        const duration = parseInt(row.getAttribute('data-duration')) || 50;
+
+        // Calculate Monthly Installment (Approx)
+        const installment = chitValue / duration;
+
+        // Check Logic
+        const matchesBudget = installment >= minVal && installment <= maxVal;
+        const matchesMonth = monthVal === 'all' || duration.toString() === monthVal;
+
+        if (matchesBudget && matchesMonth) {
+            row.style.display = 'flex';
+            visibleCount++;
+        } else {
+            row.style.display = 'none';
+        }
+    });
+
+    // Update Counter
+    const countEl = document.getElementById('planCount');
+    if (countEl) countEl.textContent = visibleCount;
+
+    // Hide Empty Groups (Only inside the target container)
+    container.querySelectorAll('.accordion-group').forEach(group => {
+        // Check if any row inside THIS group is visible
+        const visibleRows = Array.from(group.querySelectorAll('.acc-plan-row')).filter(r => r.style.display !== 'none');
+        if (visibleRows.length > 0) {
+            group.style.display = 'block';
+        } else {
+            group.style.display = 'none';
+        }
+    });
+}
+// Run once on load to set initial state
+document.addEventListener('DOMContentLoaded', filterByBudget);

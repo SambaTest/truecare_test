@@ -151,7 +151,7 @@ a:hover {
 }
 
 .section {
-    padding: var(--spacing-3xl) 0;
+    padding: var(--spacing-xl) 0;
 }
 
 .section-title {
@@ -303,7 +303,7 @@ a:hover {
 .hero {
     background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 50%, var(--primary-light) 100%);
     color: var(--white);
-    padding: var(--spacing-3xl) 0;
+    padding: var(--spacing-xl) 0;
     position: relative;
     overflow: hidden;
 }
@@ -1202,7 +1202,7 @@ tbody tr:hover {
 .page-header {
     background: linear-gradient(135deg, var(--primary-dark), var(--primary));
     color: var(--white);
-    padding: var(--spacing-3xl) 0;
+    padding: var(--spacing-xl) 0;
     text-align: center;
 }
 
@@ -4699,13 +4699,15 @@ tbody tr:hover {
 .navbar-nav {
     overflow: visible;
 }
+
 /* =========================================
    Smart Filter Section (Missing Styles Fixed)
    ========================================= */
 .chit-smart-filter {
     background: #fff;
     padding: 2rem 0;
-    margin-top: -3rem; /* Overlap hero */
+    margin-top: -3rem;
+    /* Overlap hero */
     position: relative;
     z-index: 10;
 }
@@ -4714,10 +4716,10 @@ tbody tr:hover {
     background: #fff;
     border-radius: 20px;
     padding: 2rem;
-    box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
     max-width: 900px;
     margin: 0 auto;
-    border: 1px solid rgba(0,0,0,0.05);
+    border: 1px solid rgba(0, 0, 0, 0.05);
 }
 
 .filter-header {
@@ -4808,21 +4810,21 @@ tbody tr:hover {
         margin-top: -2rem;
         padding: 1rem;
     }
-    
+
     .filter-container {
         padding: 1.5rem;
     }
-    
+
     .filter-row {
         gap: 1.5rem;
         flex-direction: column;
     }
-    
+
     .compact-inputs {
         width: 100%;
         justify-content: space-between;
     }
-    
+
     .plan-count-badge {
         width: 100%;
         padding: 1rem;
@@ -4831,7 +4833,7 @@ tbody tr:hover {
         align-items: center;
         gap: 1rem;
     }
-    
+
     .plan-count-badge span {
         font-size: 1.5rem;
         margin-bottom: 0;
@@ -4859,20 +4861,20 @@ tbody tr:hover {
     background: white;
     padding: 1rem 1.5rem;
     border-radius: 12px;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
     border-left: 4px solid var(--primary);
     transition: all 0.3s ease;
 }
 
 .chit-plan-row:hover {
-    box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
     transform: translateX(5px);
     border-left-color: var(--gold);
 }
 
 .chit-plan-row.premium {
     border-left-color: var(--gold);
-    background: linear-gradient(90deg, rgba(243,188,88,0.08) 0%, white 30%);
+    background: linear-gradient(90deg, rgba(243, 188, 88, 0.08) 0%, white 30%);
 }
 
 .chit-plan-row.popular {
@@ -4969,25 +4971,25 @@ tbody tr:hover {
     .chit-plans-list-header {
         display: none;
     }
-    
+
     .chit-plan-row {
         grid-template-columns: 1fr;
         gap: 0.5rem;
         padding: 1rem;
     }
-    
+
     .plan-row-amount {
         font-size: 1.2rem;
         padding-bottom: 0.5rem;
         border-bottom: 1px solid var(--gray-200);
     }
-    
+
     .plan-row-title {
         flex-direction: row;
         justify-content: space-between;
         align-items: center;
     }
-    
+
     .plan-row-emi,
     .plan-row-takehome {
         text-align: left;
@@ -4996,11 +4998,11 @@ tbody tr:hover {
         align-items: center;
         padding: 0.25rem 0;
     }
-    
+
     .plan-row-action {
         margin-top: 0.5rem;
     }
-    
+
     .plan-row-action .btn-interest {
         width: 100%;
         text-align: center;
@@ -5020,7 +5022,7 @@ tbody tr:hover {
     background: #fff8dc;
     border-radius: 12px;
     overflow: hidden;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
 }
 
 .chit-plans-table thead {
@@ -5033,16 +5035,16 @@ tbody tr:hover {
     font-weight: 700;
     font-size: 0.85rem;
     color: #333;
-    border-bottom: 2px solid rgba(0,0,0,0.1);
+    border-bottom: 2px solid rgba(0, 0, 0, 0.1);
 }
 
 .chit-plans-table tbody tr {
-    border-bottom: 1px solid rgba(0,0,0,0.05);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
     transition: background 0.3s ease;
 }
 
 .chit-plans-table tbody tr:hover {
-    background: rgba(255,255,255,0.5);
+    background: rgba(255, 255, 255, 0.5);
 }
 
 .chit-plans-table td {
@@ -5078,7 +5080,7 @@ tbody tr:hover {
         overflow-x: auto;
         white-space: nowrap;
     }
-    
+
     .chit-plans-table th,
     .chit-plans-table td {
         padding: 0.6rem 0.5rem;
@@ -5100,7 +5102,7 @@ tbody tr:hover {
     background: #fffde7;
     border-radius: 16px;
     overflow: hidden;
-    box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
 }
 
 .chit-plans-table thead {
@@ -5115,7 +5117,7 @@ tbody tr:hover {
     color: #1a237e;
     text-transform: uppercase;
     letter-spacing: 0.5px;
-    border-bottom: 3px solid rgba(0,0,0,0.1);
+    border-bottom: 3px solid rgba(0, 0, 0, 0.1);
 }
 
 .chit-plans-table tbody tr {
@@ -5124,13 +5126,13 @@ tbody tr:hover {
 }
 
 .chit-plans-table tbody tr:nth-child(even) {
-    background: rgba(255,255,255,0.5);
+    background: rgba(255, 255, 255, 0.5);
 }
 
 .chit-plans-table tbody tr:hover {
-    background: linear-gradient(90deg, rgba(255,235,59,0.3) 0%, rgba(255,255,255,0.8) 100%);
+    background: linear-gradient(90deg, rgba(255, 235, 59, 0.3) 0%, rgba(255, 255, 255, 0.8) 100%);
     transform: scale(1.01);
-    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
 }
 
 .chit-plans-table td {
@@ -5138,7 +5140,7 @@ tbody tr:hover {
     font-size: 0.95rem;
     color: #333;
     vertical-align: middle;
-    border-bottom: 1px solid rgba(0,0,0,0.05);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
     font-weight: 500;
 }
 
@@ -5167,7 +5169,7 @@ tbody tr:hover {
 .chit-plans-table .btn-interested:hover {
     background: linear-gradient(135deg, #128c7e 0%, #075e54 100%);
     transform: translateY(-2px);
-    box-shadow: 0 4px 15px rgba(37,211,102,0.4);
+    box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
 }
 
 /* =========================================
@@ -5180,7 +5182,7 @@ tbody tr:hover {
     left: 0;
     width: 100%;
     height: 100%;
-    background: rgba(0,0,0,0.6);
+    background: rgba(0, 0, 0, 0.6);
     backdrop-filter: blur(8px);
     z-index: 10000;
     justify-content: center;
@@ -5195,13 +5197,20 @@ tbody tr:hover {
     max-width: 480px;
     width: 100%;
     position: relative;
-    box-shadow: 0 25px 60px rgba(0,0,0,0.3);
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3);
     animation: modalSlideIn 0.3s ease;
 }
 
 @keyframes modalSlideIn {
-    from { transform: translateY(-50px); opacity: 0; }
-    to { transform: translateY(0); opacity: 1; }
+    from {
+        transform: translateY(-50px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
 }
 
 .modal-close {
@@ -5318,7 +5327,7 @@ tbody tr:hover {
 .form-group-modern input:focus {
     outline: none;
     border-color: #25d366;
-    box-shadow: 0 0 0 4px rgba(37,211,102,0.1);
+    box-shadow: 0 0 0 4px rgba(37, 211, 102, 0.1);
 }
 
 .form-group-modern input::placeholder {
@@ -5346,7 +5355,7 @@ tbody tr:hover {
 .btn-whatsapp-connect:hover {
     background: linear-gradient(135deg, #128c7e 0%, #075e54 100%);
     transform: translateY(-2px);
-    box-shadow: 0 8px 25px rgba(37,211,102,0.4);
+    box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
 }
 
 .btn-whatsapp-connect i {
@@ -5386,11 +5395,11 @@ tbody tr:hover {
         flex-direction: column;
         gap: 1rem;
     }
-    
+
     .months-filter-item {
         width: 100%;
     }
-    
+
     .months-dropdown {
         width: 100%;
     }
@@ -5435,6 +5444,7 @@ tbody tr:hover {
     .chit-plans-accordion {
         display: none !important;
     }
+
     .chit-plans-table {
         display: table !important;
     }
@@ -5445,10 +5455,11 @@ tbody tr:hover {
     .chit-plans-accordion {
         display: block !important;
     }
+
     .chit-plans-table {
         display: none !important;
     }
-    
+
     /* Speak to Advisor button - ensure visibility on mobile */
     .floating-advisor-btn {
         position: fixed !important;
@@ -5496,10 +5507,12 @@ tbody tr:hover {
 
 /* Mobile width fix for all filter items */
 @media (max-width: 768px) {
-    .budget-filter-item, 
+
+    .budget-filter-item,
     .filter-result-item {
         width: 100%;
     }
+
     .budget-dropdown {
         width: 100%;
     }
@@ -5521,10 +5534,1326 @@ tbody tr:hover {
     .chit-advance-section .advance-grid {
         display: none !important;
     }
-    
+
     .fixed-interest-accordion {
         display: block !important;
         margin-top: 1.5rem;
     }
 }
 
+
+
+/* Mobile Fix: Fixed Interest Card Spacing */
+@media (max-width: 768px) {
+    .fixed-interest-accordion {
+        padding: 0 10px;
+        /* Prevent touching screen edges */
+        margin-bottom: 2rem;
+    }
+
+    .fixed-interest-accordion .accordion-group {
+        margin-bottom: 1rem;
+        /* Separate cards */
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+        /* Better separation visual */
+    }
+}
+
+
+/* =========================================
+   Mobile Accordion Styles (Fix for Alignment/Borders)
+   ========================================= */
+.accordion-group {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    margin-bottom: 1rem;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.accordion-group.open {
+    border-color: var(--primary);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.accordion-header {
+    padding: 1rem 1.25rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    background: #f8fafc;
+    font-weight: 600;
+}
+
+.accordion-group.open .accordion-header {
+    background: #fff;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.acc-amount {
+    font-size: 1.1rem;
+    color: var(--primary-dark);
+}
+
+.accordion-header i {
+    transition: transform 0.3s ease;
+    color: var(--gray-400);
+}
+
+.accordion-group.open .accordion-header i {
+    transform: rotate(180deg);
+    color: var(--primary);
+}
+
+.accordion-body {
+    display: none;
+    /* Hidden by default */
+    padding: 1rem;
+}
+
+.accordion-group.open .accordion-body {
+    display: block;
+    /* Shown when open */
+}
+
+.acc-plan-row {
+    display: flex;
+    flex-direction: column;
+    /* Stack on mobile */
+    gap: 0.75rem;
+    padding: 1rem;
+    background: #fff;
+    border: 1px solid #f1f5f9;
+    border-radius: 8px;
+    margin-bottom: 0.75rem;
+}
+
+.acc-plan-row:last-child {
+    margin-bottom: 0;
+}
+
+.acc-plan-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.acc-duration {
+    font-size: 0.85rem;
+    color: var(--gray-500);
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+.acc-emi,
+.acc-takehome {
+    font-size: 0.95rem;
+    color: var(--gray-800);
+}
+
+.acc-enquiry-btn {
+    width: 100%;
+    padding: 0.75rem;
+    background: transparent;
+    border: 1px solid var(--primary);
+    color: var(--primary);
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 0.5rem;
+    transition: all 0.2s;
+}
+
+.acc-enquiry-btn:hover {
+    background: var(--primary);
+    color: white;
+}
+
+/* ============================================
+   ENHANCED HOW IT WORKS (Timeline & Simulator)
+   ============================================ */
+
+.chit-process-detailed {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-bottom: 4rem;
+    position: relative;
+}
+
+.process-step-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    text-align: center;
+    position: relative;
+    border: 1px solid #f1f5f9;
+    transition: transform 0.3s ease;
+}
+
+.process-step-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    border-color: var(--primary-light);
+}
+
+.step-number-badge {
+    width: 40px;
+    height: 40px;
+    background: var(--primary);
+    color: white;
+    font-weight: 700;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    font-size: 1.1rem;
+    box-shadow: 0 4px 10px rgba(30, 58, 138, 0.3);
+}
+
+.step-icon-large {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Simulator Container */
+.interactive-chit-demo {
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    max-width: 900px;
+    margin: 0 auto;
+    border: 1px solid #e2e8f0;
+}
+
+.sim-header {
+    background: var(--primary-dark);
+    color: white;
+    padding: 1.5rem;
+    text-align: center;
+}
+
+.sim-tabs {
+    display: flex;
+    background: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.sim-tab-btn {
+    flex: 1;
+    padding: 1rem;
+    border: none;
+    background: transparent;
+    font-weight: 600;
+    color: var(--gray-600);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border-bottom: 3px solid transparent;
+}
+
+.sim-tab-btn.active {
+    color: var(--primary);
+    background: white;
+    border-bottom-color: var(--primary);
+}
+
+.sim-content {
+    padding: 2rem;
+    display: none;
+    animation: fadeIn 0.4s ease;
+}
+
+.sim-content.active {
+    display: block;
+}
+
+.sim-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+.sim-stat-box {
+    background: #f8fafc;
+    padding: 1.5rem;
+    border-radius: 12px;
+    text-align: center;
+    border: 1px solid #e2e8f0;
+}
+
+.sim-stat-box h4 {
+    font-size: 0.9rem;
+    color: var(--gray-500);
+    margin-bottom: 0.5rem;
+}
+
+.sim-stat-box .stat-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+}
+
+.sim-highlight {
+    color: var(--gold-dark) !important;
+}
+
+.sim-explanation {
+    margin-top: 2rem;
+    padding: 1rem;
+    background: #fffbeb;
+    border-radius: 8px;
+    border-left: 4px solid var(--gold);
+    color: var(--gray-700);
+    font-size: 0.95rem;
+}
+
+@media (max-width: 768px) {
+    .sim-stats-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+}
+
+/* ============================================
+   ENHANCED HOW IT WORKS (Timeline & Simulator)
+   ============================================ */
+
+.chit-process-detailed {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-bottom: 4rem;
+    position: relative;
+}
+
+.process-step-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    text-align: center;
+    position: relative;
+    border: 1px solid #f1f5f9;
+    transition: transform 0.3s ease;
+}
+
+.process-step-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    border-color: var(--primary-light);
+}
+
+.step-number-badge {
+    width: 40px;
+    height: 40px;
+    background: var(--primary);
+    color: white;
+    font-weight: 700;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    font-size: 1.1rem;
+    box-shadow: 0 4px 10px rgba(30, 58, 138, 0.3);
+}
+
+.step-icon-large {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Simulator Container */
+.interactive-chit-demo {
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    max-width: 900px;
+    margin: 0 auto;
+    border: 1px solid #e2e8f0;
+}
+
+.sim-header {
+    background: var(--primary-dark);
+    color: white;
+    padding: 1.5rem;
+    text-align: center;
+}
+
+.sim-tabs {
+    display: flex;
+    background: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.sim-tab-btn {
+    flex: 1;
+    padding: 1rem;
+    border: none;
+    background: transparent;
+    font-weight: 600;
+    color: var(--gray-600);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border-bottom: 3px solid transparent;
+}
+
+.sim-tab-btn.active {
+    color: var(--primary);
+    background: white;
+    border-bottom-color: var(--primary);
+}
+
+.sim-content {
+    padding: 2rem;
+    display: none;
+    animation: fadeIn 0.4s ease;
+}
+
+.sim-content.active {
+    display: block;
+}
+
+.sim-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+.sim-stat-box {
+    background: #f8fafc;
+    padding: 1.5rem;
+    border-radius: 12px;
+    text-align: center;
+    border: 1px solid #e2e8f0;
+}
+
+.sim-stat-box h4 {
+    font-size: 0.9rem;
+    color: var(--gray-500);
+    margin-bottom: 0.5rem;
+}
+
+.sim-stat-box .stat-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+}
+
+.sim-highlight {
+    color: var(--gold-dark) !important;
+}
+
+.sim-explanation {
+    margin-top: 2rem;
+    padding: 1rem;
+    background: #fffbeb;
+    border-radius: 8px;
+    border-left: 4px solid var(--gold);
+    color: var(--gray-700);
+    font-size: 0.95rem;
+}
+
+@media (max-width: 768px) {
+    .sim-stats-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+}
+
+/* ============================================
+   STORY MODE: HOW CHIT FUNDS WORK
+   ============================================ */
+
+.chit-story-section {
+    padding: 6rem 0;
+    background: radial-gradient(circle at top right, #f8fafc 0%, #ffffff 100%);
+    overflow: hidden;
+}
+
+.story-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    position: relative;
+    padding: 2rem;
+}
+
+/* Main Display Stage */
+.story-stage-display {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.05),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.5);
+    border-radius: 30px;
+    min-height: 500px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    transition: all 0.5s ease;
+}
+
+.story-stage-display::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(59, 130, 246, 0.05) 0%, transparent 60%);
+    animation: rotateBg 20s linear infinite;
+    z-index: 0;
+}
+
+@keyframes rotateBg {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* Progress Bar */
+.story-progress {
+    position: absolute;
+    top: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    z-index: 10;
+}
+
+.progress-dot {
+    width: 12px;
+    height: 12px;
+    background: #cbd5e1;
+    border-radius: 50%;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    cursor: pointer;
+}
+
+.progress-dot.active {
+    width: 30px;
+    background: var(--gold);
+    border-radius: 20px;
+    box-shadow: 0 0 15px rgba(217, 119, 6, 0.4);
+}
+
+/* Stage Content */
+.stage-content {
+    text-align: center;
+    z-index: 2;
+    padding: 2rem;
+    max-width: 600px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+    display: none;
+    /* Hidden by default */
+}
+
+.stage-content.active {
+    opacity: 1;
+    transform: translateY(0);
+    display: block;
+}
+
+.stage-icon-wrapper {
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 2rem;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.stage-icon-bg {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(37, 99, 235, 0.05) 100%);
+    border-radius: 50%;
+    animation: pulseRing 3s infinite;
+}
+
+.stage-icon {
+    font-size: 3.5rem;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 10px 20px rgba(37, 99, 235, 0.2));
+}
+
+.stage-title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+    color: var(--gray-800);
+    letter-spacing: -0.5px;
+}
+
+.stage-desc {
+    font-size: 1.2rem;
+    line-height: 1.6;
+    color: var(--gray-600);
+    margin-bottom: 2rem;
+}
+
+.highlight-text {
+    color: var(--primary);
+    font-weight: 700;
+    position: relative;
+    display: inline-block;
+}
+
+.highlight-text::after {
+    content: '';
+    position: absolute;
+    bottom: 2px;
+    left: 0;
+    width: 100%;
+    height: 8px;
+    background: rgba(255, 215, 0, 0.3);
+    z-index: -1;
+    transform: skewX(-10deg);
+}
+
+/* Controls */
+.story-controls {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    margin-top: 50px;
+    /* Spacing from display to buttons */
+    z-index: 10;
+    position: relative;
+}
+
+.control-btn {
+    padding: 1rem 2.5rem;
+    border-radius: 50px;
+    border: none;
+    font-weight: 600;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.btn-prev {
+    background: white;
+    color: var(--gray-600);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.btn-prev:hover {
+    background: var(--gray-50);
+    transform: translateX(-5px);
+}
+
+.btn-next {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    color: white;
+    box-shadow: 0 10px 25px rgba(37, 99, 235, 0.3);
+}
+
+.btn-next:hover {
+    transform: translateX(5px);
+    box-shadow: 0 15px 35px rgba(37, 99, 235, 0.4);
+}
+
+/* Info Cards for Mobile */
+.mobile-stage-cards {
+    display: none;
+    /* Visible only on tiny screens if needed */
+}
+
+@keyframes pulseRing {
+    0% {
+        transform: scale(0.8);
+        opacity: 0.5;
+    }
+
+    100% {
+        transform: scale(1.5);
+        opacity: 0;
+    }
+}
+
+@media (max-width: 768px) {
+    .story-stage-display {
+        min-height: 400px;
+    }
+
+    .stage-title {
+        font-size: 1.8rem;
+    }
+
+    .stage-desc {
+        font-size: 1rem;
+    }
+
+    .story-controls {
+        flex-direction: column-reverse;
+        /* Next button on top */
+        gap: 1rem;
+        margin-top: 2rem;
+    }
+
+    .control-btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* =========================================
+   MOBILE OPTIMIZATION (Max-width: 768px)
+   ========================================= */
+@media (max-width: 768px) {
+
+    /* 1. Global Spacing & Typography */
+    section,
+    .section {
+        padding: 3rem 0 !important;
+        /* Reduce huge 6rem padding */
+    }
+
+    .container {
+        padding: 0 1.5rem !important;
+        /* Ensure content doesn't touch edges */
+    }
+
+    h1,
+    .page-header h1 {
+        font-size: 2.2rem !important;
+        /* Scale down from 3.5rem */
+        line-height: 1.2;
+    }
+
+    h2,
+    .section-title {
+        font-size: 1.8rem !important;
+        /* Scale down */
+    }
+
+    .section-subtitle {
+        font-size: 1rem !important;
+        margin-bottom: 2rem !important;
+    }
+
+    /* 2. "How It Works" Vertical Timeline */
+    .chit-process-timeline {
+        display: flex;
+        flex-direction: column !important;
+        align-items: center;
+        gap: 2rem;
+        position: relative;
+    }
+
+    /* Connect steps with a vertical line */
+    .chit-process-timeline::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 50%;
+        width: 3px;
+        background: #e2e8f0;
+        /* var(--gray-200) fallback */
+        transform: translateX(-50%);
+        z-index: 0;
+    }
+
+    .process-step {
+        width: 100%;
+        max-width: 320px;
+        background: white;
+        padding: 1.5rem;
+        border-radius: 16px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        z-index: 1;
+        /* Sit above the line */
+        margin: 0 !important;
+        text-align: center;
+        border: 1px solid #f1f5f9;
+    }
+
+    /* 3. Service Cards & Grids */
+    .services-grid,
+    .features-grid,
+    .stats-grid {
+        display: grid;
+        grid-template-columns: 1fr !important;
+        gap: 1.5rem !important;
+    }
+
+    .service-detail-card {
+        margin-bottom: 1rem;
+    }
+
+    /* 4. Footer & Contact */
+    .footer-content {
+        grid-template-columns: 1fr !important;
+        text-align: center;
+        gap: 2rem;
+    }
+
+    .footer-links ul {
+        align-items: center;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    /* 5. Floating Button */
+    .floating-advisor-btn {
+        bottom: 20px;
+        right: 20px;
+        padding: 0.8rem 1.2rem;
+        font-size: 0.9rem;
+        z-index: 9999;
+    }
+
+    /* 6. Form Optimizations */
+    .form-row {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    input,
+    select,
+    textarea {
+        font-size: 16px !important;
+        /* Prevent iOS zoom */
+    }
+}
+
+/* Mobile Filter Fix */
+@media (max-width: 768px) {
+    .filter-compact-row {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        align-items: start;
+    }
+
+    .budget-filter-item {
+        width: 100% !important;
+        margin: 0 !important;
+    }
+
+    /* Time Period - Full Width or shared? Let's make it share row with count or full width */
+    /* User said "occupying more space" so 2 columns is best */
+    .months-filter-item {
+        grid-column: span 1;
+    }
+
+    .filter-result-item {
+        grid-column: span 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding-top: 1.5rem;
+        /* Align visual center with input boxes */
+    }
+
+    .plan-count-badge {
+        width: 100%;
+        text-align: center;
+    }
+
+    .filter-label {
+        font-size: 0.85rem !important;
+        margin-bottom: 6px !important;
+        color: var(--gray-600);
+        font-weight: 600;
+    }
+
+    .budget-dropdown {
+        width: 100% !important;
+        height: 42px !important;
+        padding: 0 10px !important;
+        font-size: 0.9rem !important;
+    }
+}
+
+/* =========================================
+   MOBILE MODAL & FOOTER FIXES
+   ========================================= */
+@media (max-width: 768px) {
+
+    /* 1. Modal "Side-by-Side" Fix */
+    /* Force plan details to stack vertically */
+    .plan-summary-row {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 0.5rem !important;
+        margin-bottom: 1rem !important;
+        background: #f8fafc;
+        padding: 1rem;
+        border-radius: 8px;
+    }
+
+    .plan-summary-row div {
+        width: 100% !important;
+        display: flex;
+        justify-content: space-between;
+        /* Label | Value */
+        align-items: center;
+        border-bottom: 1px dashed #e2e8f0;
+        padding-bottom: 0.5rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .plan-summary-row div:last-child {
+        border-bottom: none;
+        margin-bottom: 0;
+        padding-bottom: 0;
+    }
+
+    /* 2. Footer "Side-by-Side" Fix */
+    /* Force 2-column grid instead of 1-column stack */
+    .footer-grid {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        /* 2 Columns */
+        gap: 2rem 1rem !important;
+        text-align: left !important;
+    }
+
+    /* Make Brand (Logo) span full width */
+    .footer-brand {
+        grid-column: 1 / -1 !important;
+        text-align: center !important;
+        margin-bottom: 1rem;
+    }
+
+    /* Adjust links for compact view */
+    .footer-links li {
+        margin-bottom: 0.5rem !important;
+    }
+
+    .footer-links {
+        align-items: flex-start !important;
+        /* Left align links */
+    }
+}
+
+/* =========================================
+   CONTACT PAGE & FOOTER SQUEEZE FIXES
+   ========================================= */
+@media (max-width: 768px) {
+
+    /* 1. Fix Contact Page "Squished" Layout */
+    /* Override inline grid style */
+    .contact-grid {
+        display: flex !important;
+        flex-direction: column !important;
+        /* Form First, Info Second */
+        gap: 2rem !important;
+    }
+
+    /* Make the title smaller on mobile */
+    h1 {
+        font-size: 2rem !important;
+        white-space: nowrap;
+        /* Prevent "Us" from dropping if possible, or scale down */
+    }
+
+    /* 2. Footer: "Side by Side" for Quick Links, Services, Contact */
+    /* The user wants these 3 sections side-by-side. 3 columns is tight but we can try small font */
+    .footer-grid {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        /* Start with 2 columns, spanning Contact? */
+        gap: 1.5rem 0.5rem !important;
+    }
+
+    /* Let's try to fit Quick Links and Services side-by-side */
+    /* The divs inside footer-grid don't have classes, so we rely on nth-child */
+    /* nth-child(1) is Brand (full width) */
+    /* nth-child(2) is Quick Links */
+    /* nth-child(3) is Services */
+    /* nth-child(4) is Contact Us */
+
+    .footer-grid>div:nth-child(2),
+    .footer-grid>div:nth-child(3) {
+        grid-column: span 1 !important;
+        /* Share row */
+    }
+
+    .footer-grid>div:nth-child(4) {
+        grid-column: span 2 !important;
+        /* Contact takes full width below OR side-by-side with something else? User said all 3 side by side. 3 cols is risky. Let's try 2 cols 1st row, Contact 2nd row full width. Wait, user specifically said "quick links, services, contact us side by side". 
+        Maybe they mean vertical scroll? "line by line in a order like one by one and taking more space" -> They hate the vertical stack.
+        Let's try to make Contact compact or grouped. */
+
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        justify-content: space-between;
+    }
+
+    /* If user REALLY wants 3 columns side by side */
+    /*
+    .footer-grid {
+        grid-template-columns: 1fr 1fr 1fr !important;
+    }
+    .footer-links { font-size: 0.7rem !important; }
+    */
+    /* But Contact info is long. Safe bet: 2 columns for Links/Services. Contact full width but compact. */
+}
+/* =========================================
+   CONTACT PAGE OPTIMIZATIONS V2
+   ========================================= */
+@media (max-width: 768px) {
+    /* 1. Fix "Send us a Message" Form Width */
+    .contact-grid {
+        /* Ensure children (the form card) stretch to full width */
+        align-items: stretch !important; 
+    }
+    
+    .contact-grid > .card {
+        width: 100% !important;
+        margin: 0 !important;
+    }
+
+    /* 2. "Get In Touch" Side-by-Side (Horizontal Scroll) */
+    .contact-methods {
+        display: flex !important;
+        flex-direction: row !important; /* Force Horizontal Row */
+        overflow-x: auto !important;   /* Enable Scrolling */
+        gap: 1rem !important;
+        padding-bottom: 1rem;         /* Space for scrollbar */
+        scroll-snap-type: x mandatory; 
+        width: 100%;
+    }
+
+    .contact-methods > a {
+        min-width: 260px; /* Ensure cards are readable and don't squash */
+        flex: 0 0 auto;   /* Don't shrink */
+        scroll-snap-align: start;
+        margin-bottom: 0 !important; /* Remove bottom margin from previous stacked fix if any */
+    }
+    
+    /* Hide Scrollbar for cleaner look */
+    .contact-methods::-webkit-scrollbar {
+        display: none;
+    }
+    .contact-methods {
+        -ms-overflow-style: none;  /* IE and Edge */
+        scrollbar-width: none;  /* Firefox */
+    }
+}
+
+/* =========================================
+   CONTACT PAGE REVERT - VERTICAL STACK
+   ========================================= */
+@media (max-width: 768px) {
+    /* Revert "Get In Touch" to Vertical Stack (One by One) */
+    .contact-methods {
+        flex-direction: column !important; /* Stack vertically */
+        overflow-x: visible !important;   /* Disable horizontal scroll */
+        padding-bottom: 0 !important;
+        flex-wrap: nowrap !important;
+    }
+
+    .contact-methods > a {
+        min-width: auto !important; /* Allow full width */
+        width: 100% !important;
+        margin-bottom: 1rem !important; /* Add spacing between items */
+    }
+}
+
+/* =========================================
+   HERO SECTION MOBILE FIXES
+   ========================================= */
+@media (max-width: 768px) {
+    /* 1. Stack Hero Content & Image */
+    .hero .container {
+        display: flex !important;
+        flex-direction: column-reverse !important; /* Image on top */
+        text-align: center !important;
+        gap: 2rem !important;
+        padding-top: 2rem !important;
+    }
+
+    /* 2. Resize Headings to prevent overflow */
+    .hero-content h1 {
+        font-size: 2rem !important;
+        line-height: 1.3 !important;
+        margin-bottom: 1rem !important;
+    }
+    .hero-content p {
+        font-size: 1rem !important;
+        padding: 0 1rem; /* Add padding to prevent text touching edges */
+    }
+
+    /* 3. Fix Stats Grid */
+    .hero-stats {
+        justify-content: center !important;
+        gap: 1.5rem !important;
+        flex-wrap: wrap !important;
+        margin-bottom: 2rem !important;
+    }
+    .stat-number {
+        font-size: 2rem !important;
+    }
+    .stat-label {
+        font-size: 0.8rem !important;
+    }
+
+    /* 4. Stack Buttons */
+    .hero-buttons {
+        flex-direction: column !important;
+        gap: 1rem !important;
+        width: 100%;
+    }
+    .hero-buttons .btn {
+        width: 100% !important; /* Full width buttons */
+    }
+
+    /* 5. Adjust Image */
+    .hero-image {
+        margin-bottom: 1rem;
+    }
+    .hero-image img {
+        max-width: 80% !important; /* Don't take full width */
+    }
+}
+
+/* =========================================
+   HERO BREAK-WORD FIX
+   ========================================= */
+@media (max-width: 768px) {
+    .hero-content h1 {
+        word-wrap: break-word !important;
+        overflow-wrap: break-word !important;
+        white-space: normal !important;
+        max-width: 100% !important;
+    }
+}
+
+/* =========================================
+   PREMIUM WELCOME TOAST
+   ========================================= */
+.welcome-toast {
+    position: fixed;
+    bottom: -100px; /* Start hidden below screen */
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(30, 58, 95, 0.95); /* Primary Dark with opacity */
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(212, 175, 55, 0.3); /* Subtle Gold Border */
+    padding: 1rem 2rem;
+    border-radius: 50px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    z-index: 10000; /* On top of everything */
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    transition: bottom 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    min-width: 300px;
+    justify-content: center;
+    text-align: center;
+}
+
+.welcome-toast.show {
+    bottom: 30px; /* Slide up position */
+}
+
+.welcome-toast-icon {
+    width: 30px;
+    height: 30px;
+    background: var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary-dark);
+    font-size: 1rem;
+}
+
+.welcome-toast-text {
+    color: var(--white);
+    font-family: var(--font-heading);
+    font-weight: 500;
+    font-size: 1rem;
+    letter-spacing: 0.5px;
+}
+
+.welcome-toast-text span {
+    color: var(--gold);
+    font-weight: 700;
+}
+
+/* Mobile Adjustment */
+@media (max-width: 768px) {
+    .welcome-toast {
+        width: 90%;
+        border-radius: 16px;
+        padding: 0.75rem 1.5rem;
+        bottom: -100px; /* Ensure hidden */
+    }
+    .welcome-toast.show {
+        bottom: 20px;
+    }
+}
+
+/* =========================================
+   REDESIGNED PREMIUM WELCOME TOAST
+   ========================================= */
+.welcome-toast {
+    position: fixed;
+    bottom: -150px; /* Start further down */
+    left: 50%;
+    transform: translateX(-50%);
+    
+    /* Premium Glassmorphism Background */
+    background: rgba(16, 30, 50, 0.95); /* Deep Navy */
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    
+    /* Gold Gradient Border */
+    border: 1px solid transparent;
+    border-image: linear-gradient(to right, #b8960c, #f0d77c, #b8960c) 1;
+    border-radius: 50px; /* Note: border-image conflicts with radius usually, use box-shadow/background trick instead */
+    
+    /* Better Border Radius Trick */
+    border: 0;
+    border-radius: 60px;
+    box-shadow: 
+        0 0 0 1px rgba(212, 175, 55, 0.5), /* Inner Gold border */
+        0 20px 50px rgba(0, 0, 0, 0.4);   /* Deep Shadow */
+
+    padding: 1rem 2.5rem;
+    z-index: 99999 !important; /* Force Top */
+    
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    
+    transition: all 0.7s cubic-bezier(0.19, 1, 0.22, 1); /* Elegant Easing */
+    min-width: 340px;
+    justify-content: center;
+    text-align: center;
+}
+
+.welcome-toast.show {
+    bottom: 40px;
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+.welcome-toast-icon {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, #d4af37, #f6e27a); /* Gold Gradient */
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #1a202c;
+    font-size: 1.25rem;
+    box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
+    flex-shrink: 0;
+}
+
+.welcome-toast-text {
+    color: #f7fafc;
+    font-family: var(--font-heading);
+    font-weight: 500;
+    font-size: 1.05rem;
+    letter-spacing: 0.3px;
+    line-height: 1.4;
+    text-align: left;
+}
+
+.welcome-toast-text span {
+    display: block;
+    color: #f0d77c; /* Lighter Gold */
+    font-weight: 700;
+    font-size: 1.15rem;
+}
+
+/* Mobile Adjustment */
+@media (max-width: 768px) {
+    .welcome-toast {
+        width: 85%;
+        border-radius: 20px;
+        padding: 1rem 1.5rem;
+        bottom: -150px; /* Ensure hidden */
+        flex-direction: row; 
+    }
+    .welcome-toast.show {
+        bottom: 25px;
+    }
+    .welcome-toast-text {
+        font-size: 0.95rem;
+    }
+    .welcome-toast-text span {
+        font-size: 1.05rem;
+    }
+}
+
+/* =========================================
+   HERO SLIDER GAP FIX
+   ========================================= */
+@media (max-width: 768px) {
+    /* Remove default section padding for the hero slider */
+    .hero-slider-container {
+        padding-top: 0 !important;
+        margin-top: 0 !important;
+    }
+    
+    /* Ensure the Swiper inside hits the top */
+    .heroSwiper {
+        padding-top: 0 !important;
+    }
+}
+
+/* =========================================
+   PLANS SECTION GAP FIX
+   ========================================= */
+@media (max-width: 768px) {
+    /* Remove huge top padding from Plans Section */
+    .chit-plans-section {
+        padding-top: 0.5rem !important; /* Minimal spacing */
+        margin-top: -1rem !important;   /* Pull it up slightly if needed */
+    }
+
+    /* Also reduce bottom margin of Hero Slider slightly */
+    .hero-slider-container {
+        margin-bottom: 0 !important;
+        padding-bottom: 0 !important;
+    }
+}

@@ -19,7 +19,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <!-- Styles -->
-    <link rel="stylesheet" href="/static/css/style.css?v=4.0">
+    <link rel="stylesheet" href="/static/css/style.css?v=4.1">
 
     {% block extra_css %}{% endblock %}
 </head>
@@ -94,14 +94,26 @@
 
                 <div>
                     <h4>Contact Us</h4>
-                    <ul class="footer-links footer-contact">
-                        <li>📍 Andhra Pradesh & Telangana</li>
-                        <li><a href="tel:+918333879899" style="color: inherit; text-decoration: none;"><i
-                                    class="fas fa-phone-alt"></i> +91 83338 79899</a></li>
-                        <li><a href="https://wa.me/918333879899" target="_blank"
-                                style="color: inherit; text-decoration: none;"><i class="fab fa-whatsapp"
-                                    style="font-size: 1.5rem; vertical-align: middle; color: #25D366;"></i></a></li>
-                        <li>✉️ crawlupdigital@gmail.com</li>
+                    <ul class="footer-links footer-contact"
+                        style="display: flex; gap: 1.5rem; list-style: none; padding: 0; align-items: center;">
+                        <li>
+                            <a href="tel:+918333879899" title="Call Us"
+                                style="display: flex; align-items: center; justify-content: center; width: 3.5rem; height: 3.5rem; background: #ffffff; border-radius: 50%; transition: all 0.3s ease; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+                                <i class="fas fa-phone-alt" style="color: #3b82f6; font-size: 1.5rem;"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="mailto:crawlupdigital@gmail.com" title="Email Us"
+                                style="display: flex; align-items: center; justify-content: center; width: 3.5rem; height: 3.5rem; background: #ffffff; border-radius: 50%; transition: all 0.3s ease; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+                                <i class="fas fa-envelope" style="color: #ef4444; font-size: 1.5rem;"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://wa.me/918333879899" target="_blank" title="WhatsApp"
+                                style="display: flex; align-items: center; justify-content: center; width: 3.5rem; height: 3.5rem; background: #ffffff; border-radius: 50%; transition: all 0.3s ease; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+                                <i class="fab fa-whatsapp" style="color: #25D366; font-size: 1.75rem;"></i>
+                            </a>
+                        </li>
                     </ul>
                 </div>
             </div>
@@ -134,27 +146,8 @@
                             placeholder="Enter 10-digit mobile number" pattern="[6-9][0-9]{9}" required>
                     </div>
 
-                    <div class="form-group">
-                        <label class="form-label" for="email">Email</label>
-                        <input type="email" class="form-control" id="email" name="email" placeholder="Enter your email">
-                    </div>
 
-                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
-                        <div class="form-group">
-                            <label class="form-label" for="city">City</label>
-                            <input type="text" class="form-control" id="city" name="city" placeholder="Your city">
-                        </div>
 
-                        <div class="form-group">
-                            <label class="form-label" for="state">State</label>
-                            <select class="form-control" id="state" name="state">
-                                <option value="">Select State</option>
-                                <option value="Andhra Pradesh">Andhra Pradesh</option>
-                                <option value="Telangana">Telangana</option>
-                                <option value="Other">Other</option>
-                            </select>
-                        </div>
-                    </div>
 
                     <div class="form-group">
                         <label class="form-label" for="service_type">Service Type *</label>
@@ -182,16 +175,7 @@
                         </select>
                     </div>
 
-                    <div class="form-group">
-                        <label class="form-label" for="preferred_time">Preferred Contact Time</label>
-                        <select class="form-control" id="preferred_time" name="preferred_time">
-                            <option value="">Select Time</option>
-                            <option value="Morning (9 AM - 12 PM)">Morning (9 AM - 12 PM)</option>
-                            <option value="Afternoon (12 PM - 4 PM)">Afternoon (12 PM - 4 PM)</option>
-                            <option value="Evening (4 PM - 7 PM)">Evening (4 PM - 7 PM)</option>
-                            <option value="Any Time">Any Time</option>
-                        </select>
-                    </div>
+
 
                     <div class="form-group">
                         <label class="form-label" for="message">Message</label>
@@ -215,9 +199,42 @@
         </div>
     </div>
 
+    <!-- Global Floating Advisor Button -->
+    <a href="/contact" class="floating-advisor-btn glass-effect pulsate">Speak to Advisor</a>
+
     <!-- Scripts -->
     <script src="/static/js/main.js"></script>
     {% block extra_js %}{% endblock %}
+    <!-- Welcome Toast -->
+    <div class="welcome-toast" id="welcomeToast">
+        <div class="welcome-toast-icon">
+            <i class="fas fa-check"></i>
+        </div>
+        <div class="welcome-toast-text">
+            Welcome to <span>Truecare Financial Advisor</span>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Check if already shown in this session
+            if (sessionStorage.getItem('welcomeShown')) return;
+
+            const toast = document.getElementById('welcomeToast');
+
+            // Show after short delay (500ms)
+            setTimeout(() => {
+                toast.classList.add('show');
+                // Mark as shown
+                sessionStorage.setItem('welcomeShown', 'true');
+            }, 500);
+
+            // Hide after 5 seconds
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 6000);
+        });
+    </script>
 </body>
 
 </html>

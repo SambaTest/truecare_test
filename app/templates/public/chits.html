@@ -10,33 +10,36 @@
     #chitEnquiryModal .chit-modal-content {
         max-width: 400px !important;
         /* Smaller box */
-        padding: 0 !important;
+        padding: 1rem !important;
         /* Find padding handled by children */
         border-radius: 16px;
-        overflow: hidden;
+        overflow-y: auto;
+        max-height: 90vh;
+        width: 90% !important;
+        margin: auto;
     }
 
     /* New Header Style */
     #chitEnquiryModal .modal-header {
         background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);
-        padding: 2rem 1.5rem;
+        padding: 1rem 1rem;
+        border-radius: 12px;
+        margin-bottom: 0.75rem;
         text-align: center;
         position: relative;
         color: white;
     }
 
-    #chitEnquiryModal .modal-icon {
-        font-size: 2.5rem;
-        color: #25D366;
-        background: white;
-        width: 70px;
-        height: 70px;
-        border-radius: 50%;
+    #chitEnquiryModal .modal-icon-img {
+        width: 60px;
+        height: 60px;
         margin: 0 auto 1rem;
-        display: flex;
-        align-items: center;
-        justify-content: center;
+        display: block;
+        border-radius: 12px;
         box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        background: white;
+        padding: 5px;
+        object-fit: contain;
     }
 
     #chitEnquiryModal .modal-title {
@@ -61,14 +64,14 @@
 
     /* Plan Summary section */
     #chitEnquiryModal .plan-summary {
-        padding: 1.5rem;
+        padding: 0.75rem 1.25rem;
         background: white;
     }
 
     #chitEnquiryModal .plan-summary-row {
         display: flex;
         justify-content: space-between;
-        margin-bottom: 1rem;
+        margin-bottom: 0.5rem;
         font-size: 0.95rem;
         border-bottom: 1px dashed #e2e8f0;
         padding-bottom: 0.5rem;
@@ -89,7 +92,7 @@
 
     /* Form Section */
     #chitEnquiryModal .chit-enquiry-form {
-        padding: 0 1.5rem 2rem;
+        padding: 0;
     }
 
     #chitEnquiryModal .modal-close {
@@ -205,8 +208,6 @@
             </div>
         </div>
 
-        <!-- Constant Speak to Advisor Button -->
-        <a href="/contact" class="floating-advisor-btn glass-effect pulsate">Speak to Advisor</a>
 
         <!-- Slider Controls -->
         <div class="slider-nav-btn prev-btn"><i class="fas fa-chevron-left"></i></div>
@@ -231,7 +232,8 @@
                 <!-- Minimum Amount (Monthly Installment) -->
                 <div class="filter-compact-item budget-filter-item">
                     <label class="filter-label">Minimum Amount</label>
-                    <select id="minBudget" class="budget-dropdown" onchange="filterByBudget()">
+                    <select id="minBudget" class="budget-dropdown" onchange="filterByBudget()"
+                        oninput="filterByBudget()">
                         <option value="0">Select Min</option>
                         <option value="1000">₹1,000</option>
                         <option value="2000">₹2,000</option>
@@ -251,7 +253,8 @@
                 <!-- Maximum Amount (Monthly Installment) -->
                 <div class="filter-compact-item budget-filter-item">
                     <label class="filter-label">Maximum Amount</label>
-                    <select id="maxBudget" class="budget-dropdown" onchange="filterByBudget()">
+                    <select id="maxBudget" class="budget-dropdown" onchange="filterByBudget()"
+                        oninput="filterByBudget()">
                         <option value="999999999">Select Max</option>
                         <option value="3000">₹3,000</option>
                         <option value="5000">₹5,000</option>
@@ -271,7 +274,8 @@
                 <!-- Time Period -->
                 <div class="filter-compact-item months-filter-item">
                     <label class="filter-label">Time Period</label>
-                    <select id="monthsFilter" class="budget-dropdown months-dropdown" onchange="filterByBudget()">
+                    <select id="monthsFilter" class="budget-dropdown months-dropdown" onchange="filterByBudget()"
+                        oninput="filterByBudget()">
                         <option value="all">All</option>
                         <option value="25">25 Months</option>
                         <option value="30">30 Months</option>
@@ -292,6 +296,25 @@
 
         <!-- Mobile Accordion View (Hidden on Desktop) -->
         <div class="chit-plans-accordion" id="plansAccordion">
+
+            <!-- ₹2 Crore Plans -->
+            <div class="accordion-group" data-value="20000000">
+                <div class="accordion-header">
+                    <div class="acc-amount">₹2 Crore</div>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="accordion-body">
+                    <div class="acc-plan-row" data-duration="50">
+                        <div class="acc-plan-info">
+                            <span class="acc-duration">50 Months</span>
+                            <span class="acc-emi">EMI: ₹2,60,000 - ₹4,00,000</span>
+                            <span class="acc-takehome">Take Home: ₹1.2Cr - ₹1.9Cr</span>
+                        </div>
+                        <button class="acc-enquiry-btn" onclick="openEnquiryModal('₹2 Crore - 50 months')">I'm
+                            Interested</button>
+                    </div>
+                </div>
+            </div>
 
             <!-- ₹1 Crore Plans -->
             <div class="accordion-group" data-value="10000000">
@@ -1115,61 +1138,9 @@
         </div>
 
         <!-- Comparison Cards -->
-        <div class="chit-comparison">
-            <div class="comparison-card reveal stagger-1">
-                <div class="comparison-icon" style="background: #fee2e2; color: #dc2626;">
-                    <i class="fas fa-landmark"></i>
-                </div>
-                <h3>Bank Savings</h3>
-                <p>Low returns, locked deposits</p>
-                <ul class="comparison-features">
-                    <li><i class="fas fa-times" style="color: #dc2626;"></i> 3-6% annual returns</li>
-                    <li><i class="fas fa-times" style="color: #dc2626;"></i> Fixed lock-in period</li>
-                    <li><i class="fas fa-times" style="color: #dc2626;"></i> No early withdrawal</li>
-                </ul>
-            </div>
-
-            <div class="comparison-card highlight reveal stagger-2">
-                <div class="comparison-icon"
-                    style="background: linear-gradient(135deg, var(--gold) 0%, #f59e0b 100%); color: white;">
-                    <i class="fas fa-coins"></i>
-                </div>
-                <h3>🏆 Chit Fund</h3>
-                <p>Best of savings + borrowing</p>
-                <ul class="comparison-features">
-                    <li><i class="fas fa-check"></i> Earn dividends on savings</li>
-                    <li><i class="fas fa-check"></i> Access lump sum when needed</li>
-                    <li><i class="fas fa-check"></i> No interest on advance</li>
-                    <li><i class="fas fa-check"></i> Flexible & transparent</li>
-                </ul>
-            </div>
-
-            <div class="comparison-card reveal stagger-3">
-                <div class="comparison-icon" style="background: #fef3c7; color: #d97706;">
-                    <i class="fas fa-credit-card"></i>
-                </div>
-                <h3>Personal Loan</h3>
-                <p>High interest, debt burden</p>
-                <ul class="comparison-features">
-                    <li><i class="fas fa-times" style="color: #dc2626;"></i> 12-24% interest rate</li>
-                    <li><i class="fas fa-times" style="color: #dc2626;"></i> Processing fees</li>
-                    <li><i class="fas fa-times" style="color: #dc2626;"></i> EMI pressure</li>
-                </ul>
-            </div>
-        </div>
+        <!-- Comparison Cards Removed -->
 
         <!-- Quick Benefits -->
-        <div class="chit-quick-benefits reveal" style="text-align: center; margin-top: 3rem;">
-            <p style="font-size: 1.1rem; color: var(--gray-600); margin-bottom: 1.5rem;">
-                <strong style="color: var(--primary-dark);">Bottom Line:</strong>
-                With chit funds, you <strong style="color: var(--gold-dark);">save regularly</strong>,
-                <strong style="color: var(--success);">earn dividends</strong>, and
-                <strong style="color: var(--primary);">access lump sum with zero interest</strong> when you need it!
-            </p>
-            <a href="#chit-plans" class="btn-chit-primary animate-pulse" style="display: inline-flex;">
-                <i class="fas fa-arrow-down"></i> Explore Our Plans
-            </a>
-        </div>
     </div>
 </section>
 
@@ -1235,37 +1206,14 @@
     </div>
 </section>
 
-<!-- SEO Footer: Serving Areas -->
-<section class="seo-footer-section"
-    style="background: #f8fafc; padding: 2rem 0; border-top: 1px solid #e2e8f0; font-size: 0.9rem; color: #64748b;">
-    <div class="container">
-        <h5 style="color: #334155; margin-bottom: 1rem; font-weight: 600;">Authorized Kapil Chits Advisor Serving All
-            Districts in AP & Telangana</h5>
-        <div class="seo-districts-list" style="display: flex; flex-wrap: wrap; gap: 0.5rem; line-height: 1.6;">
-            {% if districts %}
-            {% for district in districts %}
-            <span>{{ district }}{% if not loop.last %}, {% endif %}</span>
-            {% endfor %}
-            {% else %}
-            <span>Hyderabad, Vijayawada, Visakhapatnam, Warangal, Guntur, Tirupati, Kurnool, Nellore, Nizamabad,
-                Khammam, Karimnagar... and all other districts.</span>
-            {% endif %}
-        </div>
-        <p style="margin-top: 1rem; font-size: 0.85rem;">
-            Offering <strong>{{ meta_keywords }}</strong>.
-        </p>
-    </div>
-</section>
 
 <!-- Premium WhatsApp Enquiry Modal -->
-<div id="chitEnquiryModal" class="chit-modal">
-    <div class="chit-modal-content">
+<div id="chitEnquiryModal" class="modal-overlay chit-modal">
+    <div class="modal chit-modal-content">
         <button class="modal-close" onclick="closeEnquiryModal()">&times;</button>
 
         <div class="modal-header">
-            <div class="modal-icon">
-                <i class="fab fa-whatsapp"></i>
-            </div>
+            <img src="/static/images/kapil_logo.png" alt="Kapil Chits Logo" class="modal-icon-img">
             <h3 class="modal-title">Connect on WhatsApp</h3>
             <div class="modal-plan-badge" id="selectedPlanBadge">₹10 Lakh - 50 months</div>
         </div>
@@ -1289,17 +1237,20 @@
             </div>
         </div>
 
-        <form id="whatsappEnquiryForm">
+        <form id="whatsappEnquiryForm" class="chit-enquiry-form">
             <input type="hidden" id="hiddenPlanDetails" value="">
 
-            <div class="form-group-modern">
-                <label><i class="fas fa-user"></i> Your Name *</label>
-                <input type="text" id="userName" placeholder="Enter your name" required>
+            <div class="form-group-modern" style="margin-bottom: 0.75rem;">
+                <label style="margin-bottom: 0.25rem; font-size: 0.85rem;"><i class="fas fa-user"></i> Your Name
+                    *</label>
+                <input type="text" id="userName" placeholder="Enter your name" required style="padding: 0.6rem 1rem;">
             </div>
 
-            <div class="form-group-modern">
-                <label><i class="fas fa-phone"></i> Mobile Number *</label>
-                <input type="tel" id="userMobile" placeholder="10-digit mobile number" pattern="[6-9][0-9]{9}" required>
+            <div class="form-group-modern" style="margin-bottom: 0.75rem;">
+                <label style="margin-bottom: 0.25rem; font-size: 0.85rem;"><i class="fas fa-phone"></i> Mobile Number
+                    *</label>
+                <input type="tel" id="userMobile" placeholder="10-digit mobile number" pattern="[6-9][0-9]{9}" required
+                    style="padding: 0.6rem 1rem;">
             </div>
 
             <button type="submit" class="btn-whatsapp-connect">
@@ -1307,7 +1258,7 @@
             </button>
         </form>
 
-        <p class="modal-footer-note">
+        <p class="modal-footer-note" style="margin-top: 0.5rem; margin-bottom: 0.5rem;">
             <i class="fas fa-shield-alt"></i> Instant response • No waiting • 100% Secure
         </p>
     </div>
@@ -1429,7 +1380,7 @@
     let currentMinBudget = 0;
     let currentMaxBudget = 999999999;
 
-    // Filter by Monthly Installment Budget
+    // Unified Filter Function for Desktop (Table) and Mobile (Accordion)
     function filterByBudget() {
         const minBudget = parseInt(document.getElementById('minBudget')?.value) || 0;
         const maxBudget = parseInt(document.getElementById('maxBudget')?.value) || 999999999;
@@ -1437,20 +1388,20 @@
 
         let visibleCount = 0;
 
-        // Filter Table Rows by installment range
+        // --- 1. Filter Desktop Table ---
         document.querySelectorAll('.chit-plans-table tbody tr').forEach(row => {
             const duration = row.dataset.duration;
-            // Get min and max installment from table cells (columns 3 and 4)
             const cells = row.querySelectorAll('td');
+            // Column 2 is Max Installment, Column 3 is Min Installment in the table structure
             const maxInstText = cells[2]?.textContent.replace(/,/g, '') || '0';
             const minInstText = cells[3]?.textContent.replace(/,/g, '') || '0';
-            const maxInstallment = parseInt(maxInstText) || 999999999;
+            const maxInstallment = parseInt(maxInstText) || 0;
             const minInstallment = parseInt(minInstText) || 0;
 
-            // Check if installment range overlaps with filter range
-            const matchesBudget = maxInstallment >= minBudget && minInstallment <= maxBudget;
-
-            // Check months filter
+            // Strict Filter: 
+            // 1. Plan's Max Installment must be <= User's Max Budget (Affordability)
+            // 2. Plan's Max Installment must be >= User's Min Budget (Capacity usage)
+            const matchesBudget = (maxInstallment <= maxBudget) && (maxInstallment >= minBudget);
             const matchesMonths = monthsFilter === 'all' || duration === monthsFilter;
 
             if (matchesBudget && matchesMonths) {
@@ -1461,10 +1412,57 @@
             }
         });
 
-        // Update count
+        // --- 2. Filter Mobile Accordion ---
+        // First, filter individual plan rows inside accordions
+        // FIX: Scope to #plansAccordion so we don't hide Fixed Interest plans
+        const accContainer = document.getElementById('plansAccordion');
+        const accordionGroups = accContainer ? accContainer.querySelectorAll('.accordion-group') : [];
+        let mobileVisibleCount = 0;
+
+        accordionGroups.forEach(group => {
+            let groupHasVisibleRows = false;
+            const planRows = group.querySelectorAll('.acc-plan-row');
+
+            planRows.forEach(row => {
+                const duration = row.dataset.duration;
+                // Text format: "EMI: ₹1,30,000 - ₹2,00,000"
+                const emiText = row.querySelector('.acc-emi')?.textContent || '';
+
+                // Extract numbers using simple logic or regex
+                let minInst = 0, maxInst = 0;
+                // Remove 'EMI: ' and '₹' and commas
+                const cleanText = emiText.replace(/EMI:/i, '').replace(/₹/g, '').replace(/,/g, '').trim();
+                // Split by '-'
+                const parts = cleanText.split('-');
+                if (parts.length >= 1) minInst = parseInt(parts[0]) || 0;
+                if (parts.length >= 2) maxInst = parseInt(parts[1]) || minInst; // If single value, min=max
+
+                const matchesBudget = (maxInst >= minBudget) && (minInst <= maxBudget);
+                const matchesMonths = monthsFilter === 'all' || duration === monthsFilter;
+
+                if (matchesBudget && matchesMonths) {
+                    row.style.display = 'flex'; // Reset to flex as per CSS
+                    groupHasVisibleRows = true;
+                    mobileVisibleCount++;
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+
+            // Show/Hide the entire group based on whether it has visible children
+            if (groupHasVisibleRows) {
+                group.style.display = 'block';
+            } else {
+                group.style.display = 'none';
+            }
+        });
+
+        // --- 3. Update Count Display ---
+        // Use the larger of the two counts (since only one view is visible at a time)
+        // Or simpler: just use desktop count as it represents "Total Plans Match" regardless of view
         document.getElementById('planCount').textContent = visibleCount;
 
-        // Update label
+        // Update Label
         const isDefaultFilter = (minBudget === 0 && maxBudget === 999999999 && monthsFilter === 'all');
         const labelEl = document.getElementById('planCountLabel');
         if (labelEl) {
@@ -1577,7 +1575,19 @@
         currentPlanDetails = planDataMap[plan] || {};
 
         // Update modal with plan details
-        document.getElementById('selectedPlanBadge').textContent = plan;
+        if (currentPlanDetails.value) {
+            document.getElementById('selectedPlanBadge').textContent = '₹' + currentPlanDetails.value;
+        } else if (plan.includes('Fixed Interest')) {
+            // Extract amount from "Fixed Interest - ₹Amount - ..."
+            const parts = plan.split(' - ');
+            if (parts.length > 1) {
+                document.getElementById('selectedPlanBadge').textContent = parts[1];
+            } else {
+                document.getElementById('selectedPlanBadge').textContent = plan;
+            }
+        } else {
+            document.getElementById('selectedPlanBadge').textContent = plan;
+        }
         document.getElementById('hiddenPlanDetails').value = plan;
 
         if (currentPlanDetails.value) {
@@ -1585,6 +1595,24 @@
             document.getElementById('modalDuration').textContent = currentPlanDetails.months + ' months';
             document.getElementById('modalInstallment').textContent = '₹' + currentPlanDetails.minInst + ' - ₹' + currentPlanDetails.maxInst;
             document.getElementById('modalPayable').textContent = '₹' + currentPlanDetails.minPay + ' - ₹' + currentPlanDetails.maxPay;
+            // Reset labels for normal plans
+            document.querySelectorAll('.plan-summary-row span')[2].textContent = 'Monthly Installment';
+            document.querySelectorAll('.plan-summary-row span')[3].textContent = 'You Can Receive';
+        } else if (plan.includes('Fixed Interest')) {
+            // Parse: Fixed Interest - ₹1 Lakh - 50 months - 15%
+            const parts = plan.split(' - ');
+            if (parts.length >= 4) {
+                document.getElementById('modalChitValue').textContent = parts[1]; // Value
+                document.getElementById('modalDuration').textContent = parts[2]; // Duration
+
+                // For Fixed Interest, show Interest Rate instead of Installment range
+                document.querySelectorAll('.plan-summary-row span')[2].textContent = 'Interest Rate';
+                document.getElementById('modalInstallment').textContent = parts[3];
+
+                // Hide or change "You Can Receive"
+                document.querySelectorAll('.plan-summary-row span')[3].textContent = 'Type';
+                document.getElementById('modalPayable').textContent = 'Fixed Return';
+            }
         }
 
         document.getElementById('chitEnquiryModal').style.display = 'flex';
