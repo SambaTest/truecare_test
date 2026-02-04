@@ -2,7 +2,7 @@
 Public routes for the Financial Advisory website
 """
 from fastapi import APIRouter, Request, Form, Depends
-from fastapi.responses import HTMLResponse, RedirectResponse
+from fastapi.responses import HTMLResponse, RedirectResponse, FileResponse
 from fastapi.templating import Jinja2Templates
 from sqlalchemy.ext.asyncio import AsyncSession
 from ..database import get_db
@@ -11,6 +11,18 @@ from ..seo_data import get_combined_keywords, get_all_districts
 
 router = APIRouter()
 templates = Jinja2Templates(directory="app/templates")
+
+
+@router.get("/robots.txt")
+async def robots():
+    """Serve robots.txt for SEO"""
+    return FileResponse("app/static/robots.txt", media_type="text/plain")
+
+
+@router.get("/sitemap.xml")
+async def sitemap():
+    """Serve sitemap.xml for SEO"""
+    return FileResponse("app/static/sitemap.xml", media_type="application/xml")
 
 
 @router.get("/", response_class=HTMLResponse)
