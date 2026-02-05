@@ -1,169 +1,664 @@
 {% extends "base.html" %}
 
-{% block title %}Property Investment | CrawlUp TrueCare{% endblock %}
+{% block title %}Top Commercial Properties | Kapil Investment{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* Premium Property Modal Styles (Replicated from Chits) */
+    #propertyEnquiryModal .chit-modal-content {
+        max-width: 400px !important;
+        padding: 1rem !important;
+        border-radius: 16px;
+        overflow-y: auto;
+        max-height: 90vh;
+        width: 90% !important;
+        margin: auto;
+    }
+
+    #propertyEnquiryModal .modal-header {
+        background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);
+        padding: 1rem 1.5rem;
+        border-radius: 12px;
+        margin-bottom: 0.75rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        text-align: left;
+        position: relative;
+        color: white;
+    }
+
+    #propertyEnquiryModal .modal-title {
+        color: white !important;
+        font-size: 1.5rem !important;
+        margin-bottom: 0.25rem !important;
+        font-weight: 700;
+    }
+
+    #propertyEnquiryModal .modal-subtitle {
+        color: rgba(255, 255, 255, 0.9) !important;
+    }
+
+    #propertyEnquiryModal .modal-plan-badge {
+        background: #fbbf24;
+        color: #1e3a8a;
+        display: inline-block;
+        padding: 0.5rem 1.2rem;
+        border-radius: 50px;
+        font-size: 0.95rem;
+        font-weight: 700;
+        margin-top: 0.5rem;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Plan Summary */
+    #propertyEnquiryModal .plan-summary {
+        padding: 0.75rem 1.25rem;
+        background: white;
+        border-radius: 12px;
+        border: 1px solid #f1f5f9;
+        margin-bottom: 1rem;
+    }
+
+    #propertyEnquiryModal .plan-summary-row {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 0.5rem;
+        font-size: 0.95rem;
+        border-bottom: 1px dashed #e2e8f0;
+        padding-bottom: 0.5rem;
+    }
+
+    #propertyEnquiryModal .plan-summary-row:last-child {
+        border-bottom: none;
+        margin-bottom: 0;
+    }
+
+    #propertyEnquiryModal .plan-summary-row span {
+        color: #64748b;
+    }
+
+    #propertyEnquiryModal .plan-summary-row strong {
+        color: #1e293b;
+    }
+
+    /* Close Button */
+    #propertyEnquiryModal .modal-close {
+        background: rgba(255, 255, 255, 0.2) !important;
+        color: white !important;
+        top: 1rem !important;
+        right: 1rem !important;
+        transition: all 0.3s ease;
+    }
+
+    #propertyEnquiryModal .modal-close:hover {
+        background: rgba(255, 255, 255, 0.4) !important;
+        transform: rotate(90deg);
+    }
+
+    /* WhatsApp Button Override */
+    .whatsapp-btn {
+        background: #1bd741;
+        /* Vibrant WhatsApp Green */
+        color: white;
+        width: 100%;
+        padding: 0.9rem;
+        border: none;
+        border-radius: 8px;
+        /* Slightly sharper radius like reference */
+        font-size: 1.1rem;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 10px rgba(37, 211, 102, 0.3);
+    }
+
+    .whatsapp-btn:hover {
+        background: #128C7E;
+        transform: translateY(-1px);
+    }
+
+    .secure-badge {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: #64748b;
+        font-size: 0.85rem;
+    }
+</style>
+{% endblock %}
 
 {% block content %}
-<!-- Page Header -->
-<div class="page-header">
-    <div class="container">
-        <h1>Property Investment</h1>
-        <p>Commercial properties with guaranteed rental income in AP & Telangana</p>
+<!-- Premium Hero Section -->
+<!-- Premium Hero Section -->
+<div class="prop-hero">
+    <div class="prop-hero-content container">
+        <!-- Centered Title -->
+        <h1 class="prop-hero-title"><span style="color: var(--gold);">Kapil Properties</span></h1>
+
+        <div class="row" style="display: flex; flex-wrap: wrap; gap: 3rem; align-items: center; text-align: left;">
+            <!-- Left Side: Text Content -->
+            <div style="flex: 2; min-width: 300px;">
+                <p style="font-size: 1.2rem; color: rgba(255,255,255,0.9); line-height: 1.6; margin-bottom: 2rem;">
+                    Kapil Properties is the real estate arm of the prestigious <strong>Kapil Group</strong>, a
+                    conglomerate with over 30 years of trust. We specialize in premium commercial spaces with
+                    <strong>guaranteed monthly rentals</strong>.
+                </p>
+
+                <ul class="highlight-list">
+                    <li class="highlight-item"
+                        style="background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); color: white; border: 1px solid rgba(255,255,255,0.1);">
+                        <span class="highlight-icon" style="background: rgba(255,255,255,0.2); color: var(--gold);"><i
+                                class="fas fa-hand-holding-usd"></i></span>
+                        <div><strong>Guaranteed Rentals</strong> from Day 1</div>
+                    </li>
+                    <li class="highlight-item"
+                        style="background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); color: white; border: 1px solid rgba(255,255,255,0.1);">
+                        <span class="highlight-icon" style="background: rgba(255,255,255,0.2); color: var(--gold);"><i
+                                class="fas fa-shield-alt"></i></span>
+                        <div><strong>Safe & Secure</strong> Investments</div>
+                    </li>
+                    <li class="highlight-item"
+                        style="background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); color: white; border: 1px solid rgba(255,255,255,0.1);">
+                        <span class="highlight-icon" style="background: rgba(255,255,255,0.2); color: var(--gold);"><i
+                                class="fas fa-city"></i></span>
+                        <div><strong>Prime Locations</strong> in IT Hubs</div>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Right Side: Stats Box (Glassmorphism) -->
+            <div
+                style="flex: 1; min-width: 250px; text-align: center; background: rgba(255,255,255,0.1); backdrop-filter: blur(12px); padding: 2.5rem; border-radius: 20px; border: 1px solid rgba(255,255,255,0.2); box-shadow: 0 20px 40px rgba(0,0,0,0.2);">
+                <i class="fas fa-trophy"
+                    style="font-size: 3.5rem; color: var(--gold); margin-bottom: 1.5rem; text-shadow: 0 4px 10px rgba(0,0,0,0.3);"></i>
+                <h3 style="color: white; font-size: 2.5rem; margin-bottom: 0.5rem; font-weight: 800;">30+ Years</h3>
+                <p style="color: rgba(255,255,255,0.8); margin-bottom: 1.5rem; font-size: 1.1rem;">of Financial
+                    Excellence</p>
+                <div
+                    style="padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.2); font-weight: 700; color: var(--gold); font-size: 1.2rem; letter-spacing: 0.5px;">
+                    40+ Projects Delivered</div>
+            </div>
+        </div>
     </div>
 </div>
 
-<section class="section">
+<section class="section" style="background: #f8fafc;">
     <div class="container">
-        <!-- Filter Section -->
-        <div
-            style="background: var(--white); padding: 1.5rem; border-radius: 12px; margin-bottom: 2rem; box-shadow: var(--shadow);">
-            <div
-                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; align-items: end;">
-                <div>
-                    <label class="form-label" style="font-size: 0.875rem;">Location</label>
-                    <select class="form-control">
-                        <option>All Locations</option>
-                        <option>Hyderabad</option>
-                        <option>Vijayawada</option>
-                        <option>Visakhapatnam</option>
-                        <option>Guntur</option>
-                        <option>Warangal</option>
-                    </select>
-                </div>
-                <div>
-                    <label class="form-label" style="font-size: 0.875rem;">Budget</label>
-                    <select class="form-control">
-                        <option>All Budgets</option>
-                        <option>Below ₹25 Lakhs</option>
-                        <option>₹25L - 50 Lakhs</option>
-                        <option>₹50L - 1 Crore</option>
-                        <option>Above ₹1 Crore</option>
-                    </select>
-                </div>
-                <div>
-                    <label class="form-label" style="font-size: 0.875rem;">Rental Income</label>
-                    <select class="form-control">
-                        <option>All Ranges</option>
-                        <option>₹10K - 25K/month</option>
-                        <option>₹25K - 50K/month</option>
-                        <option>₹50K - 1L/month</option>
-                        <option>Above ₹1L/month</option>
-                    </select>
-                </div>
-                <div>
-                    <button class="btn btn-primary" style="width: 100%;">Search</button>
+
+
+        <!-- INTRO: ABOUT KAPIL PROPERTIES -->
+
+        <!-- PROPERTY 1: KAPIL KAKATIYA TOWERS -->
+        <div class="prop-card">
+            <div class="prop-image-container">
+                <span class="prop-badge">IMMEDIATE REGISTRATION</span>
+                <img src="/static/images/properties/kakatiya_towers.jpg" alt="Kapil Kakatiya Towers" class="prop-image">
+            </div>
+            <div class="prop-content">
+                <div class="row" style="display: flex; flex-wrap: wrap; gap: 2rem;">
+                    <div style="flex: 2; min-width: 300px;">
+                        <h2 class="prop-title">Kapil Kakatiya Towers</h2>
+                        <div class="prop-location"><i class="fas fa-map-marker-alt" style="color: var(--gold);"></i>
+                            Nakkalagutta, Hanamkonda (Warangal)</div>
+
+                        <!-- Stats Grid -->
+                        <div class="prop-grid-stats">
+                            <div class="stat-box">
+                                <h4>Investment</h4>
+                                <p class="gold">₹36,00,000</p>
+                            </div>
+                            <div class="stat-box">
+                                <h4>Monthly Rent</h4>
+                                <p>₹27,000</p>
+                            </div>
+                            <div class="stat-box">
+                                <h4>Lease Term</h4>
+                                <p>20 Years</p>
+                            </div>
+                            <div class="stat-box">
+                                <h4>Unit Size</h4>
+                                <p>120 SFT / 6th Floor</p>
+                            </div>
+                        </div>
+
+                        <!-- Highlights -->
+                        <ul class="highlight-list">
+                            <li class="highlight-item">
+                                <span class="highlight-icon"><i class="fas fa-chart-line"></i></span>
+                                <div><strong>5% Enhancement</strong> every 5 years</div>
+                            </li>
+                            <li class="highlight-item">
+                                <span class="highlight-icon"><i class="fas fa-file-contract"></i></span>
+                                <div><strong>Immediate Registration</strong> available</div>
+                            </li>
+                            <li class="highlight-item">
+                                <span class="highlight-icon"><i class="fas fa-expand-arrows-alt"></i></span>
+                                <div><strong>2.88 Sq Yards</strong> Undivided Share</div>
+                            </li>
+                        </ul>
+                    </div>
+                    <div
+                        style="flex: 1; min-width: 250px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start;">
+                        <p style="color: var(--gray-600); margin-bottom: 1.5rem; line-height: 1.6;">
+                            Invest in Warangal's prime commercial hub. Enjoy steady rental income with periodic hikes
+                            and long-term lease security.
+                        </p>
+                        <button class="btn btn-primary btn-lg"
+                            style="width: 100%; box-shadow: 0 10px 20px rgba(212, 175, 55, 0.3);"
+                            data-open-property-modal data-service="Kapil Kakatiya Towers" data-investment="₹36,00,000"
+                            data-rent="₹27,000" data-lease="20 Years">I'm Interested</button>
+                    </div>
                 </div>
             </div>
         </div>
 
-        <div class="services-grid">
-            <!-- Commercial Shop -->
-            <div class="service-detail-card">
-                <div class="service-detail-header">
-                    <h3>🏪 Commercial Shops</h3>
-                </div>
-                <div class="service-detail-body">
-                    <p style="margin-bottom: 1.5rem;">Ready-to-rent commercial shops in prime locations with established
-                        tenant base.</p>
-
-                    <ul class="service-features">
-                        <li>
-                            <span class="check">✓</span>
-                            <span><strong>Investment:</strong> ₹15 Lakhs onwards</span>
-                        </li>
-                        <li>
-                            <span class="check">✓</span>
-                            <span><strong>Rental Yield:</strong> 4-6% per annum</span>
-                        </li>
-                        <li>
-                            <span class="check">✓</span>
-                            <span><strong>Locations:</strong> Hyderabad, Vijayawada, Vizag</span>
-                        </li>
-                        <li>
-                            <span class="check">✓</span>
-                            <span><strong>Size:</strong> 200 - 1000 sq.ft</span>
-                        </li>
-                        <li>
-                            <span class="check">✓</span>
-                            <span><strong>EMI Available:</strong> Up to 70% financing</span>
-                        </li>
-                    </ul>
-
-                    <button class="btn btn-primary" data-open-modal data-service="property">I'm Interested</button>
-                </div>
+        <!-- PROPERTY 2: KAPIL KAVURI HUB -->
+        <div class="prop-card">
+            <div class="prop-image-container">
+                <span class="prop-badge"
+                    style="background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%); color: white;">LIMITED
+                    UNITS</span>
+                <img src="/static/images/properties/kavuri_hub.jpg" alt="Kapil Kavuri Hub" class="prop-image">
             </div>
+            <div class="prop-content">
+                <div class="row" style="display: flex; flex-wrap: wrap; gap: 2rem;">
+                    <div style="flex: 2; min-width: 300px;">
+                        <h2 class="prop-title">Kapil Kavuri Hub</h2>
+                        <div class="prop-location"><i class="fas fa-map-marker-alt" style="color: var(--gold);"></i>
+                            Nanakramguda Financial District</div>
 
-            <!-- Office Spaces -->
-            <div class="service-detail-card">
-                <div class="service-detail-header">
-                    <h3>🏢 Office Spaces</h3>
-                </div>
-                <div class="service-detail-body">
-                    <p style="margin-bottom: 1.5rem;">Modern office spaces in IT corridors and business districts with
-                        long-term tenants.</p>
+                        <!-- Stats Grid -->
+                        <div class="prop-grid-stats">
+                            <div class="stat-box">
+                                <h4>Investment</h4>
+                                <p class="gold">₹54 Lakhs</p>
+                            </div>
+                            <div class="stat-box">
+                                <h4>Monthly Returns</h4>
+                                <p>₹40,500</p>
+                            </div>
+                            <div class="stat-box">
+                                <h4>Structure</h4>
+                                <p>G + 11 Floors</p>
+                            </div>
+                            <div class="stat-box">
+                                <h4>Unit Size</h4>
+                                <p>120 SFT</p>
+                            </div>
+                        </div>
 
-                    <ul class="service-features">
-                        <li>
-                            <span class="check">✓</span>
-                            <span><strong>Investment:</strong> ₹30 Lakhs onwards</span>
-                        </li>
-                        <li>
-                            <span class="check">✓</span>
-                            <span><strong>Rental Yield:</strong> 5-8% per annum</span>
-                        </li>
-                        <li>
-                            <span class="check">✓</span>
-                            <span><strong>Lease Period:</strong> 3-9 years lock-in</span>
-                        </li>
-                        <li>
-                            <span class="check">✓</span>
-                            <span><strong>Size:</strong> 500 - 5000 sq.ft</span>
-                        </li>
-                        <li>
-                            <span class="check">✓</span>
-                            <span><strong>Annual Escalation:</strong> 5% built-in</span>
-                        </li>
-                    </ul>
+                        <ul class="highlight-list">
+                            <li class="highlight-item">
+                                <span class="highlight-icon"><i class="fas fa-building"></i></span>
+                                <div><strong>Prime IT Hub</strong> Location</div>
+                            </li>
+                            <li class="highlight-item">
+                                <span class="highlight-icon"><i class="fas fa-parking"></i></span>
+                                <div><strong>4 Basements</strong> Parking</div>
+                            </li>
+                        </ul>
 
-                    <button class="btn btn-primary" data-open-modal data-service="property">Get Details</button>
-                </div>
-            </div>
-
-            <!-- Warehouse/Godown -->
-            <div class="service-detail-card">
-                <div class="service-detail-header">
-                    <h3>🏭 Warehouse & Godowns</h3>
-                </div>
-                <div class="service-detail-body">
-                    <p style="margin-bottom: 1.5rem;">Industrial warehouses and storage spaces with high demand from
-                        e-commerce and logistics.</p>
-
-                    <ul class="service-features">
-                        <li>
-                            <span class="check">✓</span>
-                            <span><strong>Investment:</strong> ₹50 Lakhs onwards</span>
-                        </li>
-                        <li>
-                            <span class="check">✓</span>
-                            <span><strong>Rental Yield:</strong> 6-10% per annum</span>
-                        </li>
-                        <li>
-                            <span class="check">✓</span>
-                            <span><strong>Locations:</strong> Industrial zones, highways</span>
-                        </li>
-                        <li>
-                            <span class="check">✓</span>
-                            <span><strong>Size:</strong> 2000 - 50000 sq.ft</span>
-                        </li>
-                        <li>
-                            <span class="check">✓</span>
-                            <span><strong>Tenant Type:</strong> E-commerce, FMCG, Pharma</span>
-                        </li>
-                    </ul>
-
-                    <button class="btn btn-primary" data-open-modal data-service="property">Contact Me</button>
+                    </div>
+                    <div
+                        style="flex: 1; min-width: 250px; display: flex; flex-direction: column; justify-content: center;">
+                        <p style="color: var(--gray-600); margin-bottom: 1.5rem; line-height: 1.6;">Located in the heart
+                            of Hyderabad's Financial District. Secure high returns in a premium Grade-A commercial
+                            asset.</p>
+                        <button class="btn btn-primary btn-lg"
+                            style="width: 100%; box-shadow: 0 10px 20px rgba(212, 175, 55, 0.3);"
+                            data-open-property-modal data-service="Kapil Kavuri Hub" data-investment="₹54 Lakhs"
+                            data-rent="₹40,500" data-lease="9 Years">I'm Interested</button>
+                    </div>
                 </div>
             </div>
         </div>
+
+        <!-- PROPERTY 3: KAPIL KAKATIYA TOWER (COMMERCIAL) -->
+        <div class="prop-card">
+            <div class="prop-image-container">
+                <span class="prop-badge">LIFELONG SECURITY</span>
+                <!-- Reusing image as per layout or similar -->
+                <img src="/static/images/properties/kakatiya_towers.jpg" alt="Kapil Kakatiya Commercial"
+                    class="prop-image" style="object-position: bottom;">
+            </div>
+            <div class="prop-content">
+                <div class="row" style="display: flex; flex-wrap: wrap; gap: 2rem;">
+                    <div style="flex: 2; min-width: 300px;">
+                        <h2 class="prop-title">Kapil Kakatiya Tower (Commercial)</h2>
+                        <div class="prop-location"><i class="fas fa-map-marker-alt" style="color: var(--gold);"></i>
+                            Nakkalagutta, Warangal</div>
+
+                        <div class="prop-grid-stats">
+                            <div class="stat-box">
+                                <h4>Investment</h4>
+                                <p class="gold">₹36 Lakhs</p>
+                            </div>
+                            <div class="stat-box">
+                                <h4>Monthly Returns</h4>
+                                <p>₹27,000</p>
+                            </div>
+                            <div class="stat-box">
+                                <h4>Assurance</h4>
+                                <p>20+ Years</p>
+                            </div>
+                            <div class="stat-box">
+                                <h4>Maint.</h4>
+                                <p>FREE</p>
+                            </div>
+                        </div>
+
+                        <ul class="highlight-list">
+                            <li class="highlight-item">
+                                <span class="highlight-icon"><i class="fas fa-check-circle"></i></span>
+                                <div><strong>Free Maintenance</strong> for investors</div>
+                            </li>
+                            <li class="highlight-item">
+                                <span class="highlight-icon"><i class="fas fa-shield-alt"></i></span>
+                                <div><strong>Assured Returns</strong> for 20+ years</div>
+                            </li>
+                        </ul>
+                    </div>
+                    <div
+                        style="flex: 1; min-width: 250px; display: flex; flex-direction: column; justify-content: center;">
+                        <button class="btn btn-primary btn-lg"
+                            style="width: 100%; box-shadow: 0 10px 20px rgba(212, 175, 55, 0.3);"
+                            data-open-property-modal data-service="Kapil Kakatiya Commercial"
+                            data-investment="₹36 Lakhs" data-rent="₹27,000" data-lease="20+ Years">I'm
+                            Interested</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PROPERTY 4: KAPIL BUSINESS PARK -->
+        <div class="prop-card">
+            <div class="prop-image-container">
+                <span class="prop-badge"
+                    style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: white;">RERA
+                    APPROVED</span>
+                <img src="/static/images/properties/business_park.jpg" alt="Kapil Business Park" class="prop-image">
+            </div>
+            <div class="prop-content">
+                <h2 class="prop-title">Kapil Business Park</h2>
+                <div class="prop-location"><i class="fas fa-map-marker-alt" style="color: var(--gold);"></i>
+                    Shamshabad (Near Airport)</div>
+
+                <p style="margin-bottom: 2rem; color: var(--gray-600); max-width: 800px;">
+                    <strong>TG RERA: P02400002352</strong> | Building Permission: IIC/0153/2020<br>
+                    An iconic World Trade Center style investment destination in Shamshabad.
+                </p>
+
+                <!-- OPTION 1 TABLE -->
+                <h3
+                    style="color: var(--primary-dark); margin-bottom: 1rem; border-left: 4px solid var(--gold); padding-left: 1rem;">
+                    Option I: One-Time Payment</h3>
+                <div class="table-wrapper">
+                    <table class="premium-table">
+                        <thead>
+                            <tr>
+                                <th>Investment</th>
+                                <th>Rent Starts</th>
+                                <th>Unit Size</th>
+                                <th>Monthly Rent</th>
+                                <th>Return %</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>₹36 Lakhs</td>
+                                <td>85th Month</td>
+                                <td>240 SFT</td>
+                                <td>₹54,000</td>
+                                <td style="color: var(--success); font-weight: 700;">18.00%</td>
+                            </tr>
+                            <tr>
+                                <td>₹36 Lakhs</td>
+                                <td>61st Month</td>
+                                <td>200 SFT</td>
+                                <td>₹45,000</td>
+                                <td style="color: var(--success); font-weight: 700;">15.00%</td>
+                            </tr>
+                            <tr>
+                                <td>₹36 Lakhs</td>
+                                <td>37th Month</td>
+                                <td>160 SFT</td>
+                                <td>₹36,000</td>
+                                <td style="color: var(--success); font-weight: 700;">12.00%</td>
+                            </tr>
+                            <tr>
+                                <td>₹36 Lakhs</td>
+                                <td>13th Month</td>
+                                <td>132 SFT</td>
+                                <td>₹29,700</td>
+                                <td style="color: var(--success); font-weight: 700;">9.90%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- OPTION 2 TABLE -->
+                <h3
+                    style="color: var(--primary-dark); margin: 2rem 0 1rem 0; border-left: 4px solid var(--gold); padding-left: 1rem;">
+                    Option II: Monthly Installments</h3>
+                <div class="table-wrapper">
+                    <table class="premium-table">
+                        <thead>
+                            <tr>
+                                <th>Months</th>
+                                <th>Monthly EMI</th>
+                                <th>Rent Starts</th>
+                                <th>Unit Size</th>
+                                <th>Min Rent</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>12</td>
+                                <td>₹3,00,000</td>
+                                <td>13th Month</td>
+                                <td>124 SFT</td>
+                                <td>₹27,900</td>
+                            </tr>
+                            <tr>
+                                <td>36</td>
+                                <td>₹1,00,000</td>
+                                <td>37th Month</td>
+                                <td>130 SFT</td>
+                                <td>₹29,250</td>
+                            </tr>
+                            <tr>
+                                <td>60</td>
+                                <td>₹60,000</td>
+                                <td>61st Month</td>
+                                <td>140 SFT</td>
+                                <td>₹31,500</td>
+                            </tr>
+                            <tr>
+                                <td>100</td>
+                                <td>₹36,000</td>
+                                <td>101st Month</td>
+                                <td>155 SFT</td>
+                                <td>₹34,875</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div style="margin-top: 2rem; text-align: center;">
+                    <button class="btn btn-primary btn-lg"
+                        style="min-width: 250px; box-shadow: 0 10px 20px rgba(212, 175, 55, 0.3);" data-open-modal
+                        data-service="Kapil Business Park" data-investment="₹36 Lakhs (Option I)"
+                        data-rent="₹54,000 (Max)" data-lease="20+20 Years">I'm Interested</button>
+                </div>
+            </div>
+        </div>
+
     </div>
 </section>
+</div>
+</section>
+
+<!-- PREMIUM PROPERTY ENQUIRY MODAL -->
+<div id="propertyEnquiryModal" class="modal-overlay chit-modal">
+    <div class="modal chit-modal-content">
+        <button class="modal-close" onclick="closePropertyModal()">&times;</button>
+
+        <div class="modal-header" style="overflow: hidden;">
+            <!-- Icon/Logo Box -->
+            <div
+                style="background: white; padding: 5px; border-radius: 8px; display: flex; align-items: center; justify-content: center; width: 60px; height: 60px; flex-shrink: 0; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+                <img src="/static/images/kapil_properties_logo.png" alt="Kapil Properties" class="modal-icon-img"
+                    style="width: 100%; height: auto; display: block; object-fit: contain;">
+            </div>
+
+            <div style="flex: 1; margin-left: 0.5rem; margin-right: 0.5rem;">
+                <h3 class="modal-title" style="margin-bottom: 0; line-height: 1.1; font-size: 1.2rem !important;">
+                    Connect on WhatsApp</h3>
+            </div>
+
+            <div class="modal-plan-badge" id="propBadge"
+                style="background: var(--gold); color: var(--primary-dark); font-size: 0.8rem; padding: 0.4rem 0.6rem; text-align: center; line-height: 1.2; max-width: 100px;">
+                Kapil Towers</div>
+        </div>
+
+        <div class="plan-summary">
+            <div class="plan-summary-row">
+                <span>Investment</span>
+                <strong id="modalInvestment">₹36,00,000</strong>
+            </div>
+            <div class="plan-summary-row">
+                <span>Monthly Rent</span>
+                <strong id="modalRent">₹27,000</strong>
+            </div>
+            <div class="plan-summary-row">
+                <span>Lease Term</span>
+                <strong id="modalLease">20 Years</strong>
+            </div>
+        </div>
+
+        <form id="propEnquiryForm" class="chit-enquiry-form">
+            <input type="hidden" id="propName" value="">
+
+            <div class="form-group-modern" style="margin-bottom: 0.75rem;">
+                <label style="margin-bottom: 0.25rem; font-size: 0.85rem;"><i class="fas fa-user"></i> Your Name
+                    *</label>
+                <input type="text" id="propUserName" placeholder="Enter your name" required
+                    style="padding: 0.6rem 1rem;">
+            </div>
+
+            <div class="form-group-modern" style="margin-bottom: 0.75rem;">
+                <label style="margin-bottom: 0.25rem; font-size: 0.85rem;"><i class="fas fa-phone"></i> Mobile Number
+                    *</label>
+                <input type="tel" id="propUserMobile" placeholder="10-digit mobile number" pattern="[6-9][0-9]{9}"
+                    required style="padding: 0.6rem 1rem;">
+            </div>
+
+            <button type="submit" class="whatsapp-btn" style="margin-top: 1rem;">
+                <i class="fab fa-whatsapp" style="font-size: 1.2rem;"></i>
+                Chat on WhatsApp
+            </button>
+
+            <div class="secure-badge" style="margin-top: 1rem; justify-content: center;">
+                <i class="fas fa-shield-alt"></i> Instant response • No waiting • 100% Secure
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    // Open Modal and Populate Data
+    function openPropertyModal(btn) {
+        // Extract data from button
+        const name = btn.getAttribute('data-service');
+        const investment = btn.getAttribute('data-investment');
+        const rent = btn.getAttribute('data-rent');
+        const lease = btn.getAttribute('data-lease');
+
+        // Populate Modal
+        document.getElementById('propBadge').textContent = name;
+        document.getElementById('propName').value = name;
+        document.getElementById('modalInvestment').textContent = investment;
+        document.getElementById('modalRent').textContent = rent;
+        document.getElementById('modalLease').textContent = lease;
+
+        // Show Modal
+        document.getElementById('propertyEnquiryModal').style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+    }
+
+    // Close Modal
+    function closePropertyModal() {
+        document.getElementById('propertyEnquiryModal').style.display = 'none';
+        document.body.style.overflow = 'auto';
+    }
+
+    // Close on click outside
+    document.getElementById('propertyEnquiryModal').addEventListener('click', function (e) {
+        if (e.target === this) {
+            closePropertyModal();
+        }
+    });
+
+    // Handle Form Submission (WhatsApp)
+    document.getElementById('propEnquiryForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        const name = document.getElementById('propUserName').value.trim();
+        const mobile = document.getElementById('propUserMobile').value.trim();
+        const propName = document.getElementById('propName').value;
+        const investment = document.getElementById('modalInvestment').textContent;
+        const rent = document.getElementById('modalRent').textContent;
+        const lease = document.getElementById('modalLease').textContent;
+
+        if (!name || !mobile) {
+            alert('Please enter your name and mobile number');
+            return;
+        }
+
+        // Construct WhatsApp Message
+        const message = `🏢 *KAPIL PROPERTY ENQUIRY*
+━━━━━━━━━━━━━━━━━━━━━━
+👤 *CUSTOMER DETAILS*
+📛 Name: ${name}
+📱 Phone: ${mobile}
+
+━━━━━━━━━━━━━━━━━━━━━━
+ℹ️ *PROPERTY INTEREST*
+🏢 Property: ${propName}
+💰 Investment: ${investment}
+📈 Monthly Rent: ${rent}
+🗓️ Lease Term: ${lease}
+
+━━━━━━━━━━━━━━━━━━━━━━
+Please share more details about this property.
+Thank you! 🙏`;
+
+        // WhatsApp Redirect
+        const waNumber = '918333879899';
+        const url = `https://wa.me/${waNumber}?text=${encodeURIComponent(message)}`;
+
+        window.open(url, '_blank');
+
+        // Optional: Close modal
+        closePropertyModal();
+    });
+
+    // Attach event listeners to all "I'm Interested" buttons
+    document.addEventListener('DOMContentLoaded', function () {
+        // Use new attribute to avoid main.js conflict
+        const btns = document.querySelectorAll('button[data-open-property-modal]');
+        btns.forEach(btn => {
+            btn.onclick = function (e) {
+                e.preventDefault();
+                openPropertyModal(this);
+            };
+        });
+    });
+</script>
 {% endblock %}

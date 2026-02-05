@@ -37,8 +37,8 @@
 
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-    <link rel="stylesheet" href="/static/css/style.css?v=5.1">
+    <!-- Styles -->
+    <link rel="stylesheet" href="/static/css/style.css?v=6.6">
 
     {% block extra_css %}{% endblock %}
 </head>
@@ -178,6 +178,15 @@
                 <button class="modal-close" aria-label="Close">&times;</button>
             </div>
             <div class="modal-body">
+                <!-- Dynamic Property Summary (Hidden by default) -->
+                <div id="modal-property-summary"
+                    style="display: none; background: #f0f9ff; border: 1px solid #bae6fd; padding: 1rem; border-radius: 8px; margin-bottom: 1.5rem;">
+                    <h4
+                        style="margin: 0 0 0.5rem 0; color: #0369a1; font-size: 1.1rem; border-bottom: 1px solid #bae6fd; padding-bottom: 0.5rem;">
+                        Property Highlights</h4>
+                    <div id="modal-summary-content" style="font-size: 0.95rem; color: #334155; line-height: 1.6;"></div>
+                </div>
+
                 <form id="enquiryForm" action="/submit-enquiry" method="POST">
                     <div class="form-group">
                         <label class="form-label" for="full_name">Full Name *</label>
@@ -248,7 +257,7 @@
     <a href="/contact" class="floating-advisor-btn glass-effect pulsate">Speak to Advisor</a>
 
     <!-- Scripts -->
-    <script src="/static/js/main.js"></script>
+    <script src="/static/js/main.js?v=6.8"></script>
     {% block extra_js %}{% endblock %}
     <!-- Welcome Toast -->
     <div class="welcome-toast" id="welcomeToast">

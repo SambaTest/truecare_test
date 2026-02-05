@@ -21,10 +21,15 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-    // Enquiry Modal
+    // Enquiry Modal Logic
     const modal = document.getElementById('enquiryModal');
     const openModalBtns = document.querySelectorAll('[data-open-modal]');
     const closeModalBtn = document.querySelector('.modal-close');
+    const summaryContainer = document.getElementById('modal-property-summary');
+    const summaryContent = document.getElementById('modal-summary-content');
+
+    // Store current property details for WhatsApp
+    let currentPropertyDetails = null;
 
     if (modal) {
         openModalBtns.forEach(btn => {
@@ -32,9 +37,40 @@ document.addEventListener('DOMContentLoaded', function () {
                 e.preventDefault();
                 const serviceType = this.getAttribute('data-service') || '';
                 const serviceInput = document.getElementById('service_type');
+
+                // Extract Special Data Attributes
+                const investment = this.getAttribute('data-investment');
+                const rent = this.getAttribute('data-rent');
+                const lease = this.getAttribute('data-lease');
+
+                // Populate Hidden Input
                 if (serviceInput && serviceType) {
-                    serviceInput.value = serviceType;
+                    serviceInput.value = 'property'; // Force type to property for logic
+                    // If your backend needs specific name, maybe put it in message or a hidden field
                 }
+
+                // UI: Populate Summary Box
+                if (investment && rent && lease && summaryContainer && summaryContent) {
+                    summaryContainer.style.display = 'block';
+                    summaryContent.innerHTML = `
+                        <strong>${serviceType}</strong><br>
+                        <span style="display:inline-block; margin-top:4px;">
+                        💰 Investment: <strong>${investment}</strong><br>
+                        📈 Monthly Rent: <strong>${rent}</strong><br>
+                        🗓️ Lease Term: <strong>${lease}</strong>
+                        </span>
+                    `;
+                    currentPropertyDetails = {
+                        name: serviceType,
+                        investment: investment,
+                        rent: rent,
+                        lease: lease
+                    };
+                } else {
+                    if (summaryContainer) summaryContainer.style.display = 'none';
+                    currentPropertyDetails = null;
+                }
+
                 modal.classList.add('active');
                 document.body.style.overflow = 'hidden';
             });
@@ -55,20 +91,56 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-    // Form validation
+    // Form validation & WhatsApp Redirection
     const enquiryForm = document.getElementById('enquiryForm');
     if (enquiryForm) {
         enquiryForm.addEventListener('submit', function (e) {
+            e.preventDefault(); // Always prevent default to handle via JS
+
             const mobile = document.getElementById('mobile');
             const mobileValue = mobile.value.trim();
+            const fullName = document.getElementById('full_name').value.trim();
+            const message = document.getElementById('message').value.trim();
+            const serviceType = document.getElementById('service_type').value;
 
             // Validate mobile number (Indian format)
             if (!/^[6-9]\d{9}$/.test(mobileValue)) {
-                e.preventDefault();
                 alert('Please enter a valid 10-digit mobile number');
                 mobile.focus();
                 return false;
             }
+
+            // WhatsApp Logic
+            let waMessage = '';
+            if (currentPropertyDetails) {
+                // Property Specific Message
+                waMessage = `Hello, I'm interested in *${currentPropertyDetails.name}*.\n\n` +
+                    `*Property Details:*\n` +
+                    `💰 Investment: ${currentPropertyDetails.investment}\n` +
+                    `📈 Monthly Rent: ${currentPropertyDetails.rent}\n` +
+                    `🗓️ Lease Term: ${currentPropertyDetails.lease}\n\n` +
+                    `*My Details:*\n` +
+                    `Name: ${fullName}\n` +
+                    `Mobile: ${mobileValue}\n` +
+                    `Message: ${message}`;
+            } else {
+                // Generic Message
+                waMessage = `Hello, I'm interested in *${serviceType}* services.\n\n` +
+                    `*My Details:*\n` +
+                    `Name: ${fullName}\n` +
+                    `Mobile: ${mobileValue}\n` +
+                    `Message: ${message}`;
+            }
+
+            // Encode and Open WhatsApp
+            const waNumber = '918333879899'; // Kapil Contact Number
+            const url = `https://wa.me/${waNumber}?text=${encodeURIComponent(waMessage)}`;
+
+            window.open(url, '_blank');
+
+            // Optional: Close modal after sending
+            if (modal) modal.classList.remove('active');
+            document.body.style.overflow = '';
         });
     }
 

@@ -6531,17 +6531,19 @@ tbody tr:hover {
     */
     /* But Contact info is long. Safe bet: 2 columns for Links/Services. Contact full width but compact. */
 }
+
 /* =========================================
    CONTACT PAGE OPTIMIZATIONS V2
    ========================================= */
 @media (max-width: 768px) {
+
     /* 1. Fix "Send us a Message" Form Width */
     .contact-grid {
         /* Ensure children (the form card) stretch to full width */
-        align-items: stretch !important; 
+        align-items: stretch !important;
     }
-    
-    .contact-grid > .card {
+
+    .contact-grid>.card {
         width: 100% !important;
         margin: 0 !important;
     }
@@ -6549,28 +6551,37 @@ tbody tr:hover {
     /* 2. "Get In Touch" Side-by-Side (Horizontal Scroll) */
     .contact-methods {
         display: flex !important;
-        flex-direction: row !important; /* Force Horizontal Row */
-        overflow-x: auto !important;   /* Enable Scrolling */
+        flex-direction: row !important;
+        /* Force Horizontal Row */
+        overflow-x: auto !important;
+        /* Enable Scrolling */
         gap: 1rem !important;
-        padding-bottom: 1rem;         /* Space for scrollbar */
-        scroll-snap-type: x mandatory; 
+        padding-bottom: 1rem;
+        /* Space for scrollbar */
+        scroll-snap-type: x mandatory;
         width: 100%;
     }
 
-    .contact-methods > a {
-        min-width: 260px; /* Ensure cards are readable and don't squash */
-        flex: 0 0 auto;   /* Don't shrink */
+    .contact-methods>a {
+        min-width: 260px;
+        /* Ensure cards are readable and don't squash */
+        flex: 0 0 auto;
+        /* Don't shrink */
         scroll-snap-align: start;
-        margin-bottom: 0 !important; /* Remove bottom margin from previous stacked fix if any */
+        margin-bottom: 0 !important;
+        /* Remove bottom margin from previous stacked fix if any */
     }
-    
+
     /* Hide Scrollbar for cleaner look */
     .contact-methods::-webkit-scrollbar {
         display: none;
     }
+
     .contact-methods {
-        -ms-overflow-style: none;  /* IE and Edge */
-        scrollbar-width: none;  /* Firefox */
+        -ms-overflow-style: none;
+        /* IE and Edge */
+        scrollbar-width: none;
+        /* Firefox */
     }
 }
 
@@ -6578,18 +6589,23 @@ tbody tr:hover {
    CONTACT PAGE REVERT - VERTICAL STACK
    ========================================= */
 @media (max-width: 768px) {
+
     /* Revert "Get In Touch" to Vertical Stack (One by One) */
     .contact-methods {
-        flex-direction: column !important; /* Stack vertically */
-        overflow-x: visible !important;   /* Disable horizontal scroll */
+        flex-direction: column !important;
+        /* Stack vertically */
+        overflow-x: visible !important;
+        /* Disable horizontal scroll */
         padding-bottom: 0 !important;
         flex-wrap: nowrap !important;
     }
 
-    .contact-methods > a {
-        min-width: auto !important; /* Allow full width */
+    .contact-methods>a {
+        min-width: auto !important;
+        /* Allow full width */
         width: 100% !important;
-        margin-bottom: 1rem !important; /* Add spacing between items */
+        margin-bottom: 1rem !important;
+        /* Add spacing between items */
     }
 }
 
@@ -6597,10 +6613,12 @@ tbody tr:hover {
    HERO SECTION MOBILE FIXES
    ========================================= */
 @media (max-width: 768px) {
+
     /* 1. Stack Hero Content & Image */
     .hero .container {
         display: flex !important;
-        flex-direction: column-reverse !important; /* Image on top */
+        flex-direction: column-reverse !important;
+        /* Image on top */
         text-align: center !important;
         gap: 2rem !important;
         padding-top: 2rem !important;
@@ -6612,9 +6630,11 @@ tbody tr:hover {
         line-height: 1.3 !important;
         margin-bottom: 1rem !important;
     }
+
     .hero-content p {
         font-size: 1rem !important;
-        padding: 0 1rem; /* Add padding to prevent text touching edges */
+        padding: 0 1rem;
+        /* Add padding to prevent text touching edges */
     }
 
     /* 3. Fix Stats Grid */
@@ -6624,9 +6644,11 @@ tbody tr:hover {
         flex-wrap: wrap !important;
         margin-bottom: 2rem !important;
     }
+
     .stat-number {
         font-size: 2rem !important;
     }
+
     .stat-label {
         font-size: 0.8rem !important;
     }
@@ -6637,16 +6659,20 @@ tbody tr:hover {
         gap: 1rem !important;
         width: 100%;
     }
+
     .hero-buttons .btn {
-        width: 100% !important; /* Full width buttons */
+        width: 100% !important;
+        /* Full width buttons */
     }
 
     /* 5. Adjust Image */
     .hero-image {
         margin-bottom: 1rem;
     }
+
     .hero-image img {
-        max-width: 80% !important; /* Don't take full width */
+        max-width: 80% !important;
+        /* Don't take full width */
     }
 }
 
@@ -6667,17 +6693,21 @@ tbody tr:hover {
    ========================================= */
 .welcome-toast {
     position: fixed;
-    bottom: -100px; /* Start hidden below screen */
+    bottom: -100px;
+    /* Start hidden below screen */
     left: 50%;
     transform: translateX(-50%);
-    background: rgba(30, 58, 95, 0.95); /* Primary Dark with opacity */
+    background: rgba(30, 58, 95, 0.95);
+    /* Primary Dark with opacity */
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(212, 175, 55, 0.3); /* Subtle Gold Border */
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    /* Subtle Gold Border */
     padding: 1rem 2rem;
     border-radius: 50px;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-    z-index: 10000; /* On top of everything */
+    z-index: 10000;
+    /* On top of everything */
     display: flex;
     align-items: center;
     gap: 1rem;
@@ -6688,7 +6718,8 @@ tbody tr:hover {
 }
 
 .welcome-toast.show {
-    bottom: 30px; /* Slide up position */
+    bottom: 30px;
+    /* Slide up position */
 }
 
 .welcome-toast-icon {
@@ -6722,8 +6753,10 @@ tbody tr:hover {
         width: 90%;
         border-radius: 16px;
         padding: 0.75rem 1.5rem;
-        bottom: -100px; /* Ensure hidden */
+        bottom: -100px;
+        /* Ensure hidden */
     }
+
     .welcome-toast.show {
         bottom: 20px;
     }
@@ -6734,35 +6767,42 @@ tbody tr:hover {
    ========================================= */
 .welcome-toast {
     position: fixed;
-    bottom: -150px; /* Start further down */
+    bottom: -150px;
+    /* Start further down */
     left: 50%;
     transform: translateX(-50%);
-    
+
     /* Premium Glassmorphism Background */
-    background: rgba(16, 30, 50, 0.95); /* Deep Navy */
+    background: rgba(16, 30, 50, 0.95);
+    /* Deep Navy */
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
-    
+
     /* Gold Gradient Border */
     border: 1px solid transparent;
     border-image: linear-gradient(to right, #b8960c, #f0d77c, #b8960c) 1;
-    border-radius: 50px; /* Note: border-image conflicts with radius usually, use box-shadow/background trick instead */
-    
+    border-radius: 50px;
+    /* Note: border-image conflicts with radius usually, use box-shadow/background trick instead */
+
     /* Better Border Radius Trick */
     border: 0;
     border-radius: 60px;
-    box-shadow: 
-        0 0 0 1px rgba(212, 175, 55, 0.5), /* Inner Gold border */
-        0 20px 50px rgba(0, 0, 0, 0.4);   /* Deep Shadow */
+    box-shadow:
+        0 0 0 1px rgba(212, 175, 55, 0.5),
+        /* Inner Gold border */
+        0 20px 50px rgba(0, 0, 0, 0.4);
+    /* Deep Shadow */
 
     padding: 1rem 2.5rem;
-    z-index: 99999 !important; /* Force Top */
-    
+    z-index: 99999 !important;
+    /* Force Top */
+
     display: flex;
     align-items: center;
     gap: 1.25rem;
-    
-    transition: all 0.7s cubic-bezier(0.19, 1, 0.22, 1); /* Elegant Easing */
+
+    transition: all 0.7s cubic-bezier(0.19, 1, 0.22, 1);
+    /* Elegant Easing */
     min-width: 340px;
     justify-content: center;
     text-align: center;
@@ -6777,7 +6817,8 @@ tbody tr:hover {
 .welcome-toast-icon {
     width: 40px;
     height: 40px;
-    background: linear-gradient(135deg, #d4af37, #f6e27a); /* Gold Gradient */
+    background: linear-gradient(135deg, #d4af37, #f6e27a);
+    /* Gold Gradient */
     border-radius: 50%;
     display: flex;
     align-items: center;
@@ -6800,7 +6841,8 @@ tbody tr:hover {
 
 .welcome-toast-text span {
     display: block;
-    color: #f0d77c; /* Lighter Gold */
+    color: #f0d77c;
+    /* Lighter Gold */
     font-weight: 700;
     font-size: 1.15rem;
 }
@@ -6811,15 +6853,19 @@ tbody tr:hover {
         width: 85%;
         border-radius: 20px;
         padding: 1rem 1.5rem;
-        bottom: -150px; /* Ensure hidden */
-        flex-direction: row; 
+        bottom: -150px;
+        /* Ensure hidden */
+        flex-direction: row;
     }
+
     .welcome-toast.show {
         bottom: 25px;
     }
+
     .welcome-toast-text {
         font-size: 0.95rem;
     }
+
     .welcome-toast-text span {
         font-size: 1.05rem;
     }
@@ -6829,12 +6875,13 @@ tbody tr:hover {
    HERO SLIDER GAP FIX
    ========================================= */
 @media (max-width: 768px) {
+
     /* Remove default section padding for the hero slider */
     .hero-slider-container {
         padding-top: 0 !important;
         margin-top: 0 !important;
     }
-    
+
     /* Ensure the Swiper inside hits the top */
     .heroSwiper {
         padding-top: 0 !important;
@@ -6845,15 +6892,836 @@ tbody tr:hover {
    PLANS SECTION GAP FIX
    ========================================= */
 @media (max-width: 768px) {
+
     /* Remove huge top padding from Plans Section */
     .chit-plans-section {
-        padding-top: 0.5rem !important; /* Minimal spacing */
-        margin-top: -1rem !important;   /* Pull it up slightly if needed */
+        padding-top: 0.5rem !important;
+        /* Minimal spacing */
+        margin-top: -1rem !important;
+        /* Pull it up slightly if needed */
     }
 
     /* Also reduce bottom margin of Hero Slider slightly */
     .hero-slider-container {
         margin-bottom: 0 !important;
         padding-bottom: 0 !important;
+    }
+}
+
+/* =========================================
+   UNIVERSAL RESPONSIVE UPDATES (320px - 4K)
+   ========================================= */
+
+/* 1. SMALL MOBILES (Portrait: 320px - 480px) */
+@media (max-width: 480px) {
+
+    /* Tighter horizontal padding */
+    .container {
+        padding: 0 1rem !important;
+    }
+
+    /* Smaller Headings for small screens */
+    h1,
+    .hero-content h1 {
+        font-size: 1.75rem !important;
+    }
+
+    h2,
+    .section-title {
+        font-size: 1.5rem !important;
+    }
+
+    /* Footer: If 2 columns are too tight, stack them */
+    .footer-grid {
+        gap: 1.5rem !important;
+        /* Keep 2 columns but ensure word-break if needed */
+    }
+
+    .footer-links a {
+        font-size: 0.9rem;
+    }
+
+    /* Ensure no horizontal scroll on tiny screens */
+    body {
+        overflow-x: hidden;
+        width: 100%;
+    }
+}
+
+/* 2. TABLETS (Portrait/Landscape: 481px - 1024px) */
+@media (min-width: 481px) and (max-width: 1024px) {
+
+    /* Optimised Grids: 2 Columns typically works best here */
+    .services-grid,
+    .features-grid,
+    .start-investment-grid,
+    .stats-grid {
+        display: grid !important;
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 1.5rem !important;
+    }
+
+    /* Hero: Stack if it looks cramped, or allow side-by-side if space permits */
+    /* Usually on <768px it is stacked. On 768px-1024px (iPad), side-by-side often works but text can squeeze.
+       Let's keep the Desktop style (default) for >768px, but ensure padding is safe. */
+    .hero .container {
+        padding: 0 2rem;
+    }
+
+    /* Contact Page: Side-by-Side works on Tablets */
+    .contact-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+/* 3. DESKTOP & LARGE SCREENS (1025px - 4K) */
+@media (min-width: 1025px) {
+
+    /* Ensure container centers content on ultra-wide screens */
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    /* Ensure grids use 3 or 4 columns as intended */
+    .services-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .features-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+/* =========================================
+   HERO SLIDER WHITE SPACE FIX
+   ========================================= */
+.hero-slide {
+    width: 100% !important;
+    min-width: 100% !important;
+    /* Force full width */
+    background-size: cover !important;
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
+    margin-right: 0 !important;
+    /* Remove any swiper gap */
+}
+
+.heroSwiper {
+    width: 100% !important;
+    overflow: hidden !important;
+    /* Hide anything spilling over */
+}
+
+/* Ensure wrapper doesn't have weird spacing */
+.swiper-wrapper {
+    width: 100% !important;
+}
+
+/* =========================================
+   HERO SLIDER NAV BUTTON FIXED & OVERLAY
+   ========================================= */
+.hero-slider-container {
+    position: relative;
+    /* Ensure absolute children stay inside */
+    width: 100%;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.slider-nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(5px);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    cursor: pointer;
+    z-index: 50;
+    /* Above slide */
+    transition: all 0.3s ease;
+}
+
+.prev-btn {
+    left: 20px;
+}
+
+.next-btn {
+    right: 20px;
+}
+
+.slider-nav-btn:hover {
+    background: rgba(255, 255, 255, 0.4);
+}
+
+.slider-dots {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+    z-index: 50;
+}
+
+.slider-dot {
+    width: 10px;
+    height: 10px;
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.slider-dot.swiper-pagination-bullet-active {
+    background: #FFD700;
+    /* Gold */
+    width: 25px;
+    border-radius: 10px;
+}
+
+/* On mobile, hide arrows to save space */
+@media (max-width: 768px) {
+    .slider-nav-btn {
+        display: none !important;
+    }
+}
+
+/* =========================================
+   FIX OVERLAP & IMAGE CROPPING
+   ========================================= */
+
+/* 1. Fix "Complete Chit Plans" overlap */
+@media (max-width: 768px) {
+    .chit-plans-section {
+        margin-top: 1rem !important;
+        /* Was -1rem, changing to +1rem to prevent overlap */
+        padding-top: 2rem !important;
+        /* Give it some breathing room */
+        position: relative;
+        z-index: 10;
+        /* Ensure it sits on top if anything else overlaps */
+    }
+}
+
+/* 2. Fix Image "Cutting Top" */
+.hero-slide {
+    background-position: center top !important;
+    /* Prioritize top of image */
+    background-size: cover !important;
+}
+
+/* =========================================
+   FAQ SECTION
+   ========================================= */
+.chit-faq-section {
+    padding: 6rem 0;
+    background: #f8fafc;
+}
+
+.faq-container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.faq-item {
+    background: white;
+    border-radius: 12px;
+    margin-bottom: 1rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.faq-item:hover {
+    box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+}
+
+.faq-question {
+    padding: 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    background: white;
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: var(--gray-800);
+    transition: all 0.3s ease;
+}
+
+.faq-question:hover {
+    color: var(--primary);
+}
+
+.faq-question i {
+    color: var(--gold);
+    transition: transform 0.3s ease;
+}
+
+.faq-item.active .faq-question {
+    background: #f1f5f9;
+    color: var(--primary);
+}
+
+.faq-item.active .faq-question i {
+    transform: rotate(180deg);
+}
+
+.faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.4s ease;
+    background: white;
+    color: var(--gray-600);
+    line-height: 1.6;
+}
+
+.faq-item.active .faq-answer {
+    max-height: 200px;
+    /* Adjust if content is longer */
+    padding: 0 1.5rem 1.5rem 1.5rem;
+}
+
+/* =========================================
+   UNIVERSAL RESPONSIVE FIX (FINAL)
+   ========================================= */
+
+/* 1. Global Safety (Prevent Broken Layouts) */
+html,
+body {
+    overflow-x: hidden;
+    width: 100%;
+}
+
+img,
+video,
+iframe,
+picture {
+    max-width: 100%;
+    height: auto;
+}
+
+.container {
+    width: 100%;
+    margin: 0 auto;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+}
+
+/* 2. TABLETS & SMALL LAPTOPS (768px to 1024px) */
+/* The "Missing Middle" - Fixes broken 4-col layouts */
+@media (min-width: 768px) and (max-width: 1100px) {
+
+    /* Force 2-column grids instead of squashed 4-col */
+    .services-grid,
+    .features-grid,
+    .stats-grid,
+    .chit-why-grid,
+    .footer-grid {
+        display: grid !important;
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 2rem !important;
+    }
+
+    /* Adjust Hero Typography */
+    .hero-content h1 {
+        font-size: 2.5rem !important;
+        /* Smaller than desktop 3.5rem */
+    }
+
+    /* Fix Contact Grid */
+    .contact-grid {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        /* Side by side */
+        gap: 1.5rem !important;
+    }
+
+    /* Ensure Modal doesn't touch edges */
+    .chit-modal-content {
+        width: 80% !important;
+        margin: 0 auto;
+    }
+}
+
+/* 3. LAPTOPS (1025px to 1366px) */
+@media (min-width: 1025px) and (max-width: 1366px) {
+    .container {
+        max-width: 960px;
+        /* Constrain width so 4-cols don't look too stretched */
+    }
+
+    .hero-content h1 {
+        font-size: 3rem;
+    }
+}
+
+/* 4. LARGE SCREENS (1400px+) */
+@media (min-width: 1400px) {
+    .container {
+        max-width: 1280px;
+    }
+}
+
+/* 5. HERO SLIDER SPECIFIC FIXES */
+/* Ensure it never overflows */
+.hero-slider-container {
+    width: 100vw;
+    margin-left: calc(-50vw + 50%);
+    margin-right: calc(-50vw + 50%);
+    overflow: hidden;
+}
+
+.hero-slide {
+    background-size: cover !important;
+    background-position: center top !important;
+    /* Top priority for faces */
+}
+
+/* =========================================
+   HERO HEIGHT FIX (REDUCE CROPPING)
+   ========================================= */
+
+/* 1. Mobile Default */
+.hero-slider-container {
+    height: auto;
+    min-height: 500px;
+    /* Taller on mobile to show more image */
+}
+
+.heroSwiper,
+.hero-slide {
+    min-height: 500px;
+}
+
+/* 2. Tablet (iPad) */
+@media (min-width: 768px) {
+    .hero-slider-container {
+        min-height: 550px;
+    }
+
+    .heroSwiper,
+    .hero-slide {
+        min-height: 550px;
+    }
+}
+
+/* 3. Lapptop (1024px - 1366px) - CRITICAL FIX AREA */
+@media (min-width: 1024px) {
+    .hero-slider-container {
+        min-height: 650px;
+        /* Much taller to reveal heads/faces */
+    }
+
+    .heroSwiper,
+    .hero-slide {
+        min-height: 650px;
+    }
+}
+
+/* 4. Large Screens (1400px+) */
+@media (min-width: 1400px) {
+    .hero-slider-container {
+        min-height: 750px;
+        /* Very tall for wide screens */
+    }
+
+    .heroSwiper,
+    .hero-slide {
+        min-height: 750px;
+    }
+}
+
+/* Ensure background is Top-Aligned to save heads */
+.hero-slide {
+    background-position: center 20% !important;
+    /* Slightly lower than top to capture faces better */
+}
+
+/* =========================================
+   HERO PERFECT FIT & OVERLAP FIX (FINAL)
+   ========================================= */
+
+/* 1. Make Hero fit screen exactly (minus navbar approx 80px) */
+@media (min-width: 1024px) {
+
+    .hero-slider-container,
+    .heroSwiper,
+    .hero-slide {
+        height: calc(100vh - 80px) !important;
+        min-height: 600px !important;
+        /* Safety minimum */
+        max-height: 1080px !important;
+        /* Prevent too tall on 4K if needed */
+    }
+}
+
+/* 2. Fix "Complete Chit Plans" Overlap (Global) */
+.chit-plans-section {
+    position: relative !important;
+    z-index: 20 !important;
+    background: white !important;
+    /* Ensure it's opaque */
+    margin-top: 0 !important;
+    /* Reset any negative margins */
+    padding-top: 4rem !important;
+    /* Clean spacing from slider */
+}
+
+/* 3. Filter Card overlaps nicely */
+.filter-card {
+    position: relative;
+    z-index: 30;
+    margin-top: -3rem !important;
+    /* Slight organic overlap if desired, else 0 */
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
+/* If user wants NO overlap at all, reset filter card too */
+/* Uncomment if they complain about filter overlapping */
+/* 
+.filter-card {
+    margin-top: 2rem !important; 
+}
+*/
+
+/* =========================================
+   AGGRESSIVE NO-OVERLAP FIX (USER REQUEST)
+   ========================================= */
+
+/* 1. RESET ALL NEGATIVE MARGINS causing overlaps */
+.chit-plans-section,
+.filter-card,
+.section-header {
+    margin-top: 0 !important;
+    transform: none !important;
+    position: relative !important;
+    z-index: 10 !important;
+}
+
+/* 2. FORCE SPACE BETWEEN SLIDER AND CONTENT */
+.chit-plans-section {
+    padding-top: 4rem !important;
+    /* Huge breathing room */
+    background: white !important;
+}
+
+.filter-card {
+    margin-top: 2rem !important;
+    /* Push it DOWN, do not overlap slider */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* 3. ENSURE HERO IS TALL ENOUGH BUT CONTAINED */
+.hero-slider-container {
+    margin-bottom: 0 !important;
+    /* Use exact viewport height to ensure fit */
+    height: calc(100vh - 85px) !important;
+    min-height: 600px !important;
+}
+
+/* =========================================
+   PREMIUM PROPERTY PAGE STYLES
+   ========================================= */
+
+/* 1. Property Hero */
+.prop-hero {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    padding: 6rem 0 4rem 0;
+    text-align: center;
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+.prop-hero::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23d4af37' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+    opacity: 0.4;
+    z-index: 0;
+}
+
+.prop-hero-content {
+    position: relative;
+    z-index: 1;
+}
+
+/* 2. Premium Image Card */
+.prop-card {
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    margin-bottom: 4rem;
+    border: 1px solid rgba(0, 0, 0, 0.04);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.prop-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+}
+
+.prop-image-container {
+    height: 400px;
+    overflow: hidden;
+    position: relative;
+}
+
+.prop-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.prop-card:hover .prop-image {
+    transform: scale(1.05);
+}
+
+.prop-badge {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background: linear-gradient(135deg, var(--gold) 0%, #f59e0b 100%);
+    color: #1a1a2e;
+    padding: 8px 16px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    z-index: 10;
+}
+
+/* 3. Content Styling */
+.prop-content {
+    padding: 2.5rem;
+}
+
+.prop-title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+    margin-bottom: 0.5rem;
+}
+
+.prop-location {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--gray-500);
+    font-weight: 500;
+    margin-bottom: 2rem;
+    font-size: 1.1rem;
+}
+
+.prop-grid-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+    background: #f8fafc;
+    padding: 1.5rem;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+}
+
+.stat-box h4 {
+    font-size: 0.85rem;
+    color: var(--gray-500);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.25rem;
+}
+
+.stat-box p {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+}
+
+.stat-box p.gold {
+    color: var(--gold);
+}
+
+/* 4. Premium Data Tables */
+.table-wrapper {
+    overflow-x: auto;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    margin-bottom: 2rem;
+}
+
+.premium-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    min-width: 600px;
+    /* Ensure readability on mobile scroll */
+}
+
+.premium-table thead {
+    background: linear-gradient(135deg, var(--primary-dark) 0%, #1e293b 100%);
+    color: white;
+}
+
+.premium-table th {
+    padding: 1rem;
+    text-align: left;
+    font-weight: 600;
+    font-size: 0.95rem;
+    border-bottom: 2px solid var(--gold);
+}
+
+.premium-table td {
+    padding: 1rem;
+    border-bottom: 1px solid #e2e8f0;
+    color: var(--gray-700);
+    font-size: 0.95rem;
+}
+
+.premium-table tr:hover {
+    background: #f8fafc;
+}
+
+.premium-table tr:last-child td {
+    border-bottom: none;
+}
+
+/* 5. Highlights List */
+.highlight-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1rem;
+}
+
+.highlight-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 1rem;
+    color: var(--gray-700);
+    background: white;
+    padding: 1rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.highlight-icon {
+    width: 24px;
+    height: 24px;
+    background: #fefce8;
+    color: var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .prop-image-container {
+        height: 250px;
+    }
+
+    .prop-content {
+        padding: 1.5rem;
+    }
+
+    /* 6. Responsive Hero Title */
+    .prop-hero-title {
+        font-size: 3.5rem;
+        margin-bottom: 2.5rem;
+        color: white;
+        text-align: center;
+    }
+
+    @media (max-width: 768px) {
+        .prop-hero-title {
+            font-size: 2.2rem;
+            /* Smaller for mobile */
+            margin-bottom: 1.5rem;
+        }
+
+        .prop-hero {
+            padding: 4rem 0 3rem 0;
+            /* Reduced padding */
+        }
+    }
+}
+
+/* =========================================
+   GLOBAL MOBILE POLISH (FINAL FIXES)
+   ========================================= */
+
+@media (max-width: 768px) {
+
+    /* 1. Typography Adjustments */
+    .hero-content h1 {
+        font-size: 2rem !important;
+        /* Scale down from 3rem */
+        text-align: center;
+    }
+
+    .hero-content p {
+        font-size: 1rem !important;
+        text-align: center;
+    }
+
+    .section-title h2 {
+        font-size: 1.75rem !important;
+    }
+
+    /* 2. Grid Fixes: Stack Everything */
+    .hero .container,
+    .experience .container,
+    .features-grid,
+    .services-grid {
+        display: flex !important;
+        flex-direction: column;
+        gap: 2rem !important;
+    }
+
+    .features-grid {
+        /* Revert to grid if you want 2x2 on mobile, but column is safer for readability */
+        /* For 2x2 on mobile for features: */
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 1rem !important;
+    }
+
+    /* 3. Spacing Cleanups */
+    .container {
+        padding: 0 1rem !important;
+        /* Reduce side padding */
+    }
+
+    .section {
+        padding: 3rem 0 !important;
+        /* Reduce vertical spacing */
+    }
+
+    /* 4. Experience Section Specifics */
+    .experience h2 {
+        text-align: center;
+    }
+
+    .experience-list li {
+        font-size: 1rem;
     }
 }
