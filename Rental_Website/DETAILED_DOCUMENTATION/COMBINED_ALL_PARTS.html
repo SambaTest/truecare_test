@@ -1,0 +1,3290 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Crawl Up - Part 1: Introduction & Overview</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            line-height: 1.8;
+            color: #1e293b;
+            background: #fff;
+            padding: 40px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            color: #2563eb;
+            font-size: 32px;
+            margin: 30px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #2563eb;
+        }
+
+        h2 {
+            color: #1d4ed8;
+            font-size: 24px;
+            margin: 30px 0 15px;
+        }
+
+        h3 {
+            color: #3b82f6;
+            font-size: 18px;
+            margin: 20px 0 10px;
+        }
+
+        p,
+        li {
+            margin-bottom: 12px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th,
+        td {
+            border: 1px solid #e2e8f0;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background: #2563eb;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background: #f8fafc;
+        }
+
+        code {
+            background: #f1f5f9;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: Consolas, monospace;
+        }
+
+        pre {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            overflow-x: auto;
+        }
+
+        .diagram {
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: Consolas, monospace;
+            font-size: 13px;
+            white-space: pre;
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+
+        .info-box {
+            background: #dbeafe;
+            border-left: 4px solid #2563eb;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .nav {
+            background: #f8fafc;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .nav a {
+            color: #2563eb;
+            text-decoration: none;
+            margin-right: 20px;
+        }
+
+        .cover {
+            text-align: center;
+            padding: 80px 0;
+        }
+
+        .cover h1 {
+            border: none;
+            font-size: 48px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="nav">
+        <strong>📚 Parts:</strong>
+        <a href="1_Introduction.html">1. Introduction</a>
+        <a href="2_Frontend.html">2. Frontend</a>
+        <a href="3_Backend.html">3. Backend</a>
+        <a href="4_Database.html">4. Database</a>
+        <a href="5_Authentication.html">5. Authentication</a>
+        <a href="6_DataFlow.html">6. Data Flow</a>
+    </div>
+
+    <div class="cover">
+        <h1>🏠 Crawl Up</h1>
+        <p style="font-size: 24px; color: #64748b;">Rental Management System</p>
+        <p style="font-size: 18px;">Complete Technical Documentation</p>
+        <p style="color: #94a3b8;">Part 1 of 6: Introduction & Overview</p>
+    </div>
+
+    <h1>1. What is Crawl Up?</h1>
+
+    <div class="info-box">
+        <strong>Definition:</strong> Crawl Up is a web-based rental property management system that helps property
+        owners manage their rental properties, tenants, payments, and expenses through an easy-to-use interface.
+    </div>
+
+    <h2>1.1 The Problem It Solves</h2>
+    <p>Property owners face many challenges:</p>
+    <ul>
+        <li>📝 Tracking multiple tenants across different properties</li>
+        <li>💰 Remembering who paid rent and who didn't</li>
+        <li>⚡ Managing utility bills for each room</li>
+        <li>📊 Generating reports for tax purposes</li>
+        <li>📱 Communicating with tenants about complaints</li>
+    </ul>
+    <p>Crawl Up solves all these problems in one application.</p>
+
+    <h2>1.2 Key Features</h2>
+    <table>
+        <tr>
+            <th>Feature</th>
+            <th>What It Does</th>
+            <th>Who Uses It</th>
+        </tr>
+        <tr>
+            <td>Property Management</td>
+            <td>Add/edit/delete properties</td>
+            <td>Owner</td>
+        </tr>
+        <tr>
+            <td>Floor & Room Management</td>
+            <td>Organize rooms by floors</td>
+            <td>Owner</td>
+        </tr>
+        <tr>
+            <td>Tenant Management</td>
+            <td>Track tenant info, move-in dates</td>
+            <td>Owner</td>
+        </tr>
+        <tr>
+            <td>Rent Collection</td>
+            <td>Record monthly rent payments</td>
+            <td>Owner</td>
+        </tr>
+        <tr>
+            <td>Utility Bills</td>
+            <td>Track electricity, water bills</td>
+            <td>Owner</td>
+        </tr>
+        <tr>
+            <td>Expenses</td>
+            <td>Record maintenance costs</td>
+            <td>Owner</td>
+        </tr>
+        <tr>
+            <td>Complaints</td>
+            <td>Handle tenant issues</td>
+            <td>Both</td>
+        </tr>
+        <tr>
+            <td>Pay Rent</td>
+            <td>View and pay monthly dues</td>
+            <td>Tenant</td>
+        </tr>
+    </table>
+
+    <h1>2. System Architecture Overview</h1>
+
+    <h2>2.1 Three-Tier Architecture</h2>
+    <p>Crawl Up follows a <strong>three-tier architecture</strong> pattern:</p>
+
+    <div class="diagram">
+        ┌─────────────────────────────────────────────────────────────────────────┐
+        │ TIER 1: PRESENTATION │
+        │ ┌─────────────────────────────────────────────────────────────────┐ │
+        │ │ FRONTEND (React + Vite) │ │
+        │ │ │ │
+        │ │ • User Interface (what users see and click) │ │
+        │ │ • Runs in the browser (Chrome, Firefox, Edge) │ │
+        │ │ • Built with React components │ │
+        │ │ • Styled with CSS │ │
+        │ │ • Communicates via HTTP requests │ │
+        │ │ │ │
+        │ │ URL: http://localhost:3000 │ │
+        │ └─────────────────────────────────────────────────────────────────┘ │
+        └─────────────────────────────────────────────────────────────────────────┘
+        │
+        │ HTTP/REST (JSON)
+        ▼
+        ┌─────────────────────────────────────────────────────────────────────────┐
+        │ TIER 2: APPLICATION │
+        │ ┌─────────────────────────────────────────────────────────────────┐ │
+        │ │ BACKEND (Python + FastAPI) │ │
+        │ │ │ │
+        │ │ • Business Logic (rules and calculations) │ │
+        │ │ • REST API endpoints │ │
+        │ │ • Authentication (login/logout) │ │
+        │ │ • Data validation │ │
+        │ │ • Runs on the server │ │
+        │ │ │ │
+        │ │ URL: http://localhost:8000 │ │
+        │ └─────────────────────────────────────────────────────────────────┘ │
+        └─────────────────────────────────────────────────────────────────────────┘
+        │
+        │ SQL Queries
+        ▼
+        ┌─────────────────────────────────────────────────────────────────────────┐
+        │ TIER 3: DATA │
+        │ ┌─────────────────────────────────────────────────────────────────┐ │
+        │ │ DATABASE (MySQL) │ │
+        │ │ │ │
+        │ │ • Permanent data storage │ │
+        │ │ • 14 tables for different entities │ │
+        │ │ • Relationships between tables │ │
+        │ │ • Data security and backup │ │
+        │ │ │ │
+        │ │ Port: 3306 │ │
+        │ └─────────────────────────────────────────────────────────────────┘ │
+        └─────────────────────────────────────────────────────────────────────────┘
+    </div>
+
+    <h2>2.2 Why Three-Tier Architecture?</h2>
+    <table>
+        <tr>
+            <th>Benefit</th>
+            <th>Explanation</th>
+        </tr>
+        <tr>
+            <td><strong>Separation of Concerns</strong></td>
+            <td>Each tier has one job, making code cleaner</td>
+        </tr>
+        <tr>
+            <td><strong>Scalability</strong></td>
+            <td>Each tier can be scaled independently</td>
+        </tr>
+        <tr>
+            <td><strong>Security</strong></td>
+            <td>Database is protected behind the API</td>
+        </tr>
+        <tr>
+            <td><strong>Maintainability</strong></td>
+            <td>Changes in one tier don't affect others</td>
+        </tr>
+        <tr>
+            <td><strong>Reusability</strong></td>
+            <td>Same backend can serve web + mobile apps</td>
+        </tr>
+    </table>
+
+    <h1>3. Technology Stack Summary</h1>
+
+    <h2>3.1 Complete List of Technologies</h2>
+    <div class="diagram">
+        ┌─────────────────────────────────────────────────────────────────────────┐
+        │ FRONTEND (7 Technologies) │
+        ├─────────────────────────────────────────────────────────────────────────┤
+        │ 1. JavaScript │ Core programming language │
+        │ 2. React │ UI component library │
+        │ 3. Vite │ Build tool & dev server │
+        │ 4. React Router│ Page navigation │
+        │ 5. Lucide React│ Icon library │
+        │ 6. CSS │ Styling │
+        │ 7. Google Fonts│ Typography │
+        └─────────────────────────────────────────────────────────────────────────┘
+
+        ┌─────────────────────────────────────────────────────────────────────────┐
+        │ BACKEND (6 Technologies) │
+        ├─────────────────────────────────────────────────────────────────────────┤
+        │ 1. Python │ Core programming language │
+        │ 2. FastAPI │ Web framework for APIs │
+        │ 3. Uvicorn │ ASGI server │
+        │ 4. SQLModel │ ORM (Object-Relational Mapping) │
+        │ 5. PyMySQL │ MySQL connector │
+        │ 6. Pydantic │ Data validation │
+        └─────────────────────────────────────────────────────────────────────────┘
+
+        ┌─────────────────────────────────────────────────────────────────────────┐
+        │ AUTHENTICATION (3 Technologies) │
+        ├─────────────────────────────────────────────────────────────────────────┤
+        │ 1. bcrypt │ Password hashing │
+        │ 2. python-jose │ JWT tokens │
+        │ 3. CORS │ Cross-origin security │
+        └─────────────────────────────────────────────────────────────────────────┘
+
+        ┌─────────────────────────────────────────────────────────────────────────┐
+        │ DATABASE (1 Technology) │
+        ├─────────────────────────────────────────────────────────────────────────┤
+        │ 1. MySQL │ Relational database │
+        └─────────────────────────────────────────────────────────────────────────┘
+
+        ┌─────────────────────────────────────────────────────────────────────────┐
+        │ DEV TOOLS (3 Technologies) │
+        ├─────────────────────────────────────────────────────────────────────────┤
+        │ 1. npm │ JavaScript package manager │
+        │ 2. pip │ Python package manager │
+        │ 3. Alembic │ Database migrations │
+        └─────────────────────────────────────────────────────────────────────────┘
+
+        TOTAL: 20 TECHNOLOGIES
+    </div>
+
+    <h2>3.2 How They Connect</h2>
+    <div class="diagram">
+        User's Browser Server
+        ┌──────────────────────────────────┐ HTTP ┌─────────────────────────────────┐
+        │ │ Requests │ │
+        │ ┌────────────────────────┐ │───────────▶│ ┌─────────────────────┐ │
+        │ │ REACT │ │ │ │ FASTAPI │ │
+        │ │ (JavaScript/JSX) │ │◀───────────│ │ (Python) │ │
+        │ └────────────────────────┘ │ JSON │ └─────────────────────┘ │
+        │ Uses: React Router, Lucide │ Responses │ Uses: Uvicorn, Pydantic │
+        │ │ │ │ │
+        │ ┌────────────────────────┐ │ │ ▼ │
+        │ │ CSS │ │ │ ┌─────────────────────┐ │
+        │ │ (Styling) │ │ │ │ SQLMODEL │ │
+        │ └────────────────────────┘ │ │ │ (Python ORM) │ │
+        │ │ │ └─────────────────────┘ │
+        │ ┌────────────────────────┐ │ │ │ │
+        │ │ GOOGLE FONTS │ │ │ ▼ │
+        │ └────────────────────────┘ │ │ ┌─────────────────────┐ │
+        │ │ │ │ PyMySQL │ │
+        │ Built by: VITE │ │ │ (DB Connector) │ │
+        │ Managed by: npm │ │ └─────────────────────┘ │
+        │ │ │ │ │
+        └──────────────────────────────────┘ │ ▼ │
+        │ ┌─────────────────────┐ │
+        │ │ MYSQL │ │
+        │ │ (Database) │ │
+        │ └─────────────────────┘ │
+        │ │
+        │ Managed by: pip │
+        └─────────────────────────────────┘
+    </div>
+
+    <h1>4. Project File Structure</h1>
+
+    <h2>4.1 Complete Directory Structure</h2>
+    <div class="diagram">
+        📂 Rental_Website/
+        │
+        ├── 📄 index.html ← Entry HTML file
+        ├── 📄 package.json ← npm dependencies list
+        ├── 📄 vite.config.js ← Vite configuration
+        │
+        ├── 📂 src/ ← ALL FRONTEND CODE
+        │ │
+        │ ├── 📄 main.jsx ← React entry point (loads App)
+        │ ├── 📄 App.jsx ← Main App component with routes
+        │ ├── 📄 index.css ← Global CSS styles
+        │ │
+        │ ├── 📂 context/ ← GLOBAL STATE (React Context)
+        │ │ ├── 📄 AuthContext.jsx ← Login/logout state
+        │ │ └── 📄 DataContext.jsx ← All app data (tenants, rooms, etc.)
+        │ │
+        │ ├── 📂 services/ ← API COMMUNICATION
+        │ │ └── 📄 api.js ← Functions to call backend
+        │ │
+        │ ├── 📂 pages/ ← PAGE COMPONENTS (18 pages)
+        │ │ ├── 📄 Dashboard.jsx ← Owner home page
+        │ │ ├── 📄 Tenants.jsx ← Tenant management
+        │ │ ├── 📄 RentPayments.jsx← Payment management
+        │ │ ├── 📄 Login.jsx ← Owner login
+        │ │ └── ... ← + 14 more pages
+        │ │
+        │ └── 📂 components/ ← REUSABLE UI COMPONENTS
+        │ ├── 📂 UI/ ← Small components
+        │ │ ├── 📄 Button.jsx
+        │ │ ├── 📄 Modal.jsx
+        │ │ └── ...
+        │ └── 📂 Layout/ ← Page layouts
+        │ ├── 📄 MainLayout.jsx
+        │ └── 📄 Sidebar.jsx
+        │
+        ├── 📂 backend_py/ ← ALL BACKEND CODE
+        │ │
+        │ ├── 📄 main.py ← FastAPI entry point
+        │ ├── 📄 database.py ← Database connection
+        │ ├── 📄 models.py ← Database table definitions
+        │ ├── 📄 auth_utils.py ← Password & JWT utilities
+        │ ├── 📄 requirements.txt ← Python dependencies
+        │ │
+        │ └── 📂 routers/ ← API ROUTE HANDLERS
+        │ ├── 📄 auth.py ← /api/auth/login
+        │ ├── 📄 tenants.py ← /api/tenants
+        │ ├── 📄 payments.py ← /api/payments
+        │ └── ... ← + 9 more routers
+        │
+        └── 📂 server/ ← DATABASE SCHEMA
+        └── 📄 schema.sql ← SQL to create tables
+    </div>
+
+    <h2>4.2 File Count Summary</h2>
+    <table>
+        <tr>
+            <th>Category</th>
+            <th>File Type</th>
+            <th>Count</th>
+            <th>Approx Lines</th>
+        </tr>
+        <tr>
+            <td>React Pages</td>
+            <td>.jsx</td>
+            <td>18</td>
+            <td>~4,000</td>
+        </tr>
+        <tr>
+            <td>React Components</td>
+            <td>.jsx</td>
+            <td>12</td>
+            <td>~800</td>
+        </tr>
+        <tr>
+            <td>Context Files</td>
+            <td>.jsx</td>
+            <td>2</td>
+            <td>~1,000</td>
+        </tr>
+        <tr>
+            <td>CSS Styles</td>
+            <td>.css</td>
+            <td>27</td>
+            <td>~3,000</td>
+        </tr>
+        <tr>
+            <td>API Service</td>
+            <td>.js</td>
+            <td>1</td>
+            <td>~160</td>
+        </tr>
+        <tr>
+            <td>Python Backend</td>
+            <td>.py</td>
+            <td>18</td>
+            <td>~1,500</td>
+        </tr>
+        <tr>
+            <td>SQL Schema</td>
+            <td>.sql</td>
+            <td>1</td>
+            <td>~200</td>
+        </tr>
+        <tr>
+            <td><strong>TOTAL</strong></td>
+            <td></td>
+            <td><strong>~75</strong></td>
+            <td><strong>~10,000+</strong></td>
+        </tr>
+    </table>
+
+    <div class="nav" style="margin-top: 40px; text-align: center;">
+        <a href="2_Frontend.html" style="font-size: 18px;">Next: Part 2 - Frontend (React) →</a>
+    </div>
+
+</body>
+
+</html>
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Crawl Up - Part 2: Frontend (React)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            line-height: 1.8;
+            color: #1e293b;
+            background: #fff;
+            padding: 40px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            color: #2563eb;
+            font-size: 32px;
+            margin: 30px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #2563eb;
+        }
+
+        h2 {
+            color: #1d4ed8;
+            font-size: 24px;
+            margin: 30px 0 15px;
+        }
+
+        h3 {
+            color: #3b82f6;
+            font-size: 18px;
+            margin: 20px 0 10px;
+        }
+
+        p,
+        li {
+            margin-bottom: 12px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th,
+        td {
+            border: 1px solid #e2e8f0;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background: #2563eb;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background: #f8fafc;
+        }
+
+        code {
+            background: #f1f5f9;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: Consolas, monospace;
+        }
+
+        pre {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            overflow-x: auto;
+            font-size: 13px;
+        }
+
+        .diagram {
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: Consolas, monospace;
+            font-size: 13px;
+            white-space: pre;
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+
+        .info-box {
+            background: #dbeafe;
+            border-left: 4px solid #2563eb;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .warning-box {
+            background: #fef3c7;
+            border-left: 4px solid #f59e0b;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .nav {
+            background: #f8fafc;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .nav a {
+            color: #2563eb;
+            text-decoration: none;
+            margin-right: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="nav">
+        <a href="1_Introduction.html">← Part 1</a>
+        <strong>📚 Part 2: Frontend (React)</strong>
+        <a href="3_Backend.html" style="float: right;">Part 3 →</a>
+    </div>
+
+    <h1>Part 2: Frontend (React) - Detailed Explanation</h1>
+
+    <h2>1. What is React?</h2>
+    <div class="info-box">
+        <strong>Definition:</strong> React is a JavaScript library for building user interfaces. It lets you create
+        reusable UI components that update automatically when data changes.
+    </div>
+
+    <h3>1.1 Why React?</h3>
+    <table>
+        <tr>
+            <th>Feature</th>
+            <th>Benefit</th>
+        </tr>
+        <tr>
+            <td><strong>Component-Based</strong></td>
+            <td>Build UI from small, reusable pieces</td>
+        </tr>
+        <tr>
+            <td><strong>Virtual DOM</strong></td>
+            <td>Fast updates without refreshing the page</td>
+        </tr>
+        <tr>
+            <td><strong>Declarative</strong></td>
+            <td>Describe what UI should look like, React handles the rest</td>
+        </tr>
+        <tr>
+            <td><strong>Large Ecosystem</strong></td>
+            <td>Many libraries and tools available</td>
+        </tr>
+    </table>
+
+    <h3>1.2 React vs Traditional HTML</h3>
+    <p><strong>Traditional HTML:</strong></p>
+    <pre><code>&lt;!-- Traditional: Full page reloads --&gt;
+&lt;button onclick="location.reload()"&gt;Refresh&lt;/button&gt;
+&lt;div id="content"&gt;Page content here&lt;/div&gt;
+
+&lt;!-- When button clicked, ENTIRE page reloads --&gt;</code></pre>
+
+    <p><strong>React:</strong></p>
+    <pre><code>// React: Only changed parts update
+function App() {
+    const [count, setCount] = useState(0);
+    
+    return (
+        &lt;div&gt;
+            &lt;button onClick={() => setCount(count + 1)}&gt;
+                Clicked {count} times
+            &lt;/button&gt;
+        &lt;/div&gt;
+    );
+}
+// Only the button text updates, rest of page stays same</code></pre>
+
+    <h2>2. JSX Explained</h2>
+    <div class="info-box">
+        <strong>Definition:</strong> JSX (JavaScript XML) is a syntax extension that lets you write HTML-like code
+        inside JavaScript. It's not HTML, it's JavaScript that looks like HTML.
+    </div>
+
+    <h3>2.1 JSX vs HTML</h3>
+    <table>
+        <tr>
+            <th>HTML</th>
+            <th>JSX</th>
+            <th>Why Different?</th>
+        </tr>
+        <tr>
+            <td><code>class="..."</code></td>
+            <td><code>className="..."</code></td>
+            <td>'class' is reserved in JS</td>
+        </tr>
+        <tr>
+            <td><code>for="..."</code></td>
+            <td><code>htmlFor="..."</code></td>
+            <td>'for' is reserved in JS</td>
+        </tr>
+        <tr>
+            <td><code>onclick="..."</code></td>
+            <td><code>onClick={...}</code></td>
+            <td>camelCase in React</td>
+        </tr>
+        <tr>
+            <td><code>style="color: red"</code></td>
+            <td><code>style={{color: 'red'}}</code></td>
+            <td>Object notation</td>
+        </tr>
+    </table>
+
+    <h3>2.2 JSX Example from Our Project</h3>
+    <pre><code>// File: src/pages/Dashboard.jsx
+
+function Dashboard() {
+    return (
+        &lt;div className="dashboard-page"&gt;
+            &lt;h1&gt;Good Morning, Owner! 👋&lt;/h1&gt;
+            
+            {/* This is a JavaScript comment in JSX */}
+            
+            {/* Conditional rendering */}
+            {stats.totalRooms > 0 && (
+                &lt;p&gt;You have {stats.totalRooms} rooms&lt;/p&gt;
+            )}
+            
+            {/* Map over array to render list */}
+            {tenants.map(tenant => (
+                &lt;div key={tenant.id}&gt;
+                    {tenant.name}
+                &lt;/div&gt;
+            ))}
+        &lt;/div&gt;
+    );
+}</code></pre>
+
+    <h2>3. React Components</h2>
+    <div class="info-box">
+        <strong>Definition:</strong> A component is a reusable piece of UI. Think of it like a custom HTML tag that you
+        can use multiple times.
+    </div>
+
+    <h3>3.1 Component Structure</h3>
+    <div class="diagram">
+        ┌───────────────────────────────────────┐
+        │ App.jsx │
+        │ (Main component with routes) │
+        └─────────────────┬─────────────────────┘
+        │
+        ┌──────────────────────────┼──────────────────────────┐
+        │ │ │
+        ▼ ▼ ▼
+        ┌─────────────────────┐ ┌─────────────────────┐ ┌─────────────────────┐
+        │ MainLayout.jsx │ │ Dashboard.jsx │ │ Tenants.jsx │
+        │ (Sidebar + Header) │ │ (Home page) │ │ (Tenant list) │
+        └─────────┬───────────┘ └─────────┬───────────┘ └─────────┬───────────┘
+        │ │ │
+        ▼ │ │
+        ┌─────────────────────┐ │ │
+        │ Sidebar.jsx │ │ │
+        │ (Navigation) │ │ │
+        └─────────────────────┘ │ │
+        ▼ ▼
+        ┌─────────────────────┐ ┌─────────────────────┐
+        │ Button.jsx │ │ Modal.jsx │
+        │ (Reusable) │ │ (Reusable) │
+        └─────────────────────┘ └─────────────────────┘
+    </div>
+
+    <h3>3.2 How to Create a Component</h3>
+    <pre><code>// File: src/components/UI/Button.jsx
+
+// Step 1: Import React (optional in React 17+)
+// Step 2: Define the function
+function Button({ children, onClick, variant = 'primary', disabled }) {
+    // Step 3: Return JSX
+    return (
+        &lt;button
+            className={`btn btn-${variant}`}
+            onClick={onClick}
+            disabled={disabled}
+        &gt;
+            {children}
+        &lt;/button&gt;
+    );
+}
+
+// Step 4: Export the component
+export default Button;</code></pre>
+
+    <pre><code>// Using the Button component elsewhere:
+import Button from './components/UI/Button';
+
+function MyPage() {
+    return (
+        &lt;div&gt;
+            &lt;Button variant="primary" onClick={() => alert('Clicked!')}&gt;
+                Click Me
+            &lt;/Button&gt;
+            
+            &lt;Button variant="danger" disabled&gt;
+                Delete (Disabled)
+            &lt;/Button&gt;
+        &lt;/div&gt;
+    );
+}</code></pre>
+
+    <h2>4. React Hooks</h2>
+    <div class="info-box">
+        <strong>Definition:</strong> Hooks are special functions that let you use state and other React features in
+        functional components.
+    </div>
+
+    <h3>4.1 useState - For Local State</h3>
+    <pre><code>import { useState } from 'react';
+
+function Counter() {
+    // Declare state variable 'count' with initial value 0
+    // setCount is the function to update it
+    const [count, setCount] = useState(0);
+    
+    return (
+        &lt;div&gt;
+            &lt;p&gt;Count: {count}&lt;/p&gt;
+            &lt;button onClick={() => setCount(count + 1)}&gt;
+                Increment
+            &lt;/button&gt;
+        &lt;/div&gt;
+    );
+}</code></pre>
+
+    <div class="diagram">
+        useState Flow:
+        ┌─────────────────┐
+        │ Initial State │
+        │ count = 0 │
+        └────────┬────────┘
+        │
+        ▼
+        ┌─────────────────┐
+        │ Render UI │
+        │ "Count: 0" │
+        └────────┬────────┘
+        │
+        User clicks button
+        │
+        ▼
+        ┌─────────────────┐
+        │ setCount(1) │
+        │ State updates │
+        └────────┬────────┘
+        │
+        ▼
+        ┌─────────────────┐
+        │ Re-render UI │
+        │ "Count: 1" │
+        └─────────────────┘
+    </div>
+
+    <h3>4.2 useEffect - For Side Effects</h3>
+    <pre><code>import { useState, useEffect } from 'react';
+
+function TenantList() {
+    const [tenants, setTenants] = useState([]);
+    const [loading, setLoading] = useState(true);
+    
+    // useEffect runs AFTER component renders
+    useEffect(() => {
+        // Fetch data from API
+        fetch('/api/tenants')
+            .then(res => res.json())
+            .then(data => {
+                setTenants(data);
+                setLoading(false);
+            });
+    }, []); // Empty array = run only once on mount
+    
+    if (loading) return &lt;p&gt;Loading...&lt;/p&gt;;
+    
+    return (
+        &lt;ul&gt;
+            {tenants.map(t => &lt;li key={t.id}&gt;{t.name}&lt;/li&gt;)}
+        &lt;/ul&gt;
+    );
+}</code></pre>
+
+    <h3>4.3 useContext - For Global State</h3>
+    <pre><code>// DataContext provides data to ALL components
+import { useData } from '../context/DataContext';
+
+function Dashboard() {
+    // Access global data without passing props
+    const { tenants, rooms, payments } = useData();
+    
+    return (
+        &lt;div&gt;
+            &lt;p&gt;Total Tenants: {tenants.length}&lt;/p&gt;
+            &lt;p&gt;Total Rooms: {rooms.length}&lt;/p&gt;
+        &lt;/div&gt;
+    );
+}</code></pre>
+
+    <h2>5. React Router - Navigation</h2>
+    <div class="info-box">
+        <strong>Definition:</strong> React Router enables navigation between different pages without refreshing the
+        browser.
+    </div>
+
+    <h3>5.1 Route Setup (App.jsx)</h3>
+    <pre><code>import { Routes, Route, Navigate } from 'react-router-dom';
+
+function App() {
+    return (
+        &lt;Routes&gt;
+            {/* Public routes */}
+            &lt;Route path="/login" element={&lt;RoleSelector /&gt;} /&gt;
+            &lt;Route path="/owner-login" element={&lt;Login /&gt;} /&gt;
+            
+            {/* Protected routes (require login) */}
+            &lt;Route path="/" element={
+                &lt;ProtectedRoute&gt;
+                    &lt;MainLayout /&gt;
+                &lt;/ProtectedRoute&gt;
+            }&gt;
+                &lt;Route index element={&lt;Dashboard /&gt;} /&gt;
+                &lt;Route path="tenants" element={&lt;Tenants /&gt;} /&gt;
+                &lt;Route path="rent-payments" element={&lt;RentPayments /&gt;} /&gt;
+            &lt;/Route&gt;
+            
+            {/* Catch all - redirect to home */}
+            &lt;Route path="*" element={&lt;Navigate to="/" /&gt;} /&gt;
+        &lt;/Routes&gt;
+    );
+}</code></pre>
+
+    <h3>5.2 Navigation</h3>
+    <pre><code>import { useNavigate, Link, NavLink } from 'react-router-dom';
+
+function Sidebar() {
+    const navigate = useNavigate();
+    
+    return (
+        &lt;nav&gt;
+            {/* Link - simple navigation */}
+            &lt;Link to="/tenants"&gt;Tenants&lt;/Link&gt;
+            
+            {/* NavLink - adds 'active' class when on that page */}
+            &lt;NavLink 
+                to="/dashboard"
+                className={({ isActive }) => isActive ? 'active' : ''}
+            &gt;
+                Dashboard
+            &lt;/NavLink&gt;
+            
+            {/* Programmatic navigation */}
+            &lt;button onClick={() => navigate('/settings')}&gt;
+                Go to Settings
+            &lt;/button&gt;
+        &lt;/nav&gt;
+    );
+}</code></pre>
+
+    <h2>6. CSS Styling</h2>
+
+    <h3>6.1 CSS Variables (Design Tokens)</h3>
+    <pre><code>/* File: src/index.css */
+
+:root {
+    /* Colors */
+    --primary-500: #3b82f6;    /* Main blue */
+    --primary-600: #2563eb;    /* Darker blue */
+    
+    /* Spacing */
+    --spacing-sm: 8px;
+    --spacing-md: 16px;
+    --spacing-lg: 24px;
+    
+    /* Shadows */
+    --shadow-sm: 0 1px 2px rgba(0,0,0,0.1);
+    --shadow-lg: 0 10px 40px rgba(0,0,0,0.2);
+}
+
+/* Use variables */
+.button {
+    background: var(--primary-500);
+    padding: var(--spacing-md);
+    box-shadow: var(--shadow-sm);
+}</code></pre>
+
+    <h3>6.2 CSS per Component</h3>
+    <pre><code>/* File: src/pages/Dashboard.css */
+
+.dashboard-page {
+    padding: 24px;
+}
+
+.dashboard-hero {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    border-radius: 20px;
+    padding: 40px;
+    color: white;
+}
+
+.stat-card {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 16px;
+    padding: 20px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+}</code></pre>
+
+    <h2>7. Actual Code Examples from Project</h2>
+
+    <h3>7.1 Login Page Flow</h3>
+    <pre><code>// File: src/pages/Login.jsx
+
+function Login() {
+    const [email, setEmail] = useState('owner@demo.com');
+    const [password, setPassword] = useState('owner123');
+    const [error, setError] = useState('');
+    const { login } = useAuth();
+    const navigate = useNavigate();
+    
+    const handleSubmit = async (e) => {
+        e.preventDefault();  // Prevent page refresh
+        setError('');
+        
+        // Call login function from AuthContext
+        const result = await login(email, password, 'owner');
+        
+        if (result.success) {
+            navigate('/');  // Go to dashboard
+        } else {
+            setError(result.error);  // Show error
+        }
+    };
+    
+    return (
+        &lt;form onSubmit={handleSubmit}&gt;
+            &lt;input
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="Email"
+            /&gt;
+            
+            &lt;input
+                type="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="Password"
+            /&gt;
+            
+            {error && &lt;p className="error"&gt;{error}&lt;/p&gt;}
+            
+            &lt;button type="submit"&gt;Login&lt;/button&gt;
+        &lt;/form&gt;
+    );
+}</code></pre>
+
+    <div class="nav" style="margin-top: 40px; text-align: center;">
+        <a href="1_Introduction.html">← Part 1: Introduction</a>
+        <a href="3_Backend.html" style="margin-left: 40px;">Part 3: Backend (Python) →</a>
+    </div>
+
+</body>
+
+</html>
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Crawl Up - Part 3: Backend (Python + FastAPI)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            line-height: 1.8;
+            color: #1e293b;
+            background: #fff;
+            padding: 40px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            color: #2563eb;
+            font-size: 32px;
+            margin: 30px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #2563eb;
+        }
+
+        h2 {
+            color: #1d4ed8;
+            font-size: 24px;
+            margin: 30px 0 15px;
+        }
+
+        h3 {
+            color: #3b82f6;
+            font-size: 18px;
+            margin: 20px 0 10px;
+        }
+
+        p,
+        li {
+            margin-bottom: 12px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th,
+        td {
+            border: 1px solid #e2e8f0;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background: #2563eb;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background: #f8fafc;
+        }
+
+        code {
+            background: #f1f5f9;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: Consolas, monospace;
+        }
+
+        pre {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            overflow-x: auto;
+            font-size: 13px;
+        }
+
+        .diagram {
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: Consolas, monospace;
+            font-size: 13px;
+            white-space: pre;
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+
+        .info-box {
+            background: #dbeafe;
+            border-left: 4px solid #2563eb;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .nav {
+            background: #f8fafc;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .nav a {
+            color: #2563eb;
+            text-decoration: none;
+            margin-right: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="nav">
+        <a href="2_Frontend.html">← Part 2</a>
+        <strong>📚 Part 3: Backend (Python + FastAPI)</strong>
+        <a href="4_Database.html" style="float: right;">Part 4 →</a>
+    </div>
+
+    <h1>Part 3: Backend (Python + FastAPI)</h1>
+
+    <h2>1. What is a Backend?</h2>
+    <div class="info-box">
+        <strong>Definition:</strong> The backend is the server-side part of the application that handles business logic,
+        database operations, and serves data to the frontend. Users never see the backend directly - they only see its
+        results.
+    </div>
+
+    <h3>1.1 Backend Responsibilities</h3>
+    <table>
+        <tr>
+            <th>Responsibility</th>
+            <th>Example in Crawl Up</th>
+        </tr>
+        <tr>
+            <td><strong>Data Storage</strong></td>
+            <td>Store tenant info in database</td>
+        </tr>
+        <tr>
+            <td><strong>Data Retrieval</strong></td>
+            <td>Fetch list of all payments</td>
+        </tr>
+        <tr>
+            <td><strong>Business Logic</strong></td>
+            <td>Calculate pending rent amounts</td>
+        </tr>
+        <tr>
+            <td><strong>Authentication</strong></td>
+            <td>Verify login credentials</td>
+        </tr>
+        <tr>
+            <td><strong>Validation</strong></td>
+            <td>Ensure mobile number is 10 digits</td>
+        </tr>
+        <tr>
+            <td><strong>Security</strong></td>
+            <td>Hash passwords, verify JWT tokens</td>
+        </tr>
+    </table>
+
+    <h2>2. What is FastAPI?</h2>
+    <div class="info-box">
+        <strong>Definition:</strong> FastAPI is a modern, high-performance Python web framework for building APIs. It's
+        one of the fastest Python frameworks available.
+    </div>
+
+    <h3>2.1 Why FastAPI over Django?</h3>
+    <table>
+        <tr>
+            <th>Feature</th>
+            <th>FastAPI</th>
+            <th>Django</th>
+        </tr>
+        <tr>
+            <td>Purpose</td>
+            <td>API only</td>
+            <td>Full website + API</td>
+        </tr>
+        <tr>
+            <td>Performance</td>
+            <td>Very fast</td>
+            <td>Moderate</td>
+        </tr>
+        <tr>
+            <td>Code needed</td>
+            <td>Less</td>
+            <td>More</td>
+        </tr>
+        <tr>
+            <td>Auto Documentation</td>
+            <td>Yes (Swagger)</td>
+            <td>No (need plugin)</td>
+        </tr>
+        <tr>
+            <td>Async support</td>
+            <td>Built-in</td>
+            <td>Limited</td>
+        </tr>
+        <tr>
+            <td>Best for</td>
+            <td>React frontends</td>
+            <td>Traditional websites</td>
+        </tr>
+    </table>
+
+    <h2>3. FastAPI Application Structure</h2>
+
+    <h3>3.1 main.py - The Entry Point</h3>
+    <pre><code># File: backend_py/main.py
+
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+
+# Import all routers
+from routers import (
+    auth, properties, floors, rooms, tenants,
+    people, payments, bills, expenses, complaints,
+    approvals, stats
+)
+
+# Create FastAPI application
+app = FastAPI(
+    title="Crawl Up API",
+    description="Rental Management System API",
+    version="1.0.0"
+)
+
+# CORS - Allow frontend to access backend
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:3000"],  # Frontend URL
+    allow_credentials=True,
+    allow_methods=["*"],  # Allow all HTTP methods
+    allow_headers=["*"],  # Allow all headers
+)
+
+# Register routers with prefixes
+app.include_router(auth.router, prefix="/api/auth", tags=["Auth"])
+app.include_router(tenants.router, prefix="/api/tenants", tags=["Tenants"])
+app.include_router(payments.router, prefix="/api/payments", tags=["Payments"])
+# ... more routers
+
+# Health check endpoint
+@app.get("/")
+def root():
+    return {"status": "Crawl Up API is running"}</code></pre>
+
+    <h3>3.2 How Routers Work</h3>
+    <div class="diagram">
+        Request: GET http://localhost:8000/api/tenants
+
+        ┌─────────────────────────┐
+        │ main.py │
+        │ FastAPI Application │
+        └───────────┬─────────────┘
+        │
+        │ Routes to /api/tenants
+        ▼
+        ┌─────────────────────────┐
+        │ routers/tenants.py │
+        │ Tenant Router │
+        └───────────┬─────────────┘
+        │
+        │ Calls function
+        ▼
+        ┌─────────────────────────┐
+        │ def get_tenants(): │
+        │ Returns tenant list │
+        └───────────┬─────────────┘
+        │
+        │ JSON Response
+        ▼
+        ┌─────────────────────────┐
+        │ [{"id":1,"name":...}] │
+        │ Back to Frontend │
+        └─────────────────────────┘
+    </div>
+
+    <h2>4. Creating API Endpoints (CRUD)</h2>
+    <div class="info-box">
+        <strong>CRUD:</strong> Create, Read, Update, Delete - the four basic operations for any data.
+    </div>
+
+    <h3>4.1 Complete Router Example - Tenants</h3>
+    <pre><code># File: backend_py/routers/tenants.py
+
+from fastapi import APIRouter, Depends, HTTPException
+from sqlmodel import Session, select
+from database import get_session
+from models import Tenant
+from pydantic import BaseModel
+from typing import Optional
+
+# Create router instance
+router = APIRouter()
+
+# Pydantic model for creating tenant
+class TenantCreate(BaseModel):
+    name: str
+    mobile: str
+    room_id: int
+    rent: float
+    move_in_date: str
+
+# ========== READ ALL ==========
+@router.get("/")
+def get_all_tenants(session: Session = Depends(get_session)):
+    """Get all tenants from database"""
+    statement = select(Tenant)
+    tenants = session.exec(statement).all()
+    return tenants
+
+# ========== READ ONE ==========
+@router.get("/{tenant_id}")
+def get_tenant(tenant_id: int, session: Session = Depends(get_session)):
+    """Get single tenant by ID"""
+    tenant = session.get(Tenant, tenant_id)
+    if not tenant:
+        raise HTTPException(status_code=404, detail="Tenant not found")
+    return tenant
+
+# ========== CREATE ==========
+@router.post("/")
+def create_tenant(data: TenantCreate, session: Session = Depends(get_session)):
+    """Create new tenant"""
+    tenant = Tenant(
+        name=data.name,
+        mobile=data.mobile,
+        room_id=data.room_id,
+        rent=data.rent,
+        move_in_date=data.move_in_date,
+        status="active"
+    )
+    session.add(tenant)
+    session.commit()
+    session.refresh(tenant)
+    return tenant
+
+# ========== UPDATE ==========
+@router.put("/{tenant_id}")
+def update_tenant(tenant_id: int, data: TenantCreate, 
+                  session: Session = Depends(get_session)):
+    """Update existing tenant"""
+    tenant = session.get(Tenant, tenant_id)
+    if not tenant:
+        raise HTTPException(status_code=404, detail="Tenant not found")
+    
+    tenant.name = data.name
+    tenant.mobile = data.mobile
+    tenant.rent = data.rent
+    # ... update other fields
+    
+    session.add(tenant)
+    session.commit()
+    session.refresh(tenant)
+    return tenant
+
+# ========== DELETE ==========
+@router.delete("/{tenant_id}")
+def delete_tenant(tenant_id: int, session: Session = Depends(get_session)):
+    """Delete tenant"""
+    tenant = session.get(Tenant, tenant_id)
+    if not tenant:
+        raise HTTPException(status_code=404, detail="Tenant not found")
+    
+    session.delete(tenant)
+    session.commit()
+    return {"message": "Tenant deleted successfully"}</code></pre>
+
+    <h3>4.2 HTTP Methods Explained</h3>
+    <table>
+        <tr>
+            <th>Method</th>
+            <th>Purpose</th>
+            <th>Example</th>
+            <th>Has Body?</th>
+        </tr>
+        <tr>
+            <td><code>GET</code></td>
+            <td>Read data</td>
+            <td>GET /api/tenants</td>
+            <td>No</td>
+        </tr>
+        <tr>
+            <td><code>POST</code></td>
+            <td>Create new</td>
+            <td>POST /api/tenants</td>
+            <td>Yes</td>
+        </tr>
+        <tr>
+            <td><code>PUT</code></td>
+            <td>Update all</td>
+            <td>PUT /api/tenants/5</td>
+            <td>Yes</td>
+        </tr>
+        <tr>
+            <td><code>PATCH</code></td>
+            <td>Update part</td>
+            <td>PATCH /api/tenants/5</td>
+            <td>Yes</td>
+        </tr>
+        <tr>
+            <td><code>DELETE</code></td>
+            <td>Remove</td>
+            <td>DELETE /api/tenants/5</td>
+            <td>No</td>
+        </tr>
+    </table>
+
+    <h2>5. Pydantic - Data Validation</h2>
+    <div class="info-box">
+        <strong>Definition:</strong> Pydantic is a Python library that validates data. It ensures data coming into the
+        API is the correct type and format.
+    </div>
+
+    <pre><code># Without Pydantic (dangerous!)
+@router.post("/")
+def create_tenant(data: dict):
+    # What if 'name' is missing? What if 'rent' is a string?
+    # You have to manually check everything!
+    if 'name' not in data:
+        raise Error("Name required")
+    if not isinstance(data['rent'], (int, float)):
+        raise Error("Rent must be number")
+    # ... lots of manual checks
+
+# With Pydantic (safe!)
+class TenantCreate(BaseModel):
+    name: str           # Must be string
+    mobile: str         # Must be string
+    rent: float         # Must be number
+    room_id: int        # Must be integer
+
+@router.post("/")
+def create_tenant(data: TenantCreate):
+    # Pydantic automatically validates!
+    # If invalid, returns 422 error with details
+    return {"name": data.name, "rent": data.rent}</code></pre>
+
+    <h2>6. SQLModel - Database ORM</h2>
+    <div class="info-box">
+        <strong>Definition:</strong> SQLModel is an ORM (Object-Relational Mapping) that lets you work with database
+        tables using Python classes instead of raw SQL.
+    </div>
+
+    <h3>6.1 Model Definition</h3>
+    <pre><code># File: backend_py/models.py
+
+from sqlmodel import SQLModel, Field
+from typing import Optional
+from datetime import datetime
+
+class Tenant(SQLModel, table=True):
+    __tablename__ = "tenants"
+    
+    # Primary key - auto-incremented
+    id: Optional[int] = Field(default=None, primary_key=True)
+    
+    # Required fields
+    name: str
+    mobile: str
+    room_id: int
+    rent: float
+    
+    # Optional fields with defaults
+    status: str = "active"
+    advance_paid: float = 0.0
+    
+    # Timestamps
+    created_at: Optional[datetime] = Field(default_factory=datetime.now)
+    move_in_date: Optional[str] = None</code></pre>
+
+    <h3>6.2 SQL vs SQLModel</h3>
+    <table>
+        <tr>
+            <th>Operation</th>
+            <th>Raw SQL</th>
+            <th>SQLModel (Python)</th>
+        </tr>
+        <tr>
+            <td>Get all</td>
+            <td><code>SELECT * FROM tenants</code></td>
+            <td><code>session.exec(select(Tenant)).all()</code></td>
+        </tr>
+        <tr>
+            <td>Get one</td>
+            <td><code>SELECT * FROM tenants WHERE id=5</code></td>
+            <td><code>session.get(Tenant, 5)</code></td>
+        </tr>
+        <tr>
+            <td>Create</td>
+            <td><code>INSERT INTO tenants (name) VALUES ('John')</code></td>
+            <td><code>session.add(Tenant(name='John'))</code></td>
+        </tr>
+        <tr>
+            <td>Delete</td>
+            <td><code>DELETE FROM tenants WHERE id=5</code></td>
+            <td><code>session.delete(tenant)</code></td>
+        </tr>
+    </table>
+
+    <h2>7. Dependency Injection</h2>
+    <div class="info-box">
+        <strong>Definition:</strong> Dependency Injection is a pattern where dependencies (like database sessions) are
+        passed to functions automatically.
+    </div>
+
+    <pre><code># File: backend_py/database.py
+
+from sqlmodel import create_engine, Session
+
+DATABASE_URL = "mysql+pymysql://root:password@localhost:3306/hyd_house"
+engine = create_engine(DATABASE_URL)
+
+# This function "yields" a session
+def get_session():
+    with Session(engine) as session:
+        yield session  # Give session to route
+        # Session automatically closes after</code></pre>
+
+    <pre><code># Using dependency injection in route
+@router.get("/")
+def get_tenants(session: Session = Depends(get_session)):
+    #            ↑ FastAPI automatically calls get_session()
+    #              and passes the session to this function
+    
+    return session.exec(select(Tenant)).all()</code></pre>
+
+    <h2>8. API Documentation (Swagger)</h2>
+    <p>FastAPI automatically generates interactive API documentation:</p>
+    <ul>
+        <li><strong>Swagger UI:</strong> http://localhost:8000/docs</li>
+        <li><strong>ReDoc:</strong> http://localhost:8000/redoc</li>
+    </ul>
+
+    <div class="diagram">
+        Swagger UI Features:
+        ┌─────────────────────────────────────────────────────────────────────────┐
+        │ Crawl Up API - Swagger Documentation │
+        ├─────────────────────────────────────────────────────────────────────────┤
+        │ │
+        │ ▼ Auth │
+        │ POST /api/auth/login [Try it out] │
+        │ │
+        │ ▼ Tenants │
+        │ GET /api/tenants [Try it out] ← Test endpoints! │
+        │ POST /api/tenants [Try it out] │
+        │ GET /api/tenants/{id} [Try it out] │
+        │ PUT /api/tenants/{id} [Try it out] │
+        │ DELETE /api/tenants/{id} [Try it out] │
+        │ │
+        │ ▼ Payments │
+        │ GET /api/payments [Try it out] │
+        │ POST /api/payments [Try it out] │
+        │ ... │
+        └─────────────────────────────────────────────────────────────────────────┘
+
+        Access at: http://localhost:8000/docs
+    </div>
+
+    <div class="nav" style="margin-top: 40px; text-align: center;">
+        <a href="2_Frontend.html">← Part 2: Frontend</a>
+        <a href="4_Database.html" style="margin-left: 40px;">Part 4: Database →</a>
+    </div>
+
+</body>
+
+</html>
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Crawl Up - Part 4: Database (MySQL)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            line-height: 1.8;
+            color: #1e293b;
+            background: #fff;
+            padding: 40px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            color: #2563eb;
+            font-size: 32px;
+            margin: 30px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #2563eb;
+        }
+
+        h2 {
+            color: #1d4ed8;
+            font-size: 24px;
+            margin: 30px 0 15px;
+        }
+
+        h3 {
+            color: #3b82f6;
+            font-size: 18px;
+            margin: 20px 0 10px;
+        }
+
+        p,
+        li {
+            margin-bottom: 12px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th,
+        td {
+            border: 1px solid #e2e8f0;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background: #2563eb;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background: #f8fafc;
+        }
+
+        code {
+            background: #f1f5f9;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: Consolas, monospace;
+        }
+
+        pre {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            overflow-x: auto;
+            font-size: 13px;
+        }
+
+        .diagram {
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: Consolas, monospace;
+            font-size: 12px;
+            white-space: pre;
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+
+        .info-box {
+            background: #dbeafe;
+            border-left: 4px solid #2563eb;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .nav {
+            background: #f8fafc;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .nav a {
+            color: #2563eb;
+            text-decoration: none;
+            margin-right: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="nav">
+        <a href="3_Backend.html">← Part 3</a>
+        <strong>📚 Part 4: Database (MySQL)</strong>
+        <a href="5_Authentication.html" style="float: right;">Part 5 →</a>
+    </div>
+
+    <h1>Part 4: Database (MySQL)</h1>
+
+    <h2>1. What is a Database?</h2>
+    <div class="info-box">
+        <strong>Definition:</strong> A database is organized storage for data. It stores information in tables (like
+        Excel spreadsheets) and allows you to efficiently search, add, update, and delete data.
+    </div>
+
+    <h3>1.1 Why MySQL?</h3>
+    <table>
+        <tr>
+            <th>Feature</th>
+            <th>Benefit</th>
+        </tr>
+        <tr>
+            <td><strong>Relational</strong></td>
+            <td>Data is organized in related tables</td>
+        </tr>
+        <tr>
+            <td><strong>ACID Compliant</strong></td>
+            <td>Data is always consistent and safe</td>
+        </tr>
+        <tr>
+            <td><strong>Free & Open Source</strong></td>
+            <td>No license cost</td>
+        </tr>
+        <tr>
+            <td><strong>Well Documented</strong></td>
+            <td>Easy to learn</td>
+        </tr>
+        <tr>
+            <td><strong>Widely Used</strong></td>
+            <td>Many tools and resources available</td>
+        </tr>
+    </table>
+
+    <h2>2. Database Structure</h2>
+
+    <h3>2.1 All Tables in Crawl Up</h3>
+    <table>
+        <tr>
+            <th>#</th>
+            <th>Table Name</th>
+            <th>Purpose</th>
+            <th>Key Columns</th>
+        </tr>
+        <tr>
+            <td>1</td>
+            <td><code>users</code></td>
+            <td>Login credentials</td>
+            <td>id, email, password, role</td>
+        </tr>
+        <tr>
+            <td>2</td>
+            <td><code>properties</code></td>
+            <td>Property info</td>
+            <td>id, name, address</td>
+        </tr>
+        <tr>
+            <td>3</td>
+            <td><code>floors</code></td>
+            <td>Floors in buildings</td>
+            <td>id, name, property_id</td>
+        </tr>
+        <tr>
+            <td>4</td>
+            <td><code>rooms</code></td>
+            <td>Individual rooms</td>
+            <td>id, room_number, floor_id</td>
+        </tr>
+        <tr>
+            <td>5</td>
+            <td><code>tenants</code></td>
+            <td>Tenant details</td>
+            <td>id, name, mobile, room_id</td>
+        </tr>
+        <tr>
+            <td>6</td>
+            <td><code>people</code></td>
+            <td>Extra occupants</td>
+            <td>id, name, tenant_id</td>
+        </tr>
+        <tr>
+            <td>7</td>
+            <td><code>payments</code></td>
+            <td>Rent payments</td>
+            <td>id, amount, tenant_id, date</td>
+        </tr>
+        <tr>
+            <td>8</td>
+            <td><code>bills</code></td>
+            <td>Utility bills</td>
+            <td>id, type, amount, room_id</td>
+        </tr>
+        <tr>
+            <td>9</td>
+            <td><code>expenses</code></td>
+            <td>Maintenance costs</td>
+            <td>id, category, amount</td>
+        </tr>
+        <tr>
+            <td>10</td>
+            <td><code>complaints</code></td>
+            <td>Tenant issues</td>
+            <td>id, description, status</td>
+        </tr>
+        <tr>
+            <td>11</td>
+            <td><code>approval_requests</code></td>
+            <td>Pending approvals</td>
+            <td>id, type, status</td>
+        </tr>
+        <tr>
+            <td>12</td>
+            <td><code>settings</code></td>
+            <td>App settings</td>
+            <td>id, key, value</td>
+        </tr>
+        <tr>
+            <td>13</td>
+            <td><code>notices</code></td>
+            <td>Announcements</td>
+            <td>id, title, content</td>
+        </tr>
+        <tr>
+            <td>14</td>
+            <td><code>audit_logs</code></td>
+            <td>Activity history</td>
+            <td>id, action, timestamp</td>
+        </tr>
+    </table>
+
+    <h2>3. Table Relationships</h2>
+    <div class="info-box">
+        <strong>Definition:</strong> Relationships connect tables together using foreign keys. This prevents data
+        duplication and maintains data integrity.
+    </div>
+
+    <h3>3.1 Entity Relationship Diagram</h3>
+    <div class="diagram">
+        ┌─────────────────┐
+        │ PROPERTIES │
+        │─────────────────│
+        │ id (PK) │
+        │ name │
+        │ address │
+        └────────┬────────┘
+        │
+        1 property has many floors
+        │
+        ▼
+        ┌─────────────────┐
+        │ FLOORS │
+        │─────────────────│
+        │ id (PK) │
+        │ floor_number │
+        │ property_id (FK)│───────────┐
+        └────────┬────────┘ │
+        │ │
+        1 floor has many rooms │
+        │ │
+        ▼ │
+        ┌─────────────────┐ │
+        │ ROOMS │ │
+        │─────────────────│ │
+        │ id (PK) │ │
+        │ room_number │ │
+        │ floor_id (FK) │───────────┤
+        │ rent_amount │ │
+        └────────┬────────┘ │
+        │ │
+        ┌──────────────────────────────┼──────────────────────────────┐
+        │ │ │
+        ▼ ▼ ▼
+        ┌─────────────────┐ ┌─────────────────┐ ┌─────────────────┐
+        │ TENANTS │ │ BILLS │ │ COMPLAINTS │
+        │─────────────────│ │─────────────────│ │─────────────────│
+        │ id (PK) │ │ id (PK) │ │ id (PK) │
+        │ name │ │ type │ │ description │
+        │ mobile │ │ amount │ │ status │
+        │ room_id (FK) │ │ room_id (FK) │ │ room_id (FK) │
+        │ rent │ │ month │ │ tenant_id (FK) │
+        └────────┬────────┘ └─────────────────┘ └─────────────────┘
+        │
+        │ 1 tenant has many payments
+        │
+        ▼
+        ┌─────────────────┐
+        │ PAYMENTS │
+        │─────────────────│
+        │ id (PK) │
+        │ amount │
+        │ tenant_id (FK) │
+        │ payment_date │
+        │ month │
+        └─────────────────┘
+
+        PK = Primary Key (unique identifier)
+        FK = Foreign Key (reference to another table)
+    </div>
+
+    <h2>4. SQL Examples</h2>
+
+    <h3>4.1 Creating a Table</h3>
+    <pre><code>-- Create tenants table
+CREATE TABLE tenants (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(100) NOT NULL,
+    mobile VARCHAR(15) NOT NULL,
+    email VARCHAR(100),
+    room_id INT,
+    rent DECIMAL(10,2) DEFAULT 0,
+    advance_paid DECIMAL(10,2) DEFAULT 0,
+    move_in_date DATE,
+    status ENUM('active', 'vacated') DEFAULT 'active',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    
+    -- Foreign key constraint
+    FOREIGN KEY (room_id) REFERENCES rooms(id) ON DELETE SET NULL
+);</code></pre>
+
+    <h3>4.2 Common SQL Operations</h3>
+    <pre><code>-- ========== SELECT (Read) ==========
+
+-- Get all tenants
+SELECT * FROM tenants;
+
+-- Get active tenants only
+SELECT * FROM tenants WHERE status = 'active';
+
+-- Get tenant with room info (JOIN)
+SELECT 
+    t.name AS tenant_name,
+    t.rent,
+    r.room_number,
+    f.floor_number
+FROM tenants t
+LEFT JOIN rooms r ON t.room_id = r.id
+LEFT JOIN floors f ON r.floor_id = f.id
+WHERE t.status = 'active';
+
+-- ========== INSERT (Create) ==========
+
+INSERT INTO tenants (name, mobile, room_id, rent, move_in_date)
+VALUES ('Rahul Sharma', '9876543210', 5, 5000, '2024-01-15');
+
+-- ========== UPDATE ==========
+
+UPDATE tenants
+SET rent = 5500, mobile = '9876543211'
+WHERE id = 10;
+
+-- ========== DELETE ==========
+
+DELETE FROM tenants WHERE id = 10;
+
+-- Soft delete (better practice)
+UPDATE tenants SET status = 'vacated' WHERE id = 10;</code></pre>
+
+    <h3>4.3 Aggregate Queries (Statistics)</h3>
+    <pre><code>-- Total rent expected
+SELECT SUM(rent) AS total_rent FROM tenants WHERE status = 'active';
+
+-- Count tenants per room
+SELECT room_id, COUNT(*) AS tenant_count 
+FROM tenants 
+GROUP BY room_id;
+
+-- Total payments this month
+SELECT SUM(amount) AS total_collected
+FROM payments
+WHERE MONTH(payment_date) = MONTH(CURRENT_DATE)
+  AND YEAR(payment_date) = YEAR(CURRENT_DATE);</code></pre>
+
+    <h2>5. Database Connection in Python</h2>
+
+    <h3>5.1 Connection Configuration</h3>
+    <pre><code># File: backend_py/database.py
+
+from sqlmodel import create_engine, Session
+
+# Connection string format:
+# mysql+pymysql://username:password@host:port/database_name
+
+DATABASE_URL = "mysql+pymysql://root:Sambasiv@1@localhost:3306/hyd_house"
+
+# Create database engine
+engine = create_engine(
+    DATABASE_URL,
+    echo=False,  # Set True to see SQL queries in console
+    pool_pre_ping=True  # Check connection before use
+)
+
+# Session factory - provides database sessions
+def get_session():
+    with Session(engine) as session:
+        yield session</code></pre>
+
+    <h3>5.2 Connection String Breakdown</h3>
+    <div class="diagram">
+        DATABASE_URL = "mysql+pymysql://root:Sambasiv@1@localhost:3306/hyd_house"
+        ──────┬────── ──┬── ─────┬──── ────┬──── ──┬── ────┬────
+        │ │ │ │ │ │
+        │ │ │ │ │ └─ Database name
+        │ │ │ │ └── Port (default 3306)
+        │ │ │ └── Host (localhost = same computer)
+        │ │ └── Password
+        │ └── Username
+        └── Driver (mysql with pymysql connector)
+    </div>
+
+    <h2>6. Data Types Reference</h2>
+    <table>
+        <tr>
+            <th>MySQL Type</th>
+            <th>Python Type</th>
+            <th>Use Case</th>
+        </tr>
+        <tr>
+            <td><code>INT</code></td>
+            <td><code>int</code></td>
+            <td>IDs, counts</td>
+        </tr>
+        <tr>
+            <td><code>VARCHAR(n)</code></td>
+            <td><code>str</code></td>
+            <td>Names, emails</td>
+        </tr>
+        <tr>
+            <td><code>TEXT</code></td>
+            <td><code>str</code></td>
+            <td>Long text, descriptions</td>
+        </tr>
+        <tr>
+            <td><code>DECIMAL(10,2)</code></td>
+            <td><code>float</code></td>
+            <td>Money amounts</td>
+        </tr>
+        <tr>
+            <td><code>DATE</code></td>
+            <td><code>date</code></td>
+            <td>Dates without time</td>
+        </tr>
+        <tr>
+            <td><code>DATETIME</code></td>
+            <td><code>datetime</code></td>
+            <td>Date and time</td>
+        </tr>
+        <tr>
+            <td><code>TIMESTAMP</code></td>
+            <td><code>datetime</code></td>
+            <td>Auto-updating time</td>
+        </tr>
+        <tr>
+            <td><code>BOOLEAN</code></td>
+            <td><code>bool</code></td>
+            <td>True/False flags</td>
+        </tr>
+        <tr>
+            <td><code>ENUM</code></td>
+            <td><code>str</code></td>
+            <td>Fixed choices</td>
+        </tr>
+    </table>
+
+    <div class="nav" style="margin-top: 40px; text-align: center;">
+        <a href="3_Backend.html">← Part 3: Backend</a>
+        <a href="5_Authentication.html" style="margin-left: 40px;">Part 5: Authentication →</a>
+    </div>
+
+</body>
+
+</html>
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Crawl Up - Part 5: Authentication</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            line-height: 1.8;
+            color: #1e293b;
+            background: #fff;
+            padding: 40px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            color: #2563eb;
+            font-size: 32px;
+            margin: 30px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #2563eb;
+        }
+
+        h2 {
+            color: #1d4ed8;
+            font-size: 24px;
+            margin: 30px 0 15px;
+        }
+
+        h3 {
+            color: #3b82f6;
+            font-size: 18px;
+            margin: 20px 0 10px;
+        }
+
+        p,
+        li {
+            margin-bottom: 12px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th,
+        td {
+            border: 1px solid #e2e8f0;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background: #2563eb;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background: #f8fafc;
+        }
+
+        code {
+            background: #f1f5f9;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: Consolas, monospace;
+        }
+
+        pre {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            overflow-x: auto;
+            font-size: 13px;
+        }
+
+        .diagram {
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: Consolas, monospace;
+            font-size: 12px;
+            white-space: pre;
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+
+        .info-box {
+            background: #dbeafe;
+            border-left: 4px solid #2563eb;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .warning-box {
+            background: #fef3c7;
+            border-left: 4px solid #f59e0b;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .danger-box {
+            background: #fee2e2;
+            border-left: 4px solid #ef4444;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .nav {
+            background: #f8fafc;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .nav a {
+            color: #2563eb;
+            text-decoration: none;
+            margin-right: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="nav">
+        <a href="4_Database.html">← Part 4</a>
+        <strong>📚 Part 5: Authentication</strong>
+        <a href="6_DataFlow.html" style="float: right;">Part 6 →</a>
+    </div>
+
+    <h1>Part 5: Authentication (Login & Security)</h1>
+
+    <h2>1. What is Authentication?</h2>
+    <div class="info-box">
+        <strong>Definition:</strong> Authentication is the process of verifying who a user is. It answers the question:
+        "Are you really who you claim to be?"
+    </div>
+
+    <h3>1.1 Authentication vs Authorization</h3>
+    <table>
+        <tr>
+            <th>Concept</th>
+            <th>Question</th>
+            <th>Example</th>
+        </tr>
+        <tr>
+            <td><strong>Authentication</strong></td>
+            <td>Who are you?</td>
+            <td>Login with email/password</td>
+        </tr>
+        <tr>
+            <td><strong>Authorization</strong></td>
+            <td>What can you do?</td>
+            <td>Owner can add tenants, Tenant cannot</td>
+        </tr>
+    </table>
+
+    <h2>2. Password Security with bcrypt</h2>
+
+    <h3>2.1 Why Not Store Plain Passwords?</h3>
+    <div class="danger-box">
+        <strong>NEVER store plain passwords!</strong> If database is hacked, all passwords are exposed.
+    </div>
+
+    <pre><code>-- BAD: Plain text passwords
+INSERT INTO users (email, password) VALUES ('user@demo.com', 'myPassword123');
+
+-- If hacker gets database:
+SELECT * FROM users;
+-- Returns: email = 'user@demo.com', password = 'myPassword123' ← DISASTER!</code></pre>
+
+    <h3>2.2 What is Hashing?</h3>
+    <div class="info-box">
+        <strong>Definition:</strong> Hashing is a one-way transformation. You can turn a password into a hash, but you
+        cannot turn a hash back into a password.
+    </div>
+
+    <div class="diagram">
+        Password Hashing (One-Way):
+
+        "password123" ──────────────► "$2a$10$N9qo8uLOickgx2ZMRZoMy..."
+        ↑ ↑
+        Original Hashed (stored)
+        Password in database
+
+        You CANNOT reverse:
+        "$2a$10$N9qo8uLOickgx2ZMRZoMy..." ─── X ───► "password123"
+    </div>
+
+    <h3>2.3 bcrypt Code</h3>
+    <pre><code># File: backend_py/auth_utils.py
+
+import bcrypt
+
+def hash_password(plain_password: str) -> str:
+    """Convert plain password to hash for storage"""
+    # Generate salt and hash
+    salt = bcrypt.gensalt()  # Random salt
+    hashed = bcrypt.hashpw(plain_password.encode('utf-8'), salt)
+    return hashed.decode('utf-8')
+
+def verify_password(plain_password: str, hashed_password: str) -> bool:
+    """Check if plain password matches stored hash"""
+    try:
+        return bcrypt.checkpw(
+            plain_password.encode('utf-8'),
+            hashed_password.encode('utf-8')
+        )
+    except Exception:
+        return False</code></pre>
+
+    <h3>2.4 How bcrypt Verification Works</h3>
+    <div class="diagram">
+        Login Verification Process:
+
+        1. User enters: "password123"
+        │
+        ▼
+        2. bcrypt hashes it with same salt from stored hash
+        │
+        ▼
+        3. Compare: Generated Hash == Stored Hash?
+        "$2a$10$abc..." "$2a$10$abc..."
+        │
+        ▼
+        4. If match → Login success
+        If not → Login failed
+    </div>
+
+    <h2>3. JWT (JSON Web Tokens)</h2>
+
+    <h3>3.1 What is JWT?</h3>
+    <div class="info-box">
+        <strong>Definition:</strong> JWT is a token that proves a user is logged in. It's like a digital ID card that
+        the frontend sends with every request.
+    </div>
+
+    <h3>3.2 JWT Structure</h3>
+    <div class="diagram">
+        A JWT consists of 3 parts separated by dots (.):
+
+        eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJvd25lckBkZW1vLmNvbSIsInJvbGUiOiJvd25lciIsImV4cCI6MTcwOTQ2NjQwMH0.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c
+        ├──────────────────────────────────┤├────────────────────────────────────────────────────────┤├──────────────────────────────────────────────────────┤
+        HEADER PAYLOAD SIGNATURE
+        (Algorithm) (User Data) (Verification)
+
+        HEADER (Decoded):
+        {
+        "alg": "HS256", ← Algorithm used
+        "typ": "JWT" ← Type of token
+        }
+
+        PAYLOAD (Decoded):
+        {
+        "sub": "owner@demo.com", ← Subject (user email)
+        "role": "owner", ← User role
+        "exp": 1709466400 ← Expiration timestamp
+        }
+
+        SIGNATURE:
+        Created by signing HEADER + PAYLOAD with SECRET_KEY
+        Only server can verify this!
+    </div>
+
+    <h3>3.3 JWT Code</h3>
+    <pre><code># File: backend_py/auth_utils.py
+
+from jose import jwt
+from datetime import datetime, timedelta
+
+SECRET_KEY = "your-secret-key-keep-it-safe"  # Never expose this!
+ALGORITHM = "HS256"
+ACCESS_TOKEN_EXPIRE_MINUTES = 1440  # 24 hours
+
+def create_access_token(data: dict) -> str:
+    """Create a JWT token"""
+    to_encode = data.copy()
+    
+    # Add expiration time
+    expire = datetime.utcnow() + timedelta(minutes=ACCESS_TOKEN_EXPIRE_MINUTES)
+    to_encode.update({"exp": expire})
+    
+    # Create and return token
+    encoded_jwt = jwt.encode(to_encode, SECRET_KEY, algorithm=ALGORITHM)
+    return encoded_jwt
+
+def verify_token(token: str) -> dict:
+    """Verify and decode a JWT token"""
+    try:
+        payload = jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM])
+        return payload
+    except jwt.ExpiredSignatureError:
+        return None  # Token expired
+    except jwt.JWTError:
+        return None  # Invalid token</code></pre>
+
+    <h2>4. Complete Login Flow</h2>
+
+    <h3>4.1 Login Sequence Diagram</h3>
+    <div class="diagram">
+        ┌──────────┐ ┌──────────────┐ ┌──────────────┐ ┌──────────┐
+        │ USER │ │ FRONTEND │ │ BACKEND │ │ DATABASE │
+        └────┬─────┘ └──────┬───────┘ └──────┬───────┘ └────┬─────┘
+        │ │ │ │
+        │ 1. Enter credentials │ │ │
+        │─────────────────────►│ │ │
+        │ │ │ │
+        │ │ 2. POST /api/auth/login│ │
+        │ │ {email, password} │ │
+        │ │───────────────────────►│ │
+        │ │ │ │
+        │ │ │ 3. SELECT user │
+        │ │ │ WHERE email=? │
+        │ │ │─────────────────────►│
+        │ │ │ │
+        │ │ │ 4. Return user data │
+        │ │ │◄─────────────────────│
+        │ │ │ │
+        │ │ │ 5. bcrypt.checkpw() │
+        │ │ │ (verify password) │
+        │ │ │ │
+        │ │ │ 6. If valid: │
+        │ │ │ Generate JWT │
+        │ │ │ │
+        │ │ 7. {token, user} │ │
+        │ │◄───────────────────────│ │
+        │ │ │ │
+        │ │ 8. Store token in │ │
+        │ │ localStorage │ │
+        │ │ │ │
+        │ 9. Redirect to │ │ │
+        │ Dashboard │ │ │
+        │◄─────────────────────│ │ │
+        │ │ │ │
+    </div>
+
+    <h3>4.2 Backend Login Code</h3>
+    <pre><code># File: backend_py/routers/auth.py
+
+from fastapi import APIRouter, HTTPException, status
+from sqlmodel import Session, select
+from database import get_session
+from models import User
+from auth_utils import verify_password, create_access_token
+from pydantic import BaseModel
+
+router = APIRouter()
+
+class LoginRequest(BaseModel):
+    email: str
+    password: str
+    role: str = "owner"
+
+@router.post("/login")
+def login(login_data: LoginRequest, session: Session = Depends(get_session)):
+    # 1. Find user by email
+    statement = select(User).where(User.email == login_data.email)
+    user = session.exec(statement).first()
+    
+    # 2. Check if user exists
+    if not user:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Incorrect email or password"
+        )
+    
+    # 3. Verify password with bcrypt
+    if not verify_password(login_data.password, user.password):
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Incorrect email or password"
+        )
+    
+    # 4. Create JWT token
+    access_token = create_access_token(
+        data={"sub": user.email, "role": user.role}
+    )
+    
+    # 5. Return token and user info
+    return {
+        "token": access_token,
+        "user": {
+            "id": user.id,
+            "name": user.name,
+            "email": user.email,
+            "role": user.role
+        }
+    }</code></pre>
+
+    <h3>4.3 Frontend Login Code</h3>
+    <pre><code>// File: src/context/AuthContext.jsx
+
+const login = async (email, password, role) => {
+    try {
+        // 1. Send login request to backend
+        const response = await fetch('http://localhost:8000/api/auth/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email, password, role })
+        });
+        
+        const data = await response.json();
+        
+        // 2. Check if login successful
+        if (data.token && data.user) {
+            // 3. Store token in localStorage
+            localStorage.setItem('crawlup_token', data.token);
+            localStorage.setItem('crawlup_user', JSON.stringify(data.user));
+            
+            // 4. Update React state
+            setUser(data.user);
+            setIsAuthenticated(true);
+            
+            return { success: true };
+        } else {
+            return { success: false, error: data.detail || 'Login failed' };
+        }
+    } catch (error) {
+        return { success: false, error: error.message };
+    }
+};</code></pre>
+
+    <h2>5. Protected Routes</h2>
+
+    <h3>5.1 Frontend Route Protection</h3>
+    <pre><code>// File: src/App.jsx
+
+function ProtectedRoute({ children, allowedRoles }) {
+    const { isAuthenticated, user } = useAuth();
+    
+    // Not logged in? Go to login page
+    if (!isAuthenticated) {
+        return &lt;Navigate to="/login" /&gt;;
+    }
+    
+    // Wrong role? Go to respective dashboard
+    if (allowedRoles && !allowedRoles.includes(user.role)) {
+        return &lt;Navigate to={user.role === 'tenant' ? '/tenant/dashboard' : '/'} /&gt;;
+    }
+    
+    // Allowed? Show the page
+    return children;
+}
+
+// Usage:
+&lt;Route path="/" element={
+    &lt;ProtectedRoute allowedRoles={['owner']}&gt;
+        &lt;Dashboard /&gt;
+    &lt;/ProtectedRoute&gt;
+} /&gt;</code></pre>
+
+    <h2>6. CORS (Cross-Origin Resource Sharing)</h2>
+    <div class="info-box">
+        <strong>Definition:</strong> CORS is a security feature that controls which websites can access your API.
+        Without it, browsers block requests from different origins.
+    </div>
+
+    <div class="diagram">
+        Without CORS:
+
+        Frontend (localhost:3000) ────X────► Backend (localhost:8000)
+        ↑
+        Browser blocks request!
+        "Cross-origin request blocked"
+
+
+        With CORS Configured:
+
+        Frontend (localhost:3000) ─────────► Backend (localhost:8000)
+        ↑
+        Backend says: "localhost:3000 is allowed"
+        Browser allows request ✓
+    </div>
+
+    <pre><code># CORS Configuration in main.py
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:3000"],  # ← Frontend URL
+    allow_credentials=True,
+    allow_methods=["*"],  # Allow GET, POST, PUT, DELETE
+    allow_headers=["*"],  # Allow all headers
+)</code></pre>
+
+    <div class="nav" style="margin-top: 40px; text-align: center;">
+        <a href="4_Database.html">← Part 4: Database</a>
+        <a href="6_DataFlow.html" style="margin-left: 40px;">Part 6: Data Flow →</a>
+    </div>
+
+</body>
+
+</html>
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Crawl Up - Part 6: Complete Data Flow</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            line-height: 1.8;
+            color: #1e293b;
+            background: #fff;
+            padding: 40px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            color: #2563eb;
+            font-size: 32px;
+            margin: 30px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #2563eb;
+        }
+
+        h2 {
+            color: #1d4ed8;
+            font-size: 24px;
+            margin: 30px 0 15px;
+        }
+
+        h3 {
+            color: #3b82f6;
+            font-size: 18px;
+            margin: 20px 0 10px;
+        }
+
+        p,
+        li {
+            margin-bottom: 12px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th,
+        td {
+            border: 1px solid #e2e8f0;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background: #2563eb;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background: #f8fafc;
+        }
+
+        code {
+            background: #f1f5f9;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: Consolas, monospace;
+        }
+
+        pre {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            overflow-x: auto;
+            font-size: 13px;
+        }
+
+        .diagram {
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: Consolas, monospace;
+            font-size: 12px;
+            white-space: pre;
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+
+        .info-box {
+            background: #dbeafe;
+            border-left: 4px solid #2563eb;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .success-box {
+            background: #dcfce7;
+            border-left: 4px solid #22c55e;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .nav {
+            background: #f8fafc;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .nav a {
+            color: #2563eb;
+            text-decoration: none;
+            margin-right: 20px;
+        }
+
+        .step {
+            background: #f0f9ff;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+
+        .step-num {
+            background: #2563eb;
+            color: white;
+            border-radius: 50%;
+            width: 28px;
+            height: 28px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="nav">
+        <a href="5_Authentication.html">← Part 5</a>
+        <strong>📚 Part 6: Complete Data Flow</strong>
+        <a href="1_Introduction.html" style="float: right;">Back to Start</a>
+    </div>
+
+    <h1>Part 6: Complete Data Flow</h1>
+
+    <h2>1. How Data Moves Through the Application</h2>
+    <div class="info-box">
+        This section shows the complete journey of data from user action to database and back.
+    </div>
+
+    <h2>2. Example 1: Adding a New Tenant</h2>
+
+    <h3>Complete Flow Diagram</h3>
+    <div class="diagram">
+        ┌─────────────────────────────────────────────────────────────────────────────────────┐
+        │ ADDING A NEW TENANT - COMPLETE FLOW │
+        └─────────────────────────────────────────────────────────────────────────────────────┘
+
+        USER BROWSER FRONTEND (React) BACKEND (FastAPI) DATABASE (MySQL)
+        │ │ │ │ │
+        │ 1. Clicks "Add Tenant" │ │ │ │
+        │────────────────────────►│ │ │ │
+        │ │ 2. Modal Opens │ │ │
+        │ │─────────────────────────►│ │ │
+        │ │ │ │ │
+        │ 3. Fills form: │ │ │ │
+        │ Name: "Rahul" │ │ │ │
+        │ Mobile: "9876543210" │ │ │ │
+        │ Rent: 5000 │ │ │ │
+        │────────────────────────►│ │ │ │
+        │ │ 4. React state updates │ │ │
+        │ │─────────────────────────►│ │ │
+        │ │ │ │ │
+        │ 5. Clicks "Save" │ │ │ │
+        │────────────────────────►│ │ │ │
+        │ │ 6. handleSubmit() │ │ │
+        │ │─────────────────────────►│ │ │
+        │ │ │ │ │
+        │ │ │ 7. api.tenants.create() │ │
+        │ │ │────────────────────────────► │ │
+        │ │ │ │ │
+        │ │ │ HTTP POST /api/tenants │ │
+        │ │ │ Body: {name, mobile, ...} │ │
+        │ │ │ │ │
+        │ │ │ │ 8. Validates with │
+        │ │ │ │ Pydantic │
+        │ │ │ │ │
+        │ │ │ │ 9. INSERT INTO tenants │
+        │ │ │ │─────────────────────────►│
+        │ │ │ │ │
+        │ │ │ │ 10. Returns new ID │
+        │ │ │ │◄─────────────────────────│
+        │ │ │ │ │
+        │ │ │ 11. JSON Response │ │
+        │ │ │◄────────────────────────────│ │
+        │ │ │ {id: 45, name: "Rahul"} │ │
+        │ │ │ │ │
+        │ │ │ 12. addTenant() in │ │
+        │ │ │ DataContext │ │
+        │ │ │ Updates local state │ │
+        │ │ │ │ │
+        │ │ 13. UI re-renders │ │ │
+        │ │◄─────────────────────────│ │ │
+        │ │ Table shows new row │ │ │
+        │ │ │ │ │
+        │ 14. Sees success toast │ │ │ │
+        │◄────────────────────────│ │ │ │
+        │ "Tenant added" │ │ │ │
+    </div>
+
+    <h3>Step-by-Step Code</h3>
+
+    <div class="step">
+        <span class="step-num">1-4</span> <strong>User fills form (React State)</strong>
+    </div>
+    <pre><code>// Tenants.jsx
+const [formData, setFormData] = useState({
+    name: '',
+    mobile: '',
+    rent: ''
+});
+
+// Each input updates state
+&lt;input
+    value={formData.name}
+    onChange={(e) => setFormData({...formData, name: e.target.value})}
+/&gt;</code></pre>
+
+    <div class="step">
+        <span class="step-num">5-6</span> <strong>Form Submit Handler</strong>
+    </div>
+    <pre><code>// Tenants.jsx
+const handleSubmit = async (e) => {
+    e.preventDefault();  // Prevent page refresh
+    
+    const result = await addTenant({
+        name: formData.name,
+        mobile: formData.mobile,
+        rent: parseFloat(formData.rent),
+        room_id: selectedRoom.id
+    });
+    
+    if (result.success) {
+        showToast('Tenant added successfully!');
+        closeModal();
+    }
+};</code></pre>
+
+    <div class="step">
+        <span class="step-num">7</span> <strong>API Call (api.js)</strong>
+    </div>
+    <pre><code>// api.js
+export const tenantsAPI = {
+    create: async (data) => {
+        const response = await fetch(`${BASE_URL}/api/tenants`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${getToken()}`
+            },
+            body: JSON.stringify({
+                name: data.name,
+                mobile: data.mobile,
+                room_id: data.roomId,
+                rent: data.rent
+            })
+        });
+        return response.json();
+    }
+};</code></pre>
+
+    <div class="step">
+        <span class="step-num">8</span> <strong>Backend Validation (Pydantic)</strong>
+    </div>
+    <pre><code># routers/tenants.py
+class TenantCreate(BaseModel):
+    name: str             # ← Must be string
+    mobile: str           # ← Must be string
+    room_id: int          # ← Must be integer
+    rent: float           # ← Must be number
+
+# If validation fails, automatic 422 error returned</code></pre>
+
+    <div class="step">
+        <span class="step-num">9-10</span> <strong>Database Insert (SQLModel)</strong>
+    </div>
+    <pre><code># routers/tenants.py
+@router.post("/")
+def create_tenant(data: TenantCreate, session: Session = Depends(get_session)):
+    tenant = Tenant(**data.dict())
+    session.add(tenant)      # Add to session
+    session.commit()         # Save to database
+    session.refresh(tenant)  # Get the new ID
+    return tenant            # Return with ID</code></pre>
+
+    <div class="step">
+        <span class="step-num">11-12</span> <strong>Update React State (DataContext)</strong>
+    </div>
+    <pre><code>// DataContext.jsx
+const addTenant = async (tenantData) => {
+    const newTenant = await tenantsAPI.create(tenantData);
+    
+    // Update local state (adds to existing array)
+    setTenants(prev => [...prev, newTenant]);
+    
+    // Update room status to occupied
+    updateRoomStatus(tenantData.roomId, 'occupied');
+    
+    return { success: true, data: newTenant };
+};</code></pre>
+
+    <div class="step">
+        <span class="step-num">13-14</span> <strong>UI Update (Automatic with React)</strong>
+    </div>
+    <pre><code>// Tenants.jsx
+// Because 'tenants' state changed, component re-renders automatically
+
+return (
+    &lt;table&gt;
+        {tenants.map(tenant => (
+            &lt;tr key={tenant.id}&gt;
+                &lt;td&gt;{tenant.name}&lt;/td&gt;
+                &lt;td&gt;{tenant.mobile}&lt;/td&gt;
+                &lt;td&gt;₹{tenant.rent}&lt;/td&gt;
+            &lt;/tr&gt;
+        ))}
+    &lt;/table&gt;
+);
+// New tenant appears in table automatically!</code></pre>
+
+    <h2>3. Example 2: Loading Dashboard Data</h2>
+
+    <h3>Data Fetching on Page Load</h3>
+    <div class="diagram">
+        Application Startup:
+
+        1. User opens http://localhost:3000
+        │
+        ▼
+        2. main.jsx renders App inside DataProvider
+        │
+        ▼
+        3. DataProvider useEffect runs
+        ┌────────────────────────────────────────────────────────────────┐
+        │ useEffect(() => { │
+        │ fetchAllData(); ← Called once on mount │
+        │ }, []); │
+        └────────────────────────────────────────────────────────────────┘
+        │
+        ▼
+        4. fetchAllData() makes PARALLEL API calls:
+        ┌─────────────────┬─────────────────┬─────────────────┐
+        │ GET /properties │ GET /floors │ GET /rooms │
+        │ GET /tenants │ GET /payments │ GET /bills │
+        │ GET /expenses │ GET /complaints │ GET /people │
+        └─────────────────┴─────────────────┴─────────────────┘
+        │
+        ▼
+        5. All responses received - State updated:
+        ┌────────────────────────────────────────────────────────────────┐
+        │ setProperties(data[0]) │
+        │ setFloors(data[1]) │
+        │ setRooms(data[2]) │
+        │ setTenants(data[3]) │
+        │ ... │
+        │ setLoading(false) ← Loading complete │
+        └────────────────────────────────────────────────────────────────┘
+        │
+        ▼
+        6. Dashboard renders with data
+    </div>
+
+    <h3>Data Fetching Code</h3>
+    <pre><code>// DataContext.jsx
+
+const fetchAllData = async () => {
+    setLoading(true);
+    try {
+        // Parallel requests with Promise.all
+        const [
+            propertiesData,
+            floorsData,
+            roomsData,
+            tenantsData,
+            paymentsData,
+            billsData,
+            expensesData,
+            complaintsData,
+            peopleData
+        ] = await Promise.all([
+            propertiesAPI.getAll(),
+            floorsAPI.getAll(),
+            roomsAPI.getAll(),
+            tenantsAPI.getAll(),
+            paymentsAPI.getAll(),
+            billsAPI.getAll(),
+            expensesAPI.getAll(),
+            complaintsAPI.getAll(),
+            peopleAPI.getAll()
+        ]);
+
+        // Update all states
+        setProperties(propertiesData);
+        setFloors(floorsData);
+        setRooms(roomsData);
+        setTenants(tenantsData);
+        setPayments(paymentsData);
+        setBills(billsData);
+        setExpenses(expensesData);
+        setComplaints(complaintsData);
+        setPeople(peopleData);
+        
+    } catch (error) {
+        console.error('Error fetching data:', error);
+    } finally {
+        setLoading(false);
+    }
+};
+
+// Run once when component mounts
+useEffect(() => {
+    fetchAllData();
+}, []);</code></pre>
+
+    <h2>4. Data Transformation</h2>
+    <div class="info-box">
+        Data often needs to be transformed between frontend (camelCase) and backend (snake_case) formats.
+    </div>
+
+    <div class="diagram">
+        Data Naming Convention:
+
+        Frontend (JavaScript) Backend (Python)
+        ───────────────────── ─────────────────
+        roomId ─► room_id
+        moveInDate ─► move_in_date
+        advancePaid ─► advance_paid
+
+        JavaScript convention: Python convention:
+        camelCase snake_case
+    </div>
+
+    <pre><code>// api.js - Transform functions
+
+// JavaScript to Python (sending)
+const toSnakeCase = (data) => ({
+    room_id: data.roomId,
+    move_in_date: data.moveInDate,
+    advance_paid: data.advancePaid
+});
+
+// Python to JavaScript (receiving)
+const toCamelCase = (data) => ({
+    roomId: data.room_id,
+    moveInDate: data.move_in_date,
+    advancePaid: data.advance_paid
+});</code></pre>
+
+    <h2>5. Error Handling Flow</h2>
+
+    <div class="diagram">
+        When an error occurs:
+
+        User Action
+        │
+        ▼
+        API Request ──────────────────────────────────────► Backend
+        │ │
+        │ │ Error occurs
+        │ │ (validation, DB error, etc.)
+        │ │
+        │ Error Response (status 400/401/500) │
+        │◄──────────────────────────────────────────────── │
+        │ { "detail": "Mobile number must be 10 digits" }
+        │
+        ▼
+        Frontend Catches Error
+        │
+        ├──► Show toast: "Error: Mobile number must be 10 digits"
+        │
+        └──► Keep form open for user to fix
+    </div>
+
+    <h2>6. Summary: Complete Request Lifecycle</h2>
+
+    <div class="success-box">
+        <strong>Every user action follows this pattern:</strong><br>
+        User Action → React Event Handler → API Call → FastAPI Route → SQLModel → MySQL → Response → Update State →
+        Re-render UI
+    </div>
+
+    <table>
+        <tr>
+            <th>Step</th>
+            <th>Location</th>
+            <th>Technology</th>
+            <th>What Happens</th>
+        </tr>
+        <tr>
+            <td>1</td>
+            <td>Browser</td>
+            <td>HTML/CSS</td>
+            <td>User clicks/types</td>
+        </tr>
+        <tr>
+            <td>2</td>
+            <td>Component</td>
+            <td>React</td>
+            <td>Event handler runs</td>
+        </tr>
+        <tr>
+            <td>3</td>
+            <td>DataContext</td>
+            <td>React</td>
+            <td>Calls API function</td>
+        </tr>
+        <tr>
+            <td>4</td>
+            <td>api.js</td>
+            <td>JavaScript</td>
+            <td>HTTP request sent</td>
+        </tr>
+        <tr>
+            <td>5</td>
+            <td>Network</td>
+            <td>HTTP</td>
+            <td>Data travels to server</td>
+        </tr>
+        <tr>
+            <td>6</td>
+            <td>main.py</td>
+            <td>FastAPI</td>
+            <td>Routes request</td>
+        </tr>
+        <tr>
+            <td>7</td>
+            <td>router</td>
+            <td>FastAPI</td>
+            <td>Pydantic validates</td>
+        </tr>
+        <tr>
+            <td>8</td>
+            <td>router</td>
+            <td>SQLModel</td>
+            <td>Database operation</td>
+        </tr>
+        <tr>
+            <td>9</td>
+            <td>MySQL</td>
+            <td>SQL</td>
+            <td>Data stored/retrieved</td>
+        </tr>
+        <tr>
+            <td>10</td>
+            <td>router</td>
+            <td>FastAPI</td>
+            <td>JSON response created</td>
+        </tr>
+        <tr>
+            <td>11</td>
+            <td>Network</td>
+            <td>HTTP</td>
+            <td>Response travels back</td>
+        </tr>
+        <tr>
+            <td>12</td>
+            <td>api.js</td>
+            <td>JavaScript</td>
+            <td>Parse response</td>
+        </tr>
+        <tr>
+            <td>13</td>
+            <td>DataContext</td>
+            <td>React</td>
+            <td>Update state</td>
+        </tr>
+        <tr>
+            <td>14</td>
+            <td>Component</td>
+            <td>React</td>
+            <td>Re-render with new data</td>
+        </tr>
+        <tr>
+            <td>15</td>
+            <td>Browser</td>
+            <td>HTML/CSS</td>
+            <td>User sees result</td>
+        </tr>
+    </table>
+
+    <div class="nav" style="margin-top: 40px; text-align: center; background: #dbeafe; padding: 30px;">
+        <p style="margin-bottom: 15px; font-size: 18px; color: #1d4ed8;"><strong>🎉 Congratulations!</strong></p>
+        <p>You've completed the complete technical documentation of Crawl Up!</p>
+        <p style="margin-top: 15px;">
+            <a href="1_Introduction.html">📖 Start from Beginning</a>
+        </p>
+    </div>
+
+</body>
+
+</html>

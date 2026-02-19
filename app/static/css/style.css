@@ -1181,7 +1181,14 @@ tbody tr:hover {
     }
 
     .footer-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+    }
+
+    .footer-brand,
+    .footer-col-contact,
+    .footer-col-powered {
+        grid-column: 1 / -1;
     }
 
     .admin-sidebar {

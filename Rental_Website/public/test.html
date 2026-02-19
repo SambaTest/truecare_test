@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>API Test</title>
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        .success { color: green; }
+        .error { color: red; }
+        pre { background: #f5f5f5; padding: 10px; overflow: auto; }
+    </style>
+</head>
+<body>
+    <h1>API Connection Test</h1>
+    <div id="results"></div>
+    
+    <script>
+        const API = 'http://localhost:8000/api';
+        const results = document.getElementById('results');
+        
+        async function testEndpoint(name, url) {
+            const div = document.createElement('div');
+            div.innerHTML = `<strong>${name}:</strong> Testing...`;
+            results.appendChild(div);
+            
+            try {
+                const response = await fetch(url);
+                const data = await response.json();
+                div.innerHTML = `<strong class="success">${name}:</strong> ✅ OK (${response.status}) - ${Array.isArray(data) ? data.length + ' items' : 'object'}`;
+            } catch (error) {
+                div.innerHTML = `<strong class="error">${name}:</strong> ❌ FAILED - ${error.message}`;
+            }
+        }
+        
+        async function runTests() {
+            await testEndpoint('Properties', `${API}/properties/`);
+            await testEndpoint('Floors', `${API}/floors/`);
+            await testEndpoint('Rooms', `${API}/rooms/`);
+            await testEndpoint('Tenants', `${API}/tenants/`);
+            await testEndpoint('Payments', `${API}/payments/`);
+            await testEndpoint('Bills', `${API}/bills/`);
+            await testEndpoint('People', `${API}/people/`);
+            await testEndpoint('Expenses', `${API}/expenses/`);
+            await testEndpoint('Complaints', `${API}/complaints/`);
+            await testEndpoint('Approvals', `${API}/approvals/`);
+            await testEndpoint('Settings', `${API}/stats/settings`);
+            await testEndpoint('Notices', `${API}/stats/notices`);
+            await testEndpoint('Audit Logs', `${API}/stats/audit-logs`);
+        }
+        
+        runTests();
+    </script>
+</body>
+</html>
+</CodeContent>
+<parameter name="EmptyFile">false

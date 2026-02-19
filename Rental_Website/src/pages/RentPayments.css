@@ -1,0 +1,787 @@
+/* ============================================
+   RENT & PAYMENTS - PREMIUM UI DESIGN
+   ============================================ */
+
+/* Page Container */
+.rent-payments-page {
+    padding: var(--space-6);
+    min-height: 100vh;
+    background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 50%, #f1f5f9 100%);
+}
+
+/* ============================================
+   HERO HEADER SECTION
+   ============================================ */
+.rent-hero {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f857a6 100%);
+    border-radius: 24px;
+    padding: 32px;
+    margin-bottom: 32px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(102, 126, 234, 0.3);
+}
+
+.rent-hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 60%);
+    animation: shimmer 15s linear infinite;
+}
+
+@keyframes shimmer {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+.rent-hero-content {
+    position: relative;
+    z-index: 1;
+}
+
+.rent-hero-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 72px;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.rent-hero h1 {
+    font-size: 2rem;
+    font-weight: 800;
+    color: white;
+    margin: 0;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.rent-hero p {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 1rem;
+    margin: 4px 0 0 0;
+}
+
+/* Month Navigator */
+.month-nav {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    padding: 8px;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.month-nav button {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+}
+
+.month-nav button:hover {
+    background: rgba(255, 255, 255, 0.35);
+    transform: scale(1.05);
+}
+
+.month-nav span {
+    color: white;
+    font-weight: 700;
+    font-size: 1.125rem;
+    min-width: 150px;
+    text-align: center;
+}
+
+/* ============================================
+   SUMMARY STATS CARDS
+   ============================================ */
+.summary-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.stat-card {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 24px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, var(--stat-color-start), var(--stat-color-end));
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
+}
+
+.stat-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--stat-color-start), var(--stat-color-end));
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.stat-icon svg {
+    width: 28px;
+    height: 28px;
+    color: white;
+}
+
+.stat-content {
+    flex: 1;
+}
+
+.stat-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #64748b;
+    margin-bottom: 4px;
+}
+
+.stat-value {
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: #1e293b;
+    line-height: 1.1;
+}
+
+.stat-subtext {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.7);
+    margin-top: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Stat Card Variants */
+.stat-card.expected {
+    --stat-color-start: #667eea;
+    --stat-color-end: #764ba2;
+}
+
+.stat-card.collected {
+    --stat-color-start: #10b981;
+    --stat-color-end: #059669;
+}
+
+.stat-card.pending {
+    --stat-color-start: #f59e0b;
+    --stat-color-end: #d97706;
+}
+
+.stat-card.rate {
+    --stat-color-start: #8b5cf6;
+    --stat-color-end: #6366f1;
+}
+
+/* ============================================
+   COLLECTION SECTION
+   ============================================ */
+.collection-section {
+    background: white;
+    border-radius: 24px;
+    padding: 28px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.06);
+    border: 1px solid #e2e8f0;
+}
+
+.collection-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+}
+
+.collection-header h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #1e293b;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.collection-header h2 span {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.collection-actions {
+    display: flex;
+    gap: 12px;
+}
+
+/* ============================================
+   ROOM CARDS GRID
+   ============================================ */
+.room-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+    gap: 24px;
+}
+
+/* Individual Room Card */
+.room-card {
+    background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid #e2e8f0;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+}
+
+.room-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.1);
+    border-color: #c7d2fe;
+}
+
+/* Card Header */
+.room-card-header {
+    background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+    /* Vibrant Purple-Indigo */
+    padding: 20px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.room-info {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.room-number {
+    width: 52px;
+    height: 52px;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(8px);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 1.25rem;
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.room-details h3 {
+    color: white;
+    font-size: 1.125rem;
+    font-weight: 700;
+    margin: 0 0 2px 0;
+}
+
+.room-details p {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.875rem;
+    margin: 0;
+}
+
+.total-due-badge {
+    background: rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(8px);
+    padding: 10px 18px;
+    border-radius: 12px;
+    text-align: right;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.total-due-badge span {
+    display: block;
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.7);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.total-due-badge strong {
+    font-size: 1.25rem;
+    color: white;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.total-due-badge.all-paid {
+    background: rgba(16, 185, 129, 0.3);
+}
+
+.total-due-badge.all-paid strong {
+    color: #6ee7b7;
+}
+
+/* Card Body */
+.room-card-body {
+    padding: 24px;
+}
+
+/* Payment Sections */
+.payment-sections {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.payment-box {
+    background: linear-gradient(135deg, #ffffff 0%, #eff6ff 100%);
+    border-radius: 16px;
+    padding: 18px;
+    border: 1px solid #dae4f5;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+}
+
+.payment-box:hover {
+    background: #f1f5f9;
+    border-color: #c7d2fe;
+}
+
+.payment-box-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+}
+
+.payment-box-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.payment-box-title svg {
+    width: 20px;
+    height: 20px;
+}
+
+.payment-box-title span {
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: #475569;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* Status Badges */
+.status-badge {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.status-badge.paid {
+    background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+    color: #047857;
+}
+
+.status-badge.partial {
+    background: linear-gradient(135deg, #fef3c7, #fde68a);
+    color: #b45309;
+}
+
+.status-badge.pending,
+.status-badge.due {
+    background: linear-gradient(135deg, #fee2e2, #fecaca);
+    color: #dc2626;
+}
+
+.status-badge.not-generated {
+    background: linear-gradient(135deg, #e2e8f0, #cbd5e1);
+    color: #64748b;
+}
+
+/* Amount Display */
+.amount-display {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.amount-display .amount {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #1e293b;
+}
+
+.amount-display .of-total {
+    font-size: 0.85rem;
+    color: #94a3b8;
+}
+
+.amount-display.paid .amount {
+    color: #059669;
+}
+
+/* Bill Breakdown */
+.bill-breakdown {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.bill-item {
+    background: white;
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 0.75rem;
+    color: #64748b;
+    border: 1px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.bill-item .bill-icon {
+    font-size: 0.9rem;
+}
+
+.bill-item strong {
+    color: #475569;
+}
+
+/* Action Buttons */
+.payment-box .btn {
+    width: 100%;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: none;
+}
+
+.btn-collect {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.35);
+}
+
+.btn-collect:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.45);
+}
+
+.btn-generate {
+    background: linear-gradient(135deg, #94a3b8, #64748b);
+    color: white;
+}
+
+.btn-generate:hover {
+    background: linear-gradient(135deg, #64748b, #475569);
+    transform: translateY(-2px);
+}
+
+.btn-completed {
+    background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+    color: #047857;
+    cursor: default;
+}
+
+/* Card Footer */
+.room-card-footer {
+    padding: 16px 24px;
+    background: linear-gradient(to right, #f8fafc, #f1f5f9);
+    border-top: 1px solid #e2e8f0;
+    display: flex;
+    justify-content: center;
+}
+
+.btn-collect-all {
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: white;
+    padding: 12px 28px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: none;
+    box-shadow: 0 6px 20px rgba(16, 185, 129, 0.35);
+}
+
+.btn-collect-all:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(16, 185, 129, 0.45);
+}
+
+.btn-all-paid {
+    background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+    color: #047857;
+    cursor: default;
+    box-shadow: none;
+}
+
+/* ============================================
+   EMPTY STATE
+   ============================================ */
+.empty-state {
+    text-align: center;
+    padding: 80px 40px;
+    background: linear-gradient(145deg, #f8fafc, #f1f5f9);
+    border-radius: 24px;
+    border: 2px dashed #e2e8f0;
+}
+
+.empty-state-icon {
+    width: 100px;
+    height: 100px;
+    margin: 0 auto 24px;
+    background: linear-gradient(135deg, #e2e8f0, #cbd5e1);
+    border-radius: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.empty-state-icon svg {
+    width: 50px;
+    height: 50px;
+    color: #94a3b8;
+}
+
+.empty-state h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #475569;
+    margin-bottom: 8px;
+}
+
+.empty-state p {
+    color: #94a3b8;
+    font-size: 1rem;
+}
+
+/* ============================================
+   MODALS (Keep existing styles)
+   ============================================ */
+.modal-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.modal-form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 8px;
+    padding-top: 16px;
+    border-top: 1px solid #e2e8f0;
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+@media (max-width: 1200px) {
+    .summary-stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 900px) {
+    .room-cards-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .rent-hero-top {
+        flex-direction: column;
+        gap: 20px;
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 640px) {
+    .rent-payments-page {
+        padding: var(--space-4);
+    }
+
+    .summary-stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .payment-sections {
+        grid-template-columns: 1fr;
+    }
+
+    .stat-card {
+        padding: 18px;
+    }
+
+    .stat-icon {
+        width: 50px;
+        height: 50px;
+    }
+
+    .stat-value {
+        font-size: 1.5rem;
+    }
+}
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.room-card {
+    animation: fadeInUp 0.5s ease forwards;
+}
+
+.room-card:nth-child(1) {
+    animation-delay: 0.05s;
+}
+
+.room-card:nth-child(2) {
+    animation-delay: 0.1s;
+}
+
+.room-card:nth-child(3) {
+    animation-delay: 0.15s;
+}
+
+.room-card:nth-child(4) {
+    animation-delay: 0.2s;
+}
+
+.room-card:nth-child(5) {
+    animation-delay: 0.25s;
+}
+
+.room-card:nth-child(6) {
+    animation-delay: 0.3s;
+}
+
+.stat-card {
+    animation: fadeInUp 0.4s ease forwards;
+}
+
+.stat-card:nth-child(1) {
+    animation-delay: 0s;
+}
+
+.stat-card:nth-child(2) {
+    animation-delay: 0.08s;
+}
+
+.stat-card:nth-child(3) {
+    animation-delay: 0.16s;
+}
+
+.stat-card:nth-child(4) {
+    animation-delay: 0.24s;
+}
+
+/* ============================================
+   UTILITY CLASSES
+   ============================================ */
+.flex {
+    display: flex;
+}
+
+.items-center {
+    align-items: center;
+}
+
+.justify-between {
+    justify-content: space-between;
+}
+
+.gap-2 {
+    gap: 8px;
+}
+
+.gap-3 {
+    gap: 12px;
+}
+
+.gap-4 {
+    gap: 16px;
+}
+
+.text-sm {
+    font-size: 0.875rem;
+}
+
+.font-medium {
+    font-weight: 500;
+}
+
+.font-bold {
+    font-weight: 700;
+}

@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Crawl Up - Part 4: Database (MySQL)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            line-height: 1.8;
+            color: #1e293b;
+            background: #fff;
+            padding: 40px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            color: #2563eb;
+            font-size: 32px;
+            margin: 30px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #2563eb;
+        }
+
+        h2 {
+            color: #1d4ed8;
+            font-size: 24px;
+            margin: 30px 0 15px;
+        }
+
+        h3 {
+            color: #3b82f6;
+            font-size: 18px;
+            margin: 20px 0 10px;
+        }
+
+        p,
+        li {
+            margin-bottom: 12px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th,
+        td {
+            border: 1px solid #e2e8f0;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background: #2563eb;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background: #f8fafc;
+        }
+
+        code {
+            background: #f1f5f9;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: Consolas, monospace;
+        }
+
+        pre {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            overflow-x: auto;
+            font-size: 13px;
+        }
+
+        .diagram {
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: Consolas, monospace;
+            font-size: 12px;
+            white-space: pre;
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+
+        .info-box {
+            background: #dbeafe;
+            border-left: 4px solid #2563eb;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .nav {
+            background: #f8fafc;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .nav a {
+            color: #2563eb;
+            text-decoration: none;
+            margin-right: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="nav">
+        <a href="3_Backend.html">← Part 3</a>
+        <strong>📚 Part 4: Database (MySQL)</strong>
+        <a href="5_Authentication.html" style="float: right;">Part 5 →</a>
+    </div>
+
+    <h1>Part 4: Database (MySQL)</h1>
+
+    <h2>1. What is a Database?</h2>
+    <div class="info-box">
+        <strong>Definition:</strong> A database is organized storage for data. It stores information in tables (like
+        Excel spreadsheets) and allows you to efficiently search, add, update, and delete data.
+    </div>
+
+    <h3>1.1 Why MySQL?</h3>
+    <table>
+        <tr>
+            <th>Feature</th>
+            <th>Benefit</th>
+        </tr>
+        <tr>
+            <td><strong>Relational</strong></td>
+            <td>Data is organized in related tables</td>
+        </tr>
+        <tr>
+            <td><strong>ACID Compliant</strong></td>
+            <td>Data is always consistent and safe</td>
+        </tr>
+        <tr>
+            <td><strong>Free & Open Source</strong></td>
+            <td>No license cost</td>
+        </tr>
+        <tr>
+            <td><strong>Well Documented</strong></td>
+            <td>Easy to learn</td>
+        </tr>
+        <tr>
+            <td><strong>Widely Used</strong></td>
+            <td>Many tools and resources available</td>
+        </tr>
+    </table>
+
+    <h2>2. Database Structure</h2>
+
+    <h3>2.1 All Tables in Crawl Up</h3>
+    <table>
+        <tr>
+            <th>#</th>
+            <th>Table Name</th>
+            <th>Purpose</th>
+            <th>Key Columns</th>
+        </tr>
+        <tr>
+            <td>1</td>
+            <td><code>users</code></td>
+            <td>Login credentials</td>
+            <td>id, email, password, role</td>
+        </tr>
+        <tr>
+            <td>2</td>
+            <td><code>properties</code></td>
+            <td>Property info</td>
+            <td>id, name, address</td>
+        </tr>
+        <tr>
+            <td>3</td>
+            <td><code>floors</code></td>
+            <td>Floors in buildings</td>
+            <td>id, name, property_id</td>
+        </tr>
+        <tr>
+            <td>4</td>
+            <td><code>rooms</code></td>
+            <td>Individual rooms</td>
+            <td>id, room_number, floor_id</td>
+        </tr>
+        <tr>
+            <td>5</td>
+            <td><code>tenants</code></td>
+            <td>Tenant details</td>
+            <td>id, name, mobile, room_id</td>
+        </tr>
+        <tr>
+            <td>6</td>
+            <td><code>people</code></td>
+            <td>Extra occupants</td>
+            <td>id, name, tenant_id</td>
+        </tr>
+        <tr>
+            <td>7</td>
+            <td><code>payments</code></td>
+            <td>Rent payments</td>
+            <td>id, amount, tenant_id, date</td>
+        </tr>
+        <tr>
+            <td>8</td>
+            <td><code>bills</code></td>
+            <td>Utility bills</td>
+            <td>id, type, amount, room_id</td>
+        </tr>
+        <tr>
+            <td>9</td>
+            <td><code>expenses</code></td>
+            <td>Maintenance costs</td>
+            <td>id, category, amount</td>
+        </tr>
+        <tr>
+            <td>10</td>
+            <td><code>complaints</code></td>
+            <td>Tenant issues</td>
+            <td>id, description, status</td>
+        </tr>
+        <tr>
+            <td>11</td>
+            <td><code>approval_requests</code></td>
+            <td>Pending approvals</td>
+            <td>id, type, status</td>
+        </tr>
+        <tr>
+            <td>12</td>
+            <td><code>settings</code></td>
+            <td>App settings</td>
+            <td>id, key, value</td>
+        </tr>
+        <tr>
+            <td>13</td>
+            <td><code>notices</code></td>
+            <td>Announcements</td>
+            <td>id, title, content</td>
+        </tr>
+        <tr>
+            <td>14</td>
+            <td><code>audit_logs</code></td>
+            <td>Activity history</td>
+            <td>id, action, timestamp</td>
+        </tr>
+    </table>
+
+    <h2>3. Table Relationships</h2>
+    <div class="info-box">
+        <strong>Definition:</strong> Relationships connect tables together using foreign keys. This prevents data
+        duplication and maintains data integrity.
+    </div>
+
+    <h3>3.1 Entity Relationship Diagram</h3>
+    <div class="diagram">
+        ┌─────────────────┐
+        │ PROPERTIES │
+        │─────────────────│
+        │ id (PK) │
+        │ name │
+        │ address │
+        └────────┬────────┘
+        │
+        1 property has many floors
+        │
+        ▼
+        ┌─────────────────┐
+        │ FLOORS │
+        │─────────────────│
+        │ id (PK) │
+        │ floor_number │
+        │ property_id (FK)│───────────┐
+        └────────┬────────┘ │
+        │ │
+        1 floor has many rooms │
+        │ │
+        ▼ │
+        ┌─────────────────┐ │
+        │ ROOMS │ │
+        │─────────────────│ │
+        │ id (PK) │ │
+        │ room_number │ │
+        │ floor_id (FK) │───────────┤
+        │ rent_amount │ │
+        └────────┬────────┘ │
+        │ │
+        ┌──────────────────────────────┼──────────────────────────────┐
+        │ │ │
+        ▼ ▼ ▼
+        ┌─────────────────┐ ┌─────────────────┐ ┌─────────────────┐
+        │ TENANTS │ │ BILLS │ │ COMPLAINTS │
+        │─────────────────│ │─────────────────│ │─────────────────│
+        │ id (PK) │ │ id (PK) │ │ id (PK) │
+        │ name │ │ type │ │ description │
+        │ mobile │ │ amount │ │ status │
+        │ room_id (FK) │ │ room_id (FK) │ │ room_id (FK) │
+        │ rent │ │ month │ │ tenant_id (FK) │
+        └────────┬────────┘ └─────────────────┘ └─────────────────┘
+        │
+        │ 1 tenant has many payments
+        │
+        ▼
+        ┌─────────────────┐
+        │ PAYMENTS │
+        │─────────────────│
+        │ id (PK) │
+        │ amount │
+        │ tenant_id (FK) │
+        │ payment_date │
+        │ month │
+        └─────────────────┘
+
+        PK = Primary Key (unique identifier)
+        FK = Foreign Key (reference to another table)
+    </div>
+
+    <h2>4. SQL Examples</h2>
+
+    <h3>4.1 Creating a Table</h3>
+    <pre><code>-- Create tenants table
+CREATE TABLE tenants (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(100) NOT NULL,
+    mobile VARCHAR(15) NOT NULL,
+    email VARCHAR(100),
+    room_id INT,
+    rent DECIMAL(10,2) DEFAULT 0,
+    advance_paid DECIMAL(10,2) DEFAULT 0,
+    move_in_date DATE,
+    status ENUM('active', 'vacated') DEFAULT 'active',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    
+    -- Foreign key constraint
+    FOREIGN KEY (room_id) REFERENCES rooms(id) ON DELETE SET NULL
+);</code></pre>
+
+    <h3>4.2 Common SQL Operations</h3>
+    <pre><code>-- ========== SELECT (Read) ==========
+
+-- Get all tenants
+SELECT * FROM tenants;
+
+-- Get active tenants only
+SELECT * FROM tenants WHERE status = 'active';
+
+-- Get tenant with room info (JOIN)
+SELECT 
+    t.name AS tenant_name,
+    t.rent,
+    r.room_number,
+    f.floor_number
+FROM tenants t
+LEFT JOIN rooms r ON t.room_id = r.id
+LEFT JOIN floors f ON r.floor_id = f.id
+WHERE t.status = 'active';
+
+-- ========== INSERT (Create) ==========
+
+INSERT INTO tenants (name, mobile, room_id, rent, move_in_date)
+VALUES ('Rahul Sharma', '9876543210', 5, 5000, '2024-01-15');
+
+-- ========== UPDATE ==========
+
+UPDATE tenants
+SET rent = 5500, mobile = '9876543211'
+WHERE id = 10;
+
+-- ========== DELETE ==========
+
+DELETE FROM tenants WHERE id = 10;
+
+-- Soft delete (better practice)
+UPDATE tenants SET status = 'vacated' WHERE id = 10;</code></pre>
+
+    <h3>4.3 Aggregate Queries (Statistics)</h3>
+    <pre><code>-- Total rent expected
+SELECT SUM(rent) AS total_rent FROM tenants WHERE status = 'active';
+
+-- Count tenants per room
+SELECT room_id, COUNT(*) AS tenant_count 
+FROM tenants 
+GROUP BY room_id;
+
+-- Total payments this month
+SELECT SUM(amount) AS total_collected
+FROM payments
+WHERE MONTH(payment_date) = MONTH(CURRENT_DATE)
+  AND YEAR(payment_date) = YEAR(CURRENT_DATE);</code></pre>
+
+    <h2>5. Database Connection in Python</h2>
+
+    <h3>5.1 Connection Configuration</h3>
+    <pre><code># File: backend_py/database.py
+
+from sqlmodel import create_engine, Session
+
+# Connection string format:
+# mysql+pymysql://username:password@host:port/database_name
+
+DATABASE_URL = "mysql+pymysql://root:Sambasiv@1@localhost:3306/hyd_house"
+
+# Create database engine
+engine = create_engine(
+    DATABASE_URL,
+    echo=False,  # Set True to see SQL queries in console
+    pool_pre_ping=True  # Check connection before use
+)
+
+# Session factory - provides database sessions
+def get_session():
+    with Session(engine) as session:
+        yield session</code></pre>
+
+    <h3>5.2 Connection String Breakdown</h3>
+    <div class="diagram">
+        DATABASE_URL = "mysql+pymysql://root:Sambasiv@1@localhost:3306/hyd_house"
+        ──────┬────── ──┬── ─────┬──── ────┬──── ──┬── ────┬────
+        │ │ │ │ │ │
+        │ │ │ │ │ └─ Database name
+        │ │ │ │ └── Port (default 3306)
+        │ │ │ └── Host (localhost = same computer)
+        │ │ └── Password
+        │ └── Username
+        └── Driver (mysql with pymysql connector)
+    </div>
+
+    <h2>6. Data Types Reference</h2>
+    <table>
+        <tr>
+            <th>MySQL Type</th>
+            <th>Python Type</th>
+            <th>Use Case</th>
+        </tr>
+        <tr>
+            <td><code>INT</code></td>
+            <td><code>int</code></td>
+            <td>IDs, counts</td>
+        </tr>
+        <tr>
+            <td><code>VARCHAR(n)</code></td>
+            <td><code>str</code></td>
+            <td>Names, emails</td>
+        </tr>
+        <tr>
+            <td><code>TEXT</code></td>
+            <td><code>str</code></td>
+            <td>Long text, descriptions</td>
+        </tr>
+        <tr>
+            <td><code>DECIMAL(10,2)</code></td>
+            <td><code>float</code></td>
+            <td>Money amounts</td>
+        </tr>
+        <tr>
+            <td><code>DATE</code></td>
+            <td><code>date</code></td>
+            <td>Dates without time</td>
+        </tr>
+        <tr>
+            <td><code>DATETIME</code></td>
+            <td><code>datetime</code></td>
+            <td>Date and time</td>
+        </tr>
+        <tr>
+            <td><code>TIMESTAMP</code></td>
+            <td><code>datetime</code></td>
+            <td>Auto-updating time</td>
+        </tr>
+        <tr>
+            <td><code>BOOLEAN</code></td>
+            <td><code>bool</code></td>
+            <td>True/False flags</td>
+        </tr>
+        <tr>
+            <td><code>ENUM</code></td>
+            <td><code>str</code></td>
+            <td>Fixed choices</td>
+        </tr>
+    </table>
+
+    <div class="nav" style="margin-top: 40px; text-align: center;">
+        <a href="3_Backend.html">← Part 3: Backend</a>
+        <a href="5_Authentication.html" style="margin-left: 40px;">Part 5: Authentication →</a>
+    </div>
+
+</body>
+
+</html>

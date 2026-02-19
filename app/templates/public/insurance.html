@@ -1,5 +1,29 @@
 {% extends "base.html" %}
 
+{% block navbar %}
+<nav class="navbar">
+    <div class="container">
+        <a href="/" class="navbar-brand">
+            <img src="/static/images/kapil_logo.png" alt="Kapil Chits Logo" class="navbar-logo-img">
+            <div class="brand-text">
+                <div class="brand-name">Truecare Insurance</div>
+                <div class="brand-tagline">Secure Your Future</div>
+            </div>
+        </a>
+
+        <button class="mobile-menu-btn" aria-label="Toggle menu">☰</button>
+
+        <ul class="navbar-nav">
+            <li><a href="/">Home</a></li>
+            <li><a href="#insurance" class="active">Insurance</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#" class="navbar-cta" data-open-modal>Enquire Now</a></li>
+        </ul>
+    </div>
+</nav>
+{% endblock %}
+
+
 {% block title %}Insurance Services | CrawlUp TrueCare{% endblock %}
 
 {% block content %}

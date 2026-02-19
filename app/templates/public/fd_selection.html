@@ -1,0 +1,180 @@
+{% extends "base_services.html" %}
+
+{% block title %}Secure Deposits | Truecare Modern{% endblock %}
+
+{% block extra_css %}
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+    :root {
+        --bg-color: #f8fafc;
+        --card-white: #ffffff;
+        --text-dark: #0f172a;
+        --text-light: #64748b;
+        --accent-rose: #f43f5e;
+        --shadow-subtle: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    }
+
+    body {
+        font-family: 'Outfit', sans-serif;
+        background-color: var(--bg-color);
+        color: var(--text-dark);
+    }
+
+    .selection-section {
+        min-height: calc(100vh - 80px);
+        padding: 4rem 1rem;
+        background: radial-gradient(circle at 0% 100%, #fff1f2, transparent 50%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .section-header {
+        text-align: center;
+        margin-bottom: 4rem;
+    }
+
+    .section-title {
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+        background: linear-gradient(to right, #be123c, #881337);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .section-desc {
+        color: var(--text-light);
+    }
+
+    .fd-grid {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 2rem;
+        max-width: 1200px;
+        width: 100%;
+    }
+
+    .option-box {
+        flex: 1 1 280px;
+        max-width: 340px;
+        background: var(--card-white);
+        border-radius: 20px;
+        padding: 2.5rem;
+        border: 1px solid #e2e8f0;
+        box-shadow: var(--shadow-subtle);
+        text-decoration: none;
+        color: inherit;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        transition: all 0.3s ease;
+    }
+
+    .option-box:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+    }
+
+    .icon-spot {
+        width: 72px;
+        height: 72px;
+        border-radius: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.75rem;
+        margin-bottom: 1.5rem;
+        transform: rotate(-3deg);
+        transition: transform 0.3s ease;
+    }
+
+    .option-box:hover .icon-spot {
+        transform: rotate(3deg) scale(1.1);
+    }
+
+    .bg-chit {
+        background: #fdf2f8;
+        color: #db2777;
+    }
+
+    .bg-prop {
+        background: #fff7ed;
+        color: #ea580c;
+    }
+
+    .bg-fd {
+        background: #fef2f2;
+        color: #dc2626;
+    }
+
+    .option-title {
+        font-size: 1.25rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+        color: var(--text-dark);
+    }
+
+    .option-text {
+        font-size: 0.9rem;
+        color: var(--text-light);
+        text-align: center;
+        margin-bottom: 1.5rem;
+        line-height: 1.5;
+    }
+
+    .security-badge {
+        font-size: 0.75rem;
+        font-weight: 600;
+        background: #f1f5f9;
+        color: #64748b;
+        padding: 0.25rem 0.75rem;
+        border-radius: 99px;
+        margin-top: auto;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="selection-section">
+    <div class="section-header">
+        <h1 class="section-title">Secure Deposits</h1>
+        <p class="section-desc">Safe harbors for your hard-earned capital.</p>
+    </div>
+
+    <div class="fd-grid">
+        <!-- Chit Funds -->
+        <a href="/chits" class="option-box">
+            <div class="icon-spot bg-chit" style="padding: 10px; background: white; border: 1px solid #fce7f3;">
+                <img src="/static/images/kapil_logo.png" alt="Kapil Chits"
+                    style="width: 100%; height: 100%; object-fit: contain;">
+            </div>
+            <h2 class="option-title">Chit Funds</h2>
+            <p class="option-text">Community-driven savings with disciplined monthly contributions.</p>
+            <span class="security-badge"><i class="fas fa-shield-alt"></i> Govt. Regulated</span>
+        </a>
+
+        <!-- Properties -->
+        <a href="/property" class="option-box">
+            <div class="icon-spot bg-prop" style="padding: 10px; background: white; border: 1px solid #ffedd5;">
+                <img src="/static/images/kapil_properties_logo.png" alt="Kapil Properties"
+                    style="width: 100%; height: 100%; object-fit: contain;">
+            </div>
+            <h2 class="option-title">Properties</h2>
+            <p class="option-text">Tangible asset investment with land and building options.</p>
+            <span class="security-badge"><i class="fas fa-file-contract"></i> Legal Verified</span>
+        </a>
+
+
+        <!-- Insurance -->
+        <a href="/insurance" class="option-box">
+            <div class="icon-spot bg-fd"><i class="fas fa-shield-alt"></i></div>
+            <h2 class="option-title">Insurance</h2>
+            <p class="option-text">Comprehensive protection plans for life, health, and assets.</p>
+            <span class="security-badge"><i class="fas fa-lock"></i> 100% Secure</span>
+        </a>
+    </div>
+
+</div>
+{% endblock %}

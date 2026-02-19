@@ -1,0 +1,1 @@
+id, name, email, mobile, id_type, id_number, room_id, move_in_date, lease_end, rent, rent_payment_date, advance_paid, status, created_at, electricity_bill, water_bill, dustbin_bill, wifi_bill, additional_bill, additional_bill_note, number_of_people, occupation

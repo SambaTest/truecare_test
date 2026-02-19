@@ -1,5 +1,29 @@
 ﻿{% extends "base.html" %}
 
+{% block navbar %}
+<nav class="navbar">
+    <div class="container">
+        <a href="/" class="navbar-brand">
+            <img src="/static/images/kapil_logo.png" alt="Kapil Chits Logo" class="navbar-logo-img">
+            <div class="brand-text">
+                <div class="brand-name">Kapil Chits</div>
+                <div class="brand-tagline">Truecare Financial Advisor</div>
+            </div>
+        </a>
+
+        <button class="mobile-menu-btn" aria-label="Toggle menu">☰</button>
+
+        <ul class="navbar-nav">
+            <li><a href="/">Home</a></li>
+            <li><a href="#chit-plans" class="active">Chits</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#" class="navbar-cta" data-open-modal>Enquire Now</a></li>
+        </ul>
+    </div>
+</nav>
+{% endblock %}
+
+
 {% block title %}Chit Plans | Kapil Chits - ₹1 Lakh to ₹2 Crore{% endblock %}
 
 {% block extra_css %}

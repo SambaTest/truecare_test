@@ -1,5 +1,30 @@
 {% extends "base.html" %}
 
+{% block navbar %}
+<nav class="navbar">
+    <div class="container">
+        <a href="/" class="navbar-brand">
+            <img src="/static/images/kapil_properties_logo.png" alt="Kapil Properties Logo" class="navbar-logo-img">
+            <div class="brand-text">
+                <div class="brand-name">Kapil Properties</div>
+                <div class="brand-tagline">Truecare Financial Advisor</div>
+            </div>
+        </a>
+
+
+        <button class="mobile-menu-btn" aria-label="Toggle menu">☰</button>
+
+        <ul class="navbar-nav">
+            <li><a href="/">Home</a></li>
+            <li><a href="#properties" class="active">Properties</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#" class="navbar-cta" data-open-modal>Enquire Now</a></li>
+        </ul>
+    </div>
+</nav>
+{% endblock %}
+
+
 {% block title %}Top Commercial Properties | Kapil Investment{% endblock %}
 
 {% block extra_css %}

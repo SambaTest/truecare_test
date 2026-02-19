@@ -27,21 +27,32 @@ async def sitemap():
 
 @router.get("/", response_class=HTMLResponse)
 async def home(request: Request):
-    """Home page - Now serving Chits page as requested"""
-    keywords = get_combined_keywords()
-    districts = get_all_districts()
-    return templates.TemplateResponse("public/chits.html", {
-        "request": request,
-        "meta_keywords": keywords,
-        "districts": districts,
-        "meta_description": "Official Kapil Chits Authorized Advisor. Secure savings and investment plans available in " + ", ".join(districts[:5]) + " and all across Andhra Pradesh & Telangana."
-    })
+    """Home page - 3 Main Options (Savings, Investment, FD)"""
+    return templates.TemplateResponse("public/home.html", {"request": request})
 
 
 @router.get("/services", response_class=HTMLResponse)
 async def services(request: Request):
-    """Services page - Previously the Home page"""
-    return templates.TemplateResponse("public/home.html", {"request": request})
+    """Services selection page - Legacy 3 Options"""
+    return templates.TemplateResponse("public/services_selection.html", {"request": request})
+
+
+@router.get("/savings-selection", response_class=HTMLResponse)
+async def savings_selection(request: Request):
+    """Savings Selection - Monthly vs Yearly"""
+    return templates.TemplateResponse("public/savings_selection.html", {"request": request})
+
+
+@router.get("/investment-selection", response_class=HTMLResponse)
+async def investment_selection(request: Request):
+    """Investment Selection - Rentals vs One-time"""
+    return templates.TemplateResponse("public/investment_selection.html", {"request": request})
+
+
+@router.get("/fd-selection", response_class=HTMLResponse)
+async def fd_selection(request: Request):
+    """Fixed Deposit Selection - Chits, Prop, FD"""
+    return templates.TemplateResponse("public/fd_selection.html", {"request": request})
 
 
 @router.get("/investment", response_class=HTMLResponse)

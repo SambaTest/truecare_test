@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Crawl Up - Part 2: Frontend (React)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            line-height: 1.8;
+            color: #1e293b;
+            background: #fff;
+            padding: 40px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            color: #2563eb;
+            font-size: 32px;
+            margin: 30px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #2563eb;
+        }
+
+        h2 {
+            color: #1d4ed8;
+            font-size: 24px;
+            margin: 30px 0 15px;
+        }
+
+        h3 {
+            color: #3b82f6;
+            font-size: 18px;
+            margin: 20px 0 10px;
+        }
+
+        p,
+        li {
+            margin-bottom: 12px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th,
+        td {
+            border: 1px solid #e2e8f0;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background: #2563eb;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background: #f8fafc;
+        }
+
+        code {
+            background: #f1f5f9;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: Consolas, monospace;
+        }
+
+        pre {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            overflow-x: auto;
+            font-size: 13px;
+        }
+
+        .diagram {
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: Consolas, monospace;
+            font-size: 13px;
+            white-space: pre;
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+
+        .info-box {
+            background: #dbeafe;
+            border-left: 4px solid #2563eb;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .warning-box {
+            background: #fef3c7;
+            border-left: 4px solid #f59e0b;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .nav {
+            background: #f8fafc;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .nav a {
+            color: #2563eb;
+            text-decoration: none;
+            margin-right: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="nav">
+        <a href="1_Introduction.html">← Part 1</a>
+        <strong>📚 Part 2: Frontend (React)</strong>
+        <a href="3_Backend.html" style="float: right;">Part 3 →</a>
+    </div>
+
+    <h1>Part 2: Frontend (React) - Detailed Explanation</h1>
+
+    <h2>1. What is React?</h2>
+    <div class="info-box">
+        <strong>Definition:</strong> React is a JavaScript library for building user interfaces. It lets you create
+        reusable UI components that update automatically when data changes.
+    </div>
+
+    <h3>1.1 Why React?</h3>
+    <table>
+        <tr>
+            <th>Feature</th>
+            <th>Benefit</th>
+        </tr>
+        <tr>
+            <td><strong>Component-Based</strong></td>
+            <td>Build UI from small, reusable pieces</td>
+        </tr>
+        <tr>
+            <td><strong>Virtual DOM</strong></td>
+            <td>Fast updates without refreshing the page</td>
+        </tr>
+        <tr>
+            <td><strong>Declarative</strong></td>
+            <td>Describe what UI should look like, React handles the rest</td>
+        </tr>
+        <tr>
+            <td><strong>Large Ecosystem</strong></td>
+            <td>Many libraries and tools available</td>
+        </tr>
+    </table>
+
+    <h3>1.2 React vs Traditional HTML</h3>
+    <p><strong>Traditional HTML:</strong></p>
+    <pre><code>&lt;!-- Traditional: Full page reloads --&gt;
+&lt;button onclick="location.reload()"&gt;Refresh&lt;/button&gt;
+&lt;div id="content"&gt;Page content here&lt;/div&gt;
+
+&lt;!-- When button clicked, ENTIRE page reloads --&gt;</code></pre>
+
+    <p><strong>React:</strong></p>
+    <pre><code>// React: Only changed parts update
+function App() {
+    const [count, setCount] = useState(0);
+    
+    return (
+        &lt;div&gt;
+            &lt;button onClick={() => setCount(count + 1)}&gt;
+                Clicked {count} times
+            &lt;/button&gt;
+        &lt;/div&gt;
+    );
+}
+// Only the button text updates, rest of page stays same</code></pre>
+
+    <h2>2. JSX Explained</h2>
+    <div class="info-box">
+        <strong>Definition:</strong> JSX (JavaScript XML) is a syntax extension that lets you write HTML-like code
+        inside JavaScript. It's not HTML, it's JavaScript that looks like HTML.
+    </div>
+
+    <h3>2.1 JSX vs HTML</h3>
+    <table>
+        <tr>
+            <th>HTML</th>
+            <th>JSX</th>
+            <th>Why Different?</th>
+        </tr>
+        <tr>
+            <td><code>class="..."</code></td>
+            <td><code>className="..."</code></td>
+            <td>'class' is reserved in JS</td>
+        </tr>
+        <tr>
+            <td><code>for="..."</code></td>
+            <td><code>htmlFor="..."</code></td>
+            <td>'for' is reserved in JS</td>
+        </tr>
+        <tr>
+            <td><code>onclick="..."</code></td>
+            <td><code>onClick={...}</code></td>
+            <td>camelCase in React</td>
+        </tr>
+        <tr>
+            <td><code>style="color: red"</code></td>
+            <td><code>style={{color: 'red'}}</code></td>
+            <td>Object notation</td>
+        </tr>
+    </table>
+
+    <h3>2.2 JSX Example from Our Project</h3>
+    <pre><code>// File: src/pages/Dashboard.jsx
+
+function Dashboard() {
+    return (
+        &lt;div className="dashboard-page"&gt;
+            &lt;h1&gt;Good Morning, Owner! 👋&lt;/h1&gt;
+            
+            {/* This is a JavaScript comment in JSX */}
+            
+            {/* Conditional rendering */}
+            {stats.totalRooms > 0 && (
+                &lt;p&gt;You have {stats.totalRooms} rooms&lt;/p&gt;
+            )}
+            
+            {/* Map over array to render list */}
+            {tenants.map(tenant => (
+                &lt;div key={tenant.id}&gt;
+                    {tenant.name}
+                &lt;/div&gt;
+            ))}
+        &lt;/div&gt;
+    );
+}</code></pre>
+
+    <h2>3. React Components</h2>
+    <div class="info-box">
+        <strong>Definition:</strong> A component is a reusable piece of UI. Think of it like a custom HTML tag that you
+        can use multiple times.
+    </div>
+
+    <h3>3.1 Component Structure</h3>
+    <div class="diagram">
+        ┌───────────────────────────────────────┐
+        │ App.jsx │
+        │ (Main component with routes) │
+        └─────────────────┬─────────────────────┘
+        │
+        ┌──────────────────────────┼──────────────────────────┐
+        │ │ │
+        ▼ ▼ ▼
+        ┌─────────────────────┐ ┌─────────────────────┐ ┌─────────────────────┐
+        │ MainLayout.jsx │ │ Dashboard.jsx │ │ Tenants.jsx │
+        │ (Sidebar + Header) │ │ (Home page) │ │ (Tenant list) │
+        └─────────┬───────────┘ └─────────┬───────────┘ └─────────┬───────────┘
+        │ │ │
+        ▼ │ │
+        ┌─────────────────────┐ │ │
+        │ Sidebar.jsx │ │ │
+        │ (Navigation) │ │ │
+        └─────────────────────┘ │ │
+        ▼ ▼
+        ┌─────────────────────┐ ┌─────────────────────┐
+        │ Button.jsx │ │ Modal.jsx │
+        │ (Reusable) │ │ (Reusable) │
+        └─────────────────────┘ └─────────────────────┘
+    </div>
+
+    <h3>3.2 How to Create a Component</h3>
+    <pre><code>// File: src/components/UI/Button.jsx
+
+// Step 1: Import React (optional in React 17+)
+// Step 2: Define the function
+function Button({ children, onClick, variant = 'primary', disabled }) {
+    // Step 3: Return JSX
+    return (
+        &lt;button
+            className={`btn btn-${variant}`}
+            onClick={onClick}
+            disabled={disabled}
+        &gt;
+            {children}
+        &lt;/button&gt;
+    );
+}
+
+// Step 4: Export the component
+export default Button;</code></pre>
+
+    <pre><code>// Using the Button component elsewhere:
+import Button from './components/UI/Button';
+
+function MyPage() {
+    return (
+        &lt;div&gt;
+            &lt;Button variant="primary" onClick={() => alert('Clicked!')}&gt;
+                Click Me
+            &lt;/Button&gt;
+            
+            &lt;Button variant="danger" disabled&gt;
+                Delete (Disabled)
+            &lt;/Button&gt;
+        &lt;/div&gt;
+    );
+}</code></pre>
+
+    <h2>4. React Hooks</h2>
+    <div class="info-box">
+        <strong>Definition:</strong> Hooks are special functions that let you use state and other React features in
+        functional components.
+    </div>
+
+    <h3>4.1 useState - For Local State</h3>
+    <pre><code>import { useState } from 'react';
+
+function Counter() {
+    // Declare state variable 'count' with initial value 0
+    // setCount is the function to update it
+    const [count, setCount] = useState(0);
+    
+    return (
+        &lt;div&gt;
+            &lt;p&gt;Count: {count}&lt;/p&gt;
+            &lt;button onClick={() => setCount(count + 1)}&gt;
+                Increment
+            &lt;/button&gt;
+        &lt;/div&gt;
+    );
+}</code></pre>
+
+    <div class="diagram">
+        useState Flow:
+        ┌─────────────────┐
+        │ Initial State │
+        │ count = 0 │
+        └────────┬────────┘
+        │
+        ▼
+        ┌─────────────────┐
+        │ Render UI │
+        │ "Count: 0" │
+        └────────┬────────┘
+        │
+        User clicks button
+        │
+        ▼
+        ┌─────────────────┐
+        │ setCount(1) │
+        │ State updates │
+        └────────┬────────┘
+        │
+        ▼
+        ┌─────────────────┐
+        │ Re-render UI │
+        │ "Count: 1" │
+        └─────────────────┘
+    </div>
+
+    <h3>4.2 useEffect - For Side Effects</h3>
+    <pre><code>import { useState, useEffect } from 'react';
+
+function TenantList() {
+    const [tenants, setTenants] = useState([]);
+    const [loading, setLoading] = useState(true);
+    
+    // useEffect runs AFTER component renders
+    useEffect(() => {
+        // Fetch data from API
+        fetch('/api/tenants')
+            .then(res => res.json())
+            .then(data => {
+                setTenants(data);
+                setLoading(false);
+            });
+    }, []); // Empty array = run only once on mount
+    
+    if (loading) return &lt;p&gt;Loading...&lt;/p&gt;;
+    
+    return (
+        &lt;ul&gt;
+            {tenants.map(t => &lt;li key={t.id}&gt;{t.name}&lt;/li&gt;)}
+        &lt;/ul&gt;
+    );
+}</code></pre>
+
+    <h3>4.3 useContext - For Global State</h3>
+    <pre><code>// DataContext provides data to ALL components
+import { useData } from '../context/DataContext';
+
+function Dashboard() {
+    // Access global data without passing props
+    const { tenants, rooms, payments } = useData();
+    
+    return (
+        &lt;div&gt;
+            &lt;p&gt;Total Tenants: {tenants.length}&lt;/p&gt;
+            &lt;p&gt;Total Rooms: {rooms.length}&lt;/p&gt;
+        &lt;/div&gt;
+    );
+}</code></pre>
+
+    <h2>5. React Router - Navigation</h2>
+    <div class="info-box">
+        <strong>Definition:</strong> React Router enables navigation between different pages without refreshing the
+        browser.
+    </div>
+
+    <h3>5.1 Route Setup (App.jsx)</h3>
+    <pre><code>import { Routes, Route, Navigate } from 'react-router-dom';
+
+function App() {
+    return (
+        &lt;Routes&gt;
+            {/* Public routes */}
+            &lt;Route path="/login" element={&lt;RoleSelector /&gt;} /&gt;
+            &lt;Route path="/owner-login" element={&lt;Login /&gt;} /&gt;
+            
+            {/* Protected routes (require login) */}
+            &lt;Route path="/" element={
+                &lt;ProtectedRoute&gt;
+                    &lt;MainLayout /&gt;
+                &lt;/ProtectedRoute&gt;
+            }&gt;
+                &lt;Route index element={&lt;Dashboard /&gt;} /&gt;
+                &lt;Route path="tenants" element={&lt;Tenants /&gt;} /&gt;
+                &lt;Route path="rent-payments" element={&lt;RentPayments /&gt;} /&gt;
+            &lt;/Route&gt;
+            
+            {/* Catch all - redirect to home */}
+            &lt;Route path="*" element={&lt;Navigate to="/" /&gt;} /&gt;
+        &lt;/Routes&gt;
+    );
+}</code></pre>
+
+    <h3>5.2 Navigation</h3>
+    <pre><code>import { useNavigate, Link, NavLink } from 'react-router-dom';
+
+function Sidebar() {
+    const navigate = useNavigate();
+    
+    return (
+        &lt;nav&gt;
+            {/* Link - simple navigation */}
+            &lt;Link to="/tenants"&gt;Tenants&lt;/Link&gt;
+            
+            {/* NavLink - adds 'active' class when on that page */}
+            &lt;NavLink 
+                to="/dashboard"
+                className={({ isActive }) => isActive ? 'active' : ''}
+            &gt;
+                Dashboard
+            &lt;/NavLink&gt;
+            
+            {/* Programmatic navigation */}
+            &lt;button onClick={() => navigate('/settings')}&gt;
+                Go to Settings
+            &lt;/button&gt;
+        &lt;/nav&gt;
+    );
+}</code></pre>
+
+    <h2>6. CSS Styling</h2>
+
+    <h3>6.1 CSS Variables (Design Tokens)</h3>
+    <pre><code>/* File: src/index.css */
+
+:root {
+    /* Colors */
+    --primary-500: #3b82f6;    /* Main blue */
+    --primary-600: #2563eb;    /* Darker blue */
+    
+    /* Spacing */
+    --spacing-sm: 8px;
+    --spacing-md: 16px;
+    --spacing-lg: 24px;
+    
+    /* Shadows */
+    --shadow-sm: 0 1px 2px rgba(0,0,0,0.1);
+    --shadow-lg: 0 10px 40px rgba(0,0,0,0.2);
+}
+
+/* Use variables */
+.button {
+    background: var(--primary-500);
+    padding: var(--spacing-md);
+    box-shadow: var(--shadow-sm);
+}</code></pre>
+
+    <h3>6.2 CSS per Component</h3>
+    <pre><code>/* File: src/pages/Dashboard.css */
+
+.dashboard-page {
+    padding: 24px;
+}
+
+.dashboard-hero {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    border-radius: 20px;
+    padding: 40px;
+    color: white;
+}
+
+.stat-card {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 16px;
+    padding: 20px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+}</code></pre>
+
+    <h2>7. Actual Code Examples from Project</h2>
+
+    <h3>7.1 Login Page Flow</h3>
+    <pre><code>// File: src/pages/Login.jsx
+
+function Login() {
+    const [email, setEmail] = useState('owner@demo.com');
+    const [password, setPassword] = useState('owner123');
+    const [error, setError] = useState('');
+    const { login } = useAuth();
+    const navigate = useNavigate();
+    
+    const handleSubmit = async (e) => {
+        e.preventDefault();  // Prevent page refresh
+        setError('');
+        
+        // Call login function from AuthContext
+        const result = await login(email, password, 'owner');
+        
+        if (result.success) {
+            navigate('/');  // Go to dashboard
+        } else {
+            setError(result.error);  // Show error
+        }
+    };
+    
+    return (
+        &lt;form onSubmit={handleSubmit}&gt;
+            &lt;input
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="Email"
+            /&gt;
+            
+            &lt;input
+                type="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="Password"
+            /&gt;
+            
+            {error && &lt;p className="error"&gt;{error}&lt;/p&gt;}
+            
+            &lt;button type="submit"&gt;Login&lt;/button&gt;
+        &lt;/form&gt;
+    );
+}</code></pre>
+
+    <div class="nav" style="margin-top: 40px; text-align: center;">
+        <a href="1_Introduction.html">← Part 1: Introduction</a>
+        <a href="3_Backend.html" style="margin-left: 40px;">Part 3: Backend (Python) →</a>
+    </div>
+
+</body>
+
+</html>
