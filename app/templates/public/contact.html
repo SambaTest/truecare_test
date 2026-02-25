@@ -4,6 +4,52 @@
 
 {% block content %}
 <!-- Page Header -->
+<style>
+    .contact-grid {
+        display: block;
+    }
+
+    .contact-left {
+        order: 1;
+    }
+
+    .contact-right {
+        order: 2;
+    }
+
+    @media (max-width: 768px) {
+        .contact-grid {
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        .contact-left {
+            order: 1;
+        }
+
+        .contact-right {
+            order: 2;
+        }
+
+        .contact-methods {
+            flex-direction: row !important;
+            justify-content: center;
+            gap: 1rem !important;
+        }
+
+        .contact-methods>a {
+            padding: 0 !important;
+            border-radius: 50% !important;
+            background: transparent !important;
+        }
+
+        .contact-methods>a>div:nth-child(2) {
+            display: none !important;
+            /* Hide the text details */
+        }
+    }
+</style>
+
 <div style="height: 20px;"></div>
 
 <section class="section" style="padding-top: 2rem;">
@@ -15,11 +61,11 @@
             </h1>
         </div>
 
-        <div style="display: grid; grid-template-columns: 1.5fr 1fr; gap: 3rem; align-items: start;">
+        <div class="contact-grid">
 
-            <!-- Contact Form (Left) -->
-            <div class="card" style="padding: 2rem;">
-                <h3 style="margin-bottom: 1.5rem;">Send us a Message</h3>
+            <!-- Contact Form (Centered) -->
+            <div class="card contact-left" style="padding: 2rem; max-width: 600px; margin: 0 auto; width: 100%;">
+                <h3 style="margin-bottom: 1.5rem; text-align: center;">Send us a Message</h3>
                 <form action="/submit-enquiry" method="POST">
                     <div class="form-group">
                         <label class="form-label">Full Name *</label>
@@ -53,67 +99,6 @@
                 </form>
             </div>
 
-            <!-- Get In Touch (Right) -->
-            <div>
-                <h2 style="margin-bottom: 1.5rem; color: var(--primary-dark);">Get In Touch</h2>
-                <div class="contact-methods" style="display: flex; flex-direction: column; gap: 1.5rem;">
-                    <!-- Phone -->
-                    <a href="tel:+918333879899" title="Call Us"
-                        style="display: flex; align-items: center; gap: 1rem; text-decoration: none; padding: 1rem; background: #f8fafc; border-radius: 12px; transition: all 0.3s ease; border: 1px solid transparent;"
-                        onmouseover="this.style.borderColor='var(--primary)'; this.style.background='white'; this.style.transform='translateX(5px)'"
-                        onmouseout="this.style.borderColor='transparent'; this.style.background='#f8fafc'; this.style.transform='translateX(0)'">
-                        <div
-                            style="display: flex; align-items: center; justify-content: center; width: 50px; height: 50px; background: white; border-radius: 50%; box-shadow: 0 4px 10px rgba(0,0,0,0.05); flex-shrink: 0;">
-                            <i class="fas fa-phone-alt" style="color: #3b82f6; font-size: 1.25rem;"></i>
-                        </div>
-                        <div>
-                            <div style="font-size: 0.85rem; color: var(--gray-500); font-weight: 500;">Call Us</div>
-                            <div style="font-size: 1.1rem; color: var(--primary-dark); font-weight: 700;">+91 83338
-                                79899</div>
-                        </div>
-                    </a>
-
-                    <!-- WhatsApp -->
-                    <a href="https://wa.me/918333879899" target="_blank" title="WhatsApp"
-                        style="display: flex; align-items: center; gap: 1rem; text-decoration: none; padding: 1rem; background: #f8fafc; border-radius: 12px; transition: all 0.3s ease; border: 1px solid transparent;"
-                        onmouseover="this.style.borderColor='#25D366'; this.style.background='white'; this.style.transform='translateX(5px)'"
-                        onmouseout="this.style.borderColor='transparent'; this.style.background='#f8fafc'; this.style.transform='translateX(0)'">
-                        <div
-                            style="display: flex; align-items: center; justify-content: center; width: 50px; height: 50px; background: white; border-radius: 50%; box-shadow: 0 4px 10px rgba(0,0,0,0.05); flex-shrink: 0;">
-                            <i class="fab fa-whatsapp" style="color: #25D366; font-size: 1.5rem;"></i>
-                        </div>
-                        <div>
-                            <div style="font-size: 0.85rem; color: var(--gray-500); font-weight: 500;">Chat on WhatsApp
-                            </div>
-                            <div style="font-size: 1.1rem; color: var(--primary-dark); font-weight: 700;">+91 83338
-                                79899</div>
-                        </div>
-                    </a>
-
-                    <!-- Email -->
-                    <a href="mailto:support@crawluptruecare.com" title="Email Us"
-                        style="display: flex; align-items: center; gap: 1rem; text-decoration: none; padding: 1rem; background: #f8fafc; border-radius: 12px; transition: all 0.3s ease; border: 1px solid transparent;"
-                        onmouseover="this.style.borderColor='#ef4444'; this.style.background='white'; this.style.transform='translateX(5px)'"
-                        onmouseout="this.style.borderColor='transparent'; this.style.background='#f8fafc'; this.style.transform='translateX(0)'">
-                        <div
-                            style="display: flex; align-items: center; justify-content: center; width: 50px; height: 50px; background: white; border-radius: 50%; box-shadow: 0 4px 10px rgba(0,0,0,0.05); flex-shrink: 0;">
-                            <i class="fas fa-envelope" style="color: #ef4444; font-size: 1.25rem;"></i>
-                        </div>
-                        <div>
-                            <div style="font-size: 0.85rem; color: var(--gray-500); font-weight: 500;">Email Support
-                            </div>
-                            <div
-                                style="font-size: 1rem; color: var(--primary-dark); font-weight: 700; word-break: break-all;">
-                                support@crawluptruecare.com</div>
-                        </div>
-                    </a>
-                </div>
-
-                <!-- Helper Text -->
-                <p style="margin-top: 1.5rem; color: var(--gray-600);">
-                    Feel free to reach out to us for any queries or financial advice. We're here to help!
-                </p>
-            </div>
         </div>
     </div>
 </section>

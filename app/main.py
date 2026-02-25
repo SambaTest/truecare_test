@@ -35,8 +35,10 @@ app.add_middleware(
     allowed_hosts=["*"]
 )
 
-# Mount static files
-app.mount("/static", StaticFiles(directory="app/static"), name="static")
+import os as _os
+# Mount static files - use __file__-relative path for cPanel compatibility
+_static_dir = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "static")
+app.mount("/static", StaticFiles(directory=_static_dir), name="static")
 
 # Include routers
 from .routes import public

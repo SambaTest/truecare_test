@@ -50,7 +50,9 @@
                         <strong>Example:</strong> Invest ₹5,00,000 and receive ₹5,000 - ₹6,250 monthly
                     </div>
 
-                    <button class="btn btn-primary" data-open-modal data-service="investment">Request Details</button>
+                    <button class="btn btn-primary"
+                        onclick="openInvestModal('Monthly Interest Plan','Min ₹1,00,000 · 12-15% p.a. · 12-60 months')">Request
+                        Details</button>
                 </div>
             </div>
 
@@ -74,23 +76,22 @@
                         </li>
                         <li>
                             <span class="check">✓</span>
-                            <span><strong>Compounding:</strong> Quarterly / Half-yearly</span>
+                            <span><strong>Returns:</strong> Monthly / Cumulative</span>
                         </li>
                         <li>
                             <span class="check">✓</span>
                             <span><strong>Duration:</strong> 24 to 84 months</span>
                         </li>
-                        <li>
-                            <span class="check">✓</span>
-                            <span><strong>Risk Level:</strong> Medium</span>
-                        </li>
+
                     </ul>
 
                     <div style="background: var(--gray-50); padding: 1rem; border-radius: 8px; margin-bottom: 1.5rem;">
                         <strong>Example:</strong> ₹1,00,000 becomes ₹1,50,000+ in 3 years
                     </div>
 
-                    <button class="btn btn-primary" data-open-modal data-service="investment">Request Details</button>
+                    <button class="btn btn-primary"
+                        onclick="openInvestModal('Cumulative Growth Plan','Min ₹50,000 · 14-18% p.a. · 24-84 months')">Request
+                        Details</button>
                 </div>
             </div>
         </div>
@@ -126,4 +127,92 @@
         </div>
     </div>
 </section>
+<!-- ═══ INVESTMENT WHATSAPP MODAL ═══ -->
+<div id="investModal"
+    style="display:none; position:fixed; inset:0; z-index:9999; background:rgba(0,0,0,0.5); backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px); justify-content:center; align-items:center; padding:1rem;">
+    <div
+        style="background:#ffffff; border-radius:20px; width:100%; max-width:400px; padding:2rem 1.5rem; position:relative; box-shadow:0 24px 48px rgba(0,0,0,0.2); max-height:90vh; overflow-y:auto;">
+
+        <!-- Close -->
+        <button onclick="closeInvestModal()"
+            style="position:absolute; top:12px; right:14px; background:none; border:none; font-size:1.4rem; cursor:pointer; color:#94a3b8;">✕</button>
+
+        <!-- Header -->
+        <div style="text-align:center; margin-bottom:1.25rem;">
+            <img src="/static/images/kapil_group_logo.png" alt="Kapil Group"
+                style="height:48px; object-fit:contain; margin-bottom:0.75rem;">
+            <h3 style="margin:0 0 0.4rem; font-size:1.2rem; font-weight:700; color:#1e293b;">Connect on WhatsApp</h3>
+            <div id="invModalBadge"
+                style="display:inline-block; background:#f0fdfa; color:#14b8a6; font-size:0.75rem; font-weight:600; padding:0.25rem 0.75rem; border-radius:99px;">
+            </div>
+        </div>
+
+        <!-- Plan details -->
+        <div
+            style="background:#f8fafc; border-radius:12px; padding:0.85rem 1rem; margin-bottom:1.25rem; border:1px solid #e2e8f0;">
+            <div
+                style="font-size:0.72rem; text-transform:uppercase; color:#94a3b8; font-weight:600; letter-spacing:0.5px; margin-bottom:0.25rem;">
+                Investment Plan</div>
+            <div id="invModalType" style="font-weight:700; color:#0f172a; font-size:0.95rem;"></div>
+            <div id="invModalDetails" style="font-size:0.82rem; color:#64748b; margin-top:0.15rem;"></div>
+        </div>
+
+        <!-- Form -->
+        <form id="invWhatsappForm">
+            <input type="hidden" id="invHiddenType">
+            <input type="hidden" id="invHiddenDetails">
+
+            <div style="margin-bottom:0.85rem;">
+                <label style="display:block; font-size:0.8rem; font-weight:600; color:#334155; margin-bottom:0.3rem;"><i
+                        class="fas fa-user" style="color:#14b8a6; margin-right:4px;"></i> Your Name</label>
+                <input type="text" id="invUserName" placeholder="Enter your name" required
+                    style="width:100%; padding:0.65rem 0.85rem; border:1.5px solid #e2e8f0; border-radius:10px; font-size:0.9rem; outline:none; box-sizing:border-box;">
+            </div>
+
+            <div style="margin-bottom:1.1rem;">
+                <label style="display:block; font-size:0.8rem; font-weight:600; color:#334155; margin-bottom:0.3rem;"><i
+                        class="fas fa-phone" style="color:#14b8a6; margin-right:4px;"></i> Mobile Number</label>
+                <input type="tel" id="invUserMobile" placeholder="Enter mobile number" required
+                    style="width:100%; padding:0.65rem 0.85rem; border:1.5px solid #e2e8f0; border-radius:10px; font-size:0.9rem; outline:none; box-sizing:border-box;">
+            </div>
+
+            <button type="submit"
+                style="width:100%; padding:0.75rem; background:#25D366; color:white; border:none; border-radius:12px; font-size:0.95rem; font-weight:700; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:0.5rem;">
+                <i class="fab fa-whatsapp" style="font-size:1.2rem;"></i> Chat on WhatsApp
+            </button>
+        </form>
+    </div>
+</div>
+
+<script>
+    function openInvestModal(type, details) {
+        document.getElementById('invModalBadge').textContent = type;
+        document.getElementById('invModalType').textContent = type;
+        document.getElementById('invModalDetails').textContent = details;
+        document.getElementById('invHiddenType').value = type;
+        document.getElementById('invHiddenDetails').value = details;
+        document.getElementById('invUserName').value = '';
+        document.getElementById('invUserMobile').value = '';
+        document.getElementById('investModal').style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+    }
+    function closeInvestModal() {
+        document.getElementById('investModal').style.display = 'none';
+        document.body.style.overflow = '';
+    }
+    document.getElementById('investModal').addEventListener('click', function (e) {
+        if (e.target === this) closeInvestModal();
+    });
+    document.getElementById('invWhatsappForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const name = document.getElementById('invUserName').value.trim();
+        const mobile = document.getElementById('invUserMobile').value.trim();
+        const type = document.getElementById('invHiddenType').value;
+        const details = document.getElementById('invHiddenDetails').value;
+        if (!name || !mobile) { alert('Please enter your name and mobile number'); return; }
+        const message = `🙏 *INVESTMENT ENQUIRY — Truecare Financial*\n\n━━━━━━━━━━━━━━━━━━━━━━\n👤 *CUSTOMER DETAILS*\n━━━━━━━━━━━━━━━━━━━━━━\n📛 Name: ${name}\n📱 Phone: ${mobile}\n\n━━━━━━━━━━━━━━━━━━━━━━\n📊 *INVESTMENT DETAILS*\n━━━━━━━━━━━━━━━━━━━━━━\n📋 Plan: ${type}\n📝 Details: ${details}\n\n━━━━━━━━━━━━━━━━━━━━━━\nPlease share more details and best options.\nThank you! 🙏`;
+        window.open('https://wa.me/918333879899?text=' + encodeURIComponent(message), '_blank');
+        closeInvestModal();
+    });
+</script>
 {% endblock %}

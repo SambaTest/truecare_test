@@ -41,6 +41,7 @@
         margin-bottom: 1rem;
         background: linear-gradient(to right, #0f172a, #334155);
         -webkit-background-clip: text;
+        background-clip: text;
         -webkit-text-fill-color: transparent;
     }
 
@@ -188,6 +189,83 @@
         background: var(--accent-amber);
         color: white;
     }
+
+    /* ═══ RESPONSIVE ═══ */
+    @media (max-width: 768px) {
+        .selection-section {
+            padding: 2rem 0.75rem;
+        }
+
+        .section-header {
+            margin-bottom: 2rem;
+        }
+
+        .section-title {
+            font-size: 1.6rem;
+        }
+
+        .invest-grid {
+            gap: 1.5rem;
+        }
+
+        .invest-card {
+            flex: 1 1 100%;
+            padding: 2rem 1.25rem;
+            border-radius: 18px;
+        }
+
+        .icon-ring {
+            width: 65px;
+            height: 65px;
+            margin-bottom: 1.25rem;
+        }
+
+        .icon-ring i {
+            font-size: 1.8rem !important;
+        }
+
+        .card-content h2 {
+            font-size: 1.25rem;
+        }
+
+        .card-content p {
+            font-size: 0.88rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .feature-item {
+            font-size: 0.82rem;
+            padding: 0.4rem;
+        }
+
+        .btn-action {
+            padding: 0.65rem 1.5rem;
+            font-size: 0.88rem;
+        }
+    }
+
+    @media (max-width: 400px) {
+        .selection-section {
+            padding: 1.5rem 0.5rem;
+        }
+
+        .section-title {
+            font-size: 1.35rem;
+        }
+
+        .invest-card {
+            padding: 1.5rem 1rem;
+        }
+
+        .icon-ring {
+            width: 55px;
+            height: 55px;
+        }
+
+        .card-content h2 {
+            font-size: 1.1rem;
+        }
+    }
 </style>
 {% endblock %}
 
@@ -199,38 +277,38 @@
     </div>
 
     <div class="invest-grid">
-        <!-- Rental Returns -->
-        <a href="/property" class="invest-card">
-            <div class="icon-ring ic-rental" style="padding: 15px; background: white; border: 1px solid #e2e8f0;">
-                <img src="/static/images/kapil_properties_logo.png" alt="Kapil Properties"
-                    style="width: 100%; height: 100%; object-fit: contain;">
-            </div>
-            <div class="card-content">
-                <h2>Rental Returns</h2>
-
-                <p>Invest in high-yield commercial and residential properties for steady passive income.</p>
-                <ul class="feature-list">
-                    <li class="feature-item"><i class="fas fa-check check-icon"></i> Monthly Cash Flow</li>
-                    <li class="feature-item"><i class="fas fa-check check-icon"></i> Capital Appreciation</li>
-                    <li class="feature-item"><i class="fas fa-check check-icon"></i> Asset Security</li>
-                </ul>
-            </div>
-            <div class="btn-action btn-rental">View Properties <i class="fas fa-arrow-right"></i></div>
-        </a>
-
-        <!-- One Time Investment -->
+        <!-- Monthly Investment -->
         <a href="/investment" class="invest-card">
-            <div class="icon-ring ic-onetime"><i class="fas fa-layer-group"></i></div>
+            <div class="icon-ring ic-rental" style="padding: 15px; background: white; border: 1px solid #e2e8f0;">
+                <i class="fas fa-calendar-alt" style="color: var(--accent-teal); font-size: 2.5rem;"></i>
+            </div>
             <div class="card-content">
-                <h2>One Time Investment</h2>
-                <p>Deploy capital into growth-focused instruments tailored for long-term wealth creation.</p>
+                <h2>Monthly Investment</h2>
+
+                <p>Deploy capital systematically every month into growth-focused instruments tailored for long-term
+                    wealth creation.</p>
                 <ul class="feature-list">
-                    <li class="feature-item"><i class="fas fa-check check-icon"></i> High Growth Potential</li>
-                    <li class="feature-item"><i class="fas fa-check check-icon"></i> Compound Interest</li>
+                    <li class="feature-item"><i class="fas fa-check check-icon"></i> Disciplined Growth</li>
+                    <li class="feature-item"><i class="fas fa-check check-icon"></i> Rupee Cost Averaging</li>
                     <li class="feature-item"><i class="fas fa-check check-icon"></i> Flexible Tenures</li>
                 </ul>
             </div>
-            <div class="btn-action btn-onetime">Start Investing <i class="fas fa-arrow-right"></i></div>
+            <div class="btn-action btn-rental">Invest Monthly <i class="fas fa-arrow-right"></i></div>
+        </a>
+
+        <!-- Annual Investment -->
+        <a href="/investment" class="invest-card">
+            <div class="icon-ring ic-onetime"><i class="fas fa-calendar-check" style="font-size: 2.5rem;"></i></div>
+            <div class="card-content">
+                <h2>Annual Investment</h2>
+                <p>Maximize corpus with carefully vetted assets through yearly lump sum contributions.</p>
+                <ul class="feature-list">
+                    <li class="feature-item"><i class="fas fa-check check-icon"></i> High Growth Potential</li>
+                    <li class="feature-item"><i class="fas fa-check check-icon"></i> Compound Interest</li>
+                    <li class="feature-item"><i class="fas fa-check check-icon"></i> Strategic Timing</li>
+                </ul>
+            </div>
+            <div class="btn-action btn-onetime">Invest Annually <i class="fas fa-arrow-right"></i></div>
         </a>
     </div>
 </div>

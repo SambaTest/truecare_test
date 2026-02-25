@@ -9,8 +9,11 @@ from ..database import get_db
 from ..config import DATABASE_ENABLED
 from ..seo_data import get_combined_keywords, get_all_districts
 
+import os as _os
+
 router = APIRouter()
-templates = Jinja2Templates(directory="app/templates")
+_templates_dir = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "templates")
+templates = Jinja2Templates(directory=_templates_dir)
 
 
 @router.get("/robots.txt")
@@ -33,8 +36,14 @@ async def home(request: Request):
 
 @router.get("/services", response_class=HTMLResponse)
 async def services(request: Request):
-    """Services selection page - Legacy 3 Options"""
-    return templates.TemplateResponse("public/services_selection.html", {"request": request})
+    """Insurance Selection page"""
+    return templates.TemplateResponse("public/insurance_selection.html", {"request": request})
+
+
+@router.get("/insurance-selection", response_class=HTMLResponse)
+async def insurance_selection(request: Request):
+    """Insurance Selection page"""
+    return templates.TemplateResponse("public/insurance_selection.html", {"request": request})
 
 
 @router.get("/savings-selection", response_class=HTMLResponse)

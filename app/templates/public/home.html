@@ -1,349 +1,678 @@
 {% extends "base_services.html" %}
 
-{% block title %}Truecare Financial | Modern Wealth Management{% endblock %}
+{% block title %}Truecare Financial | Trusted Financial Advisory{% endblock %}
 
 {% block extra_css %}
-<!-- Google Fonts -->
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
     :root {
-        --bg-color: #f8fafc;
-        --card-bg: rgba(255, 255, 255, 0.85);
-        --text-main: #0f172a;
-        --text-muted: #64748b;
-        --accent-blue: #3b82f6;
-        --accent-purple: #8b5cf6;
-        --accent-teal: #14b8a6;
-        --glass-border: 1px solid rgba(255, 255, 255, 0.5);
-        --shadow-elevated: 0 20px 40px -5px rgba(0, 0, 0, 0.05), 0 10px 20px -5px rgba(0, 0, 0, 0.02);
+        --navy: #0f2b5b;
+        --gold: #c9a227;
+        --white: #ffffff;
+        --grey-50: #f8fafc;
+        --grey-200: #e2e8f0;
+        --grey-500: #64748b;
     }
 
     body {
-        font-family: 'Outfit', sans-serif;
-        background-color: var(--bg-color);
-        color: var(--text-main);
+        font-family: 'Inter', sans-serif;
+        background: var(--white);
+        color: var(--navy);
         overflow-x: hidden;
     }
 
-    /* Mesh Gradient Background */
-    .modern-hero {
-        min-height: calc(100vh - 80px);
+    /* ═══════════════════════════════════
+       FULL-SCREEN HERO WITH SLIDER BG
+    ═══════════════════════════════════ */
+    .hero-full {
         position: relative;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        padding: 2rem;
-        background: radial-gradient(circle at 0% 0%, #eff6ff, transparent 40%),
-            radial-gradient(circle at 100% 0%, #f0fdf4, transparent 40%),
-            radial-gradient(circle at 100% 100%, #fef2f2, transparent 40%),
-            radial-gradient(circle at 0% 100%, #fffbeb, transparent 40%);
-    }
-
-    .hero-content {
-        position: relative;
-        z-index: 10;
         width: 100%;
-        max-width: 1200px;
+        height: calc(100vh - 70px);
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        overflow: hidden;
+    }
+
+    /* Background slider fills the whole hero */
+    .bg-slider {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+    }
+
+    .bg-slider .swiper-wrapper,
+    .bg-slider .swiper-slide {
+        width: 100%;
+        height: 100%;
+    }
+
+    .bg-slide {
+        width: 100%;
+        height: 100%;
+        background-size: cover;
+        background-position: center;
+    }
+
+    /* Dark overlay */
+    .hero-full::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to bottom,
+                rgba(8, 18, 42, 0.55) 0%,
+                rgba(8, 18, 42, 0.72) 50%,
+                rgba(8, 18, 42, 0.88) 100%);
+        z-index: 1;
+    }
+
+    /* Foreground content on top of slider */
+    .hero-foreground {
+        position: relative;
+        z-index: 2;
+        width: 100%;
+        max-width: 1080px;
+        padding: 2.5rem 1rem 0.75rem;
         text-align: center;
-    }
-
-    .brand-pill {
-        display: inline-block;
-        background: white;
-        padding: 0.5rem 1.5rem;
-        border-radius: 99px;
-        font-weight: 600;
-        font-size: 0.85rem;
-        color: var(--accent-blue);
-        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
-        margin-bottom: 2rem;
-        animation: slideDown 0.8s ease-out;
-    }
-
-    .hero-headline {
-        font-size: 3.5rem;
-        font-weight: 700;
-        letter-spacing: -0.02em;
-        line-height: 1.1;
-        margin-bottom: 1rem;
-        background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        animation: fadeIn 1s ease-out 0.2s backwards;
-    }
-
-    .hero-sub {
-        font-size: 1.125rem;
-        color: var(--text-muted);
-        max-width: 600px;
-        margin: 0 auto 4rem;
-        font-weight: 400;
-        animation: fadeIn 1s ease-out 0.4s backwards;
-    }
-
-    /* Cards Grid */
-    .cards-wrapper {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-        gap: 2rem;
-        padding: 1rem;
-    }
-
-    .feature-card {
-        background: var(--card-bg);
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
-        border: var(--glass-border);
-        border-radius: 24px;
-        padding: 3rem 2rem;
-        text-decoration: none;
-        color: inherit;
         display: flex;
         flex-direction: column;
         align-items: center;
-        transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
-        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02);
+    }
+
+    /* Tagline */
+    .hero-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: rgba(255, 255, 255, 0.12);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        border-radius: 99px;
+        padding: 0.25rem 0.9rem;
+        font-size: 0.72rem;
+        font-weight: 600;
+        color: rgba(255, 255, 255, 0.9);
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+        margin-bottom: 0.7rem;
+
+    }
+
+    /* Headline */
+    .hero-h1 {
+        font-size: clamp(1.6rem, 5vw, 3rem);
+        font-weight: 800;
+        line-height: 1.12;
+        letter-spacing: -0.03em;
+        color: var(--white);
+        margin: 0 0 0.25rem;
+        text-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    .hero-h1 .gold {
+        color: #e8c854;
+    }
+
+    /* "Choose Your Plan" label */
+    .choose-label {
+        font-size: 1rem;
+        font-weight: 700;
+        color: var(--gold);
+        letter-spacing: 2.5px;
+        text-transform: uppercase;
+        margin-bottom: 0.4rem;
+    }
+
+    /* ═══ CARDS ON THE SLIDER ═══ */
+    .hero-cards {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.25rem;
+        width: 100%;
+        max-width: 960px;
+    }
+
+    .h-card {
+        background: rgba(255, 255, 255, 0.10);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        border-radius: 18px;
+        padding: 1.25rem 1.25rem 1.15rem;
+        text-decoration: none;
+        color: var(--white);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
         position: relative;
         overflow: hidden;
-        animation: floatUp 0.8s ease-out backwards;
     }
 
-    .feature-card:nth-child(1) {
-        animation-delay: 0.6s;
+    .h-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
     }
 
-    .feature-card:nth-child(2) {
-        animation-delay: 0.7s;
+    .h-card.hc-savings::before {
+        background: #3b82f6;
     }
 
-    .feature-card:nth-child(3) {
-        animation-delay: 0.8s;
+    .h-card.hc-invest::before {
+        background: #14b8a6;
     }
 
-    .feature-card:hover {
-        transform: translateY(-12px) scale(1.02);
-        box-shadow: var(--shadow-elevated);
-        background: white;
+    .h-card.hc-land::before {
+        background: var(--gold);
     }
 
-    .icon-sphere {
-        width: 80px;
-        height: 80px;
-        border-radius: 50%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 1.75rem;
-        margin-bottom: 2rem;
-        transition: transform 0.4s ease;
-        background: linear-gradient(135deg, #f8fafc, #e2e8f0);
+    .h-card:hover {
+        background: rgba(255, 255, 255, 0.18);
+        transform: translateY(-6px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
     }
 
-    .feature-card:hover .icon-sphere {
-        transform: scale(1.1) rotate(5deg);
+    .h-card-img {
+        width: 68px;
+        height: 68px;
+        border-radius: 16px;
+        object-fit: contain;
+        margin-bottom: 0.7rem;
+        background: rgba(255, 255, 255, 0.15);
+        padding: 6px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
     }
 
-    /* Card Specific Colors */
-    .card-savings .icon-sphere {
-        color: var(--accent-blue);
-        background: #eff6ff;
-    }
-
-    .card-invest .icon-sphere {
-        color: var(--accent-teal);
-        background: #f0fdfa;
-    }
-
-    .card-fd .icon-sphere {
-        color: var(--accent-purple);
-        background: #f5f3ff;
-    }
-
-    .card-title {
-        font-size: 1.5rem;
+    .h-card-title {
+        font-size: 1.2rem;
         font-weight: 700;
-        margin-bottom: 0.75rem;
+        margin-bottom: 0.35rem;
     }
 
-    .card-desc {
-        color: var(--text-muted);
-        font-size: 0.95rem;
-        margin-bottom: 2rem;
+    .h-card-desc {
+        font-size: 0.9rem;
+        color: rgba(255, 255, 255, 0.65);
         line-height: 1.5;
+        margin-bottom: 0.8rem;
         flex-grow: 1;
     }
 
-    .action-link {
-        font-weight: 600;
+    .h-card-cta {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
         font-size: 0.9rem;
+        font-weight: 600;
+        padding: 0.6rem 1.25rem;
+        border-radius: 99px;
+        transition: all 0.25s;
+        margin-top: auto;
+    }
+
+    .hc-savings .h-card-cta {
+        background: rgba(59, 130, 246, 0.2);
+        color: #93c5fd;
+        border: 1px solid rgba(59, 130, 246, 0.4);
+    }
+
+    .hc-invest .h-card-cta {
+        background: rgba(20, 184, 166, 0.2);
+        color: #5eead4;
+        border: 1px solid rgba(20, 184, 166, 0.4);
+    }
+
+    .hc-land .h-card-cta {
+        background: rgba(201, 162, 39, 0.2);
+        color: #e8c854;
+        border: 1px solid rgba(201, 162, 39, 0.4);
+    }
+
+    .h-card:hover .h-card-cta {
+        gap: 0.6rem;
+    }
+
+    /* Pagination dots */
+    .bg-slider .swiper-pagination {
+        bottom: 14px !important;
+    }
+
+    .bg-slider .swiper-pagination-bullet {
+        width: 8px;
+        height: 8px;
+        background: rgba(255, 255, 255, 0.45);
+        opacity: 1;
+        transition: all 0.3s;
+    }
+
+    .bg-slider .swiper-pagination-bullet-active {
+        background: var(--gold);
+        width: 24px;
+        border-radius: 5px;
+    }
+
+    /* ═══ GROUP COMPANIES MARQUEE ═══ */
+    .group-strip {
+        background: transparent;
+        padding: 0.4rem 0 0.15rem;
+        border-top: none;
+        overflow: hidden;
+        position: relative;
+        width: 100%;
+        max-width: 860px;
+        margin-top: 1.25rem;
+    }
+
+    .group-strip-label {
+        text-align: center;
+        font-size: 0.68rem;
+        font-weight: 700;
+        color: rgba(255, 255, 255, 0.6);
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-bottom: 0.4rem;
+    }
+
+    .marquee-track {
+        display: flex;
+        gap: 3rem;
+        animation: marqueeScroll 18s linear infinite;
+        width: max-content;
+    }
+
+    .marquee-item {
         display: flex;
         align-items: center;
-        gap: 0.5rem;
-        transition: gap 0.3s ease;
+        gap: 0.6rem;
+        flex-shrink: 0;
+        padding: 0.4rem 1rem;
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 99px;
     }
 
-    .card-savings .action-link {
-        color: var(--accent-blue);
+    .marquee-item img {
+        height: 28px;
+        object-fit: contain;
     }
 
-    .card-invest .action-link {
-        color: var(--accent-teal);
+    .marquee-item span {
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: rgba(255, 255, 255, 0.85);
+        white-space: nowrap;
     }
 
-    .card-fd .action-link {
-        color: var(--accent-purple);
-    }
-
-    .feature-card:hover .action-link {
-        gap: 0.75rem;
-    }
-
-    /* Animations */
-    @keyframes slideDown {
-        from {
-            opacity: 0;
-            transform: translateY(-20px);
+    @keyframes marqueeScroll {
+        0% {
+            transform: translateX(0);
         }
 
-        to {
-            opacity: 1;
-            transform: translateY(0);
+        100% {
+            transform: translateX(-50%);
         }
     }
 
-    @keyframes fadeIn {
-        from {
-            opacity: 0;
-        }
+    /* ═══ RESPONSIVE ═══ */
 
-        to {
-            opacity: 1;
-        }
-    }
-
-    @keyframes floatUp {
-        from {
-            opacity: 0;
-            transform: translateY(40px);
-        }
-
-        to {
-            opacity: 1;
-            transform: translateY(0);
+    /* --- Large desktop (1024px+) --- */
+    @media (min-width: 1025px) {
+        .hero-full {
+            height: calc(100vh - 70px);
         }
     }
 
-    @media (max-width: 1024px) {
-        .hero-headline {
-            font-size: 2rem;
+    /* --- Tablet (768px - 1024px) --- */
+    @media (max-width: 1024px) and (min-width: 769px) {
+        .hero-full {
+            height: calc(100vh - 70px);
         }
 
-        .hero-sub {
-            font-size: 1rem !important;
-            padding: 0 1rem;
+        .hero-foreground {
+            max-width: 900px;
         }
 
-        .cards-wrapper {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 4px;
-            padding: 0;
-            margin-top: 1rem;
+        .hero-cards {
+            max-width: 800px;
+            gap: 1rem;
         }
 
-        .cards-wrapper::-webkit-scrollbar {
+        .h-card {
+            padding: 1rem;
+        }
+
+        .h-card-img {
+            width: 48px;
+            height: 48px;
+        }
+
+        .h-card-title {
+            font-size: 1.05rem;
+        }
+
+        .h-card-desc {
+            font-size: 0.8rem;
+            margin-bottom: 0.6rem;
+        }
+
+        .h-card-cta {
+            font-size: 0.8rem;
+            padding: 0.45rem 0.85rem;
+        }
+
+        .group-strip {
+            max-width: 720px;
+        }
+    }
+
+    /* --- Mobile (up to 768px) --- */
+    @media (max-width: 768px) {
+        .hero-full {
+            height: calc(100vh - 70px);
+            padding-top: 0;
+            padding-bottom: 0;
+        }
+
+        .hero-foreground {
+            padding: 0.25rem 0.75rem 0.5rem;
+        }
+
+        .hero-tag {
+            font-size: 0.58rem;
+            padding: 0.2rem 0.65rem;
+            margin-bottom: 0.5rem;
+            gap: 0.35rem;
+        }
+
+        .hero-h1 {
+            font-size: clamp(1.3rem, 6vw, 1.7rem);
+            margin-bottom: 0.2rem;
+        }
+
+        .choose-label {
+            font-size: 0.75rem;
+            margin-bottom: 0.35rem;
+        }
+
+        .hero-cards {
+            grid-template-columns: 1fr;
+            max-width: 100%;
+            gap: 0.5rem;
+            width: 100%;
+        }
+
+        .h-card {
+            padding: 0.65rem 0.75rem;
+            flex-direction: row;
+            text-align: left;
+            gap: 0.65rem;
+            border-radius: 14px;
+        }
+
+        .h-card::before {
+            height: 0;
+            width: 4px;
+            height: 100%;
+            top: 0;
+            left: 0;
+            right: auto;
+            bottom: 0;
+            border-radius: 14px 0 0 14px;
+        }
+
+        .h-card-img {
+            width: 38px;
+            height: 38px;
+            margin-bottom: 0;
+            flex-shrink: 0;
+            border-radius: 10px;
+        }
+
+        .h-card-desc {
             display: none;
         }
 
-        .feature-card {
-            min-width: 0;
-            margin: 0;
-            padding: 0.75rem 0;
-            height: auto;
-            justify-content: center;
-            border-radius: 8px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
+        .h-card-title {
+            margin-bottom: 0;
+            font-size: 0.88rem;
         }
 
-        .icon-sphere {
-            width: clamp(24px, 8vw, 32px);
-            height: clamp(24px, 8vw, 32px);
-            font-size: clamp(0.8rem, 3vw, 1rem);
-            margin-bottom: 0.25rem;
+        .h-card-cta {
+            margin-top: 0;
+            margin-left: auto;
+            padding: 0.3rem 0.65rem;
+            font-size: 0.68rem;
             flex-shrink: 0;
         }
 
-        .card-title {
-            font-size: 11px !important;
-            /* Force small size to fit 'Investments' */
-            font-weight: 700;
-            margin-bottom: 0;
-            line-height: 1.1;
-            text-align: center;
-            width: 100%;
-            white-space: nowrap !important;
-            overflow: visible;
-            letter-spacing: -0.02em;
-            padding: 0;
+        .group-strip {
+            max-width: 100%;
+            margin-top: 0.75rem;
         }
 
-        .card-desc {
-            display: none !important;
+        .group-strip-label {
+            font-size: 0.55rem;
+            margin-bottom: 0.3rem;
         }
 
-        .action-link {
-            display: flex;
-            font-size: 9px !important;
-            gap: 0.1rem;
-            justify-content: center;
-            margin-top: 0.25rem;
-            padding-bottom: 0;
-            white-space: nowrap;
+        .marquee-item {
+            padding: 0.25rem 0.6rem;
+        }
+
+        .marquee-item img {
+            height: 20px;
+        }
+
+        .marquee-item span {
+            font-size: 0.65rem;
+        }
+
+        .marquee-track {
+            gap: 1.5rem;
+        }
+
+        .bg-slider .swiper-pagination {
+            bottom: 6px !important;
+        }
+
+        .bg-slider .swiper-pagination-bullet {
+            width: 6px;
+            height: 6px;
+        }
+
+        .bg-slider .swiper-pagination-bullet-active {
+            width: 18px;
+        }
+    }
+
+    /* --- Small phones (up to 380px) --- */
+    @media (max-width: 380px) {
+        .hero-tag {
+            font-size: 0.5rem;
+            padding: 0.18rem 0.5rem;
+        }
+
+        .hero-h1 {
+            font-size: 1.2rem;
+        }
+
+        .h-card-img {
+            width: 32px;
+            height: 32px;
+        }
+
+        .h-card-title {
+            font-size: 0.82rem;
+        }
+
+        .h-card-cta {
+            font-size: 0.6rem;
+            padding: 0.25rem 0.5rem;
         }
     }
 </style>
 {% endblock %}
 
 {% block content %}
-<div class="modern-hero">
-    <div class="hero-content">
-        <h1 class="hero-headline"
-            style="font-size: 2.5rem; line-height: 1.2; color: #D4AF37; -webkit-text-fill-color: #D4AF37; background: none;">
-            Your goals are our priority.<br>Your
-            growth is our commitment.</h1>
-        <p class="hero-sub"
-            style="font-size: 1.15rem; max-width: 700px; margin-left: auto; margin-right: auto; line-height: 1.6;">At
-            Kapil Group, we believe financial planning is not just about money — it’s about your future, your security,
-            and your peace of mind.</p>
 
-        <div class="cards-wrapper">
-            <!-- Savings Card -->
-            <a href="/savings-selection" class="feature-card card-savings">
-                <div class="icon-sphere"><i class="fas fa-wallet"></i></div>
-                <h2 class="card-title">Savings</h2>
-                <p class="card-desc">Flexible monthly and yearly plans designed to build your safety net securely.</p>
-                <div class="action-link">Start Saving <i class="fas fa-arrow-right"></i></div>
-            </a>
+<!-- ═══════════════════════════════════════════
+     HERO — SLIDER + OVERLAY CONTENT + CARDS
+═══════════════════════════════════════════ -->
+<section class="hero-full">
 
-            <!-- Investment Card -->
-            <a href="/investment-selection" class="feature-card card-invest">
-                <div class="icon-sphere"><i class="fas fa-chart-pie"></i></div>
-                <h2 class="card-title">Investments</h2>
-                <p class="card-desc">Maximize returns with real estate rentals and one-time growth opportunities.</p>
-                <div class="action-link">Explore Growth <i class="fas fa-arrow-right"></i></div>
-            </a>
-
-            <!-- Deposits Card (Static) -->
-            <div class="feature-card card-fd" style="cursor: default;">
-                <div class="icon-sphere"><i class="fas fa-university"></i></div>
-                <h2 class="card-title">Deposits</h2>
-                <p class="card-desc">Secure your capital with guaranteed returns through trusted instruments.</p>
-                <div class="action-link" style="opacity: 0.5;">Coming Soon</div>
+    <!-- BG Image Slider -->
+    <div class="swiper bg-slider">
+        <div class="swiper-wrapper">
+            <div class="swiper-slide">
+                <div class="bg-slide"
+                    style="background-image:url('https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1600&q=85');">
+                </div>
+            </div>
+            <div class="swiper-slide">
+                <div class="bg-slide"
+                    style="background-image:url('https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=1600&q=85');">
+                </div>
+            </div>
+            <div class="swiper-slide">
+                <div class="bg-slide"
+                    style="background-image:url('https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=1600&q=85');">
+                </div>
+            </div>
+            <div class="swiper-slide">
+                <div class="bg-slide"
+                    style="background-image:url('https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=1600&q=85');">
+                </div>
+            </div>
+            <div class="swiper-slide">
+                <div class="bg-slide"
+                    style="background-image:url('https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=1600&q=85');">
+                </div>
+            </div>
+            <div class="swiper-slide">
+                <div class="bg-slide"
+                    style="background-image:url('https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=1600&q=85');">
+                </div>
             </div>
         </div>
+        <div class="swiper-pagination"></div>
     </div>
-</div>
+
+    <!-- Foreground Content ON the slider -->
+    <div class="hero-foreground">
+
+        <div class="hero-tag">
+            <span class="dot"></span>
+            Your Wealth is Our Responsibility
+        </div>
+
+        <h1 class="hero-h1">
+            Secure Your Financial<br>Future with <span class="gold">Truecare</span>
+        </h1>
+
+        <div class="choose-label">CHOOSE YOUR PLAN</div>
+
+        <!-- 3 Cards directly ON the slider -->
+        <div class="hero-cards">
+
+            <a href="/savings-selection" class="h-card hc-savings">
+                <img src="/static/images/savings_clean.png" alt="Savings" class="h-card-img">
+                <div>
+                    <div class="h-card-title">Savings</div>
+                    <p class="h-card-desc">Flexible monthly &amp; yearly savings plans for your family.</p>
+                </div>
+                <span class="h-card-cta">View Plans <i class="fas fa-arrow-right"></i></span>
+            </a>
+
+            <a href="/investment-selection" class="h-card hc-invest">
+                <img src="/static/images/investment_clean.png" alt="Investment" class="h-card-img">
+                <div>
+                    <div class="h-card-title">Investment</div>
+                    <p class="h-card-desc">Maximize returns through real estate &amp; high-growth options.</p>
+                </div>
+                <span class="h-card-cta">Explore Growth <i class="fas fa-arrow-right"></i></span>
+            </a>
+
+            <a href="/fd-selection" class="h-card hc-land">
+                <img src="/static/images/land_clean.png" alt="Land Advance" class="h-card-img">
+                <div>
+                    <div class="h-card-title">Land Advance</div>
+                    <p class="h-card-desc">Secure prime land assets with trusted financing options.</p>
+                </div>
+                <span class="h-card-cta">Explore Land <i class="fas fa-arrow-right"></i></span>
+            </a>
+
+        </div>
+
+        <!-- Kapil Group Companies - directly after cards -->
+        <div class="group-strip">
+            <div class="group-strip-label">Kapil Group of Companies</div>
+            <div class="marquee-track">
+                <div class="marquee-item">
+                    <img src="/static/images/kapil_group_logo.png" alt="Kapil Group">
+                    <span>Kapil Group</span>
+                </div>
+                <div class="marquee-item">
+                    <img src="/static/images/kapil_logo.png" alt="Kapil Chits">
+                    <span>Kapil Chits</span>
+                </div>
+                <div class="marquee-item">
+                    <img src="/static/images/kapil_properties_logo.png" alt="Kapil Properties">
+                    <span>Kapil Properties</span>
+                </div>
+                <div class="marquee-item">
+                    <img src="/static/images/kapil_group_logo.png" alt="Kapil Health Club">
+                    <span>Kapil Health Club</span>
+                </div>
+                <div class="marquee-item">
+                    <img src="/static/images/kapil_group_logo.png" alt="KMS Insurance">
+                    <span>KMS Insurance</span>
+                </div>
+                <!-- Duplicate for seamless loop -->
+                <div class="marquee-item">
+                    <img src="/static/images/kapil_group_logo.png" alt="Kapil Group">
+                    <span>Kapil Group</span>
+                </div>
+                <div class="marquee-item">
+                    <img src="/static/images/kapil_logo.png" alt="Kapil Chits">
+                    <span>Kapil Chits</span>
+                </div>
+                <div class="marquee-item">
+                    <img src="/static/images/kapil_properties_logo.png" alt="Kapil Properties">
+                    <span>Kapil Properties</span>
+                </div>
+                <div class="marquee-item">
+                    <img src="/static/images/kapil_group_logo.png" alt="Kapil Health Club">
+                    <span>Kapil Health Club</span>
+                </div>
+                <div class="marquee-item">
+                    <img src="/static/images/kapil_group_logo.png" alt="KMS Insurance">
+                    <span>KMS Insurance</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script>
+    new Swiper('.bg-slider', {
+        loop: true,
+        autoplay: { delay: 1250, disableOnInteraction: false },
+        speed: 1200,
+        effect: 'fade',
+        fadeEffect: { crossFade: true },
+        pagination: { el: '.swiper-pagination', clickable: true },
+    });
+</script>
 {% endblock %}

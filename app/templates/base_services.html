@@ -18,8 +18,8 @@
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-    <!-- Styles -->
-    <link rel="stylesheet" href="/static/css/style.css?v=6.6">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/static/css/style.css?v=2.1">
 
     {% block extra_css %}{% endblock %}
 </head>
@@ -97,7 +97,7 @@
                         <li>
                             <a href="tel:+918333879899" title="Call Us"
                                 style="display: flex; align-items: center; justify-content: center; width: 3.5rem; height: 3.5rem; background: #ffffff; border-radius: 50%; transition: all 0.3s ease; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
-                                <i class="fas fa-phone-alt" style="color: #3b82f6; font-size: 1.5rem;"></i>
+                                <i class="fas fa-phone" style="color: #3b82f6; font-size: 1.5rem;"></i>
                             </a>
                         </li>
                         <li>
@@ -115,24 +115,11 @@
                     </ul>
                 </div>
 
-                <div class="footer-col-powered">
-                    <h4>Powered By</h4>
-                    <a href="https://crawlup.in/" target="_blank"
-                        style="display: inline-flex; align-items: center; gap: 0.75rem; background: #f97316; color: white; padding: 0.75rem 1.5rem; border-radius: 12px; text-decoration: none; transition: transform 0.2s; font-family: 'Poppins', sans-serif;">
-                        <div
-                            style="background: #0f172a; padding: 4px 6px; border-radius: 6px; display: flex; flex-direction: column; align-items: center; line-height: 1;">
-                            <span
-                                style="color: #3b82f6; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.5px;">Crawl</span>
-                            <span
-                                style="color: #f97316; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.5px;">UP</span>
-                        </div>
-                        <span style="font-weight: 600; font-size: 1.1rem; letter-spacing: 0.5px;">CrawlUP</span>
-                    </a>
-                </div>
+
             </div>
 
             <div class="footer-bottom">
-                <p>&copy; 2026 CrawlUpTrueCare Financial Advisor. All rights reserved.</p>
+                <p style="margin-bottom: 0.5rem;">© 2026 CrawlUpTrueCare Financial Advisor. All rights reserved.</p>
             </div>
         </div>
     </footer>
@@ -213,7 +200,121 @@
     </div>
 
     <!-- Global Floating Advisor Button -->
-    <a href="/contact" class="floating-advisor-btn glass-effect pulsate">Speak to Advisor</a>
+    <button onclick="openAdvisorModal()" class="floating-advisor-btn glass-effect pulsate"
+        style="border:none; cursor:pointer;">Speak to Advisor</button>
+
+    <!-- Speak to Advisor Modal -->
+    <div id="advisorModal"
+        style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.55); z-index:10000; align-items:center; justify-content:center; padding:1rem;"
+        onclick="if(event.target===this)closeAdvisorModal()">
+        <div
+            style="background:#fff; border-radius:24px; padding:2rem; max-width:380px; width:100%; box-shadow:0 25px 60px rgba(0,0,0,0.3); position:relative; max-height:92vh; overflow-y:auto;">
+            <button onclick="closeAdvisorModal()"
+                style="position:absolute;top:1rem;right:1rem;background:none;border:none;font-size:1.5rem;cursor:pointer;color:#64748b;line-height:1;">×</button>
+
+            <!-- Header -->
+            <div style="text-align:center; margin-bottom:1.25rem;">
+                <img src="/static/images/kapil_logo.png" alt="Kapil"
+                    style="height:44px; object-fit:contain; margin-bottom:0.6rem;">
+                <h3 style="margin:0 0 0.25rem; font-size:1.15rem; font-weight:700; color:#1e293b;">Connect on WhatsApp
+                </h3>
+                <p style="margin:0; font-size:0.8rem; color:#64748b;">Get instant guidance from our advisor</p>
+            </div>
+
+            <!-- Form -->
+            <form id="advisorWhatsappForm">
+                <div style="margin-bottom:0.7rem;">
+                    <label
+                        style="display:block; font-size:0.82rem; font-weight:600; color:#475569; margin-bottom:0.3rem;"><i
+                            class="fas fa-user"></i> Your Name *</label>
+                    <input type="text" id="advUserName" placeholder="Enter your name" required
+                        style="width:100%; padding:0.65rem 1rem; border:1.5px solid #e2e8f0; border-radius:10px; font-size:0.9rem; outline:none; box-sizing:border-box; font-family:inherit;">
+                </div>
+                <div style="margin-bottom:0.7rem;">
+                    <label
+                        style="display:block; font-size:0.82rem; font-weight:600; color:#475569; margin-bottom:0.3rem;"><i
+                            class="fas fa-phone"></i> Mobile Number *</label>
+                    <input type="tel" id="advUserMobile" placeholder="10-digit mobile number" pattern="[6-9][0-9]{9}"
+                        required
+                        style="width:100%; padding:0.65rem 1rem; border:1.5px solid #e2e8f0; border-radius:10px; font-size:0.9rem; outline:none; box-sizing:border-box; font-family:inherit;">
+                </div>
+                <div style="margin-bottom:1rem;">
+                    <label
+                        style="display:block; font-size:0.82rem; font-weight:600; color:#475569; margin-bottom:0.3rem;"><i
+                            class="fas fa-info-circle"></i> I'm interested in</label>
+                    <select id="advService"
+                        style="width:100%; padding:0.65rem 1rem; border:1.5px solid #e2e8f0; border-radius:10px; font-size:0.9rem; outline:none; box-sizing:border-box; font-family:inherit; color:#1e293b;">
+                        <option value="General Enquiry">General Enquiry</option>
+                        <option value="Savings Plans">Savings Plans</option>
+                        <option value="Chit Funds">Chit Funds</option>
+                        <option value="Investment / Properties">Investment / Properties</option>
+                        <option value="Insurance">Insurance</option>
+                        <option value="Land Advance">Land Advance</option>
+                    </select>
+                </div>
+                <button type="submit"
+                    style="width:100%; background:linear-gradient(135deg,#25d366,#128c7e); color:white; border:none; border-radius:12px; padding:0.85rem; font-size:1rem; font-weight:700; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:0.5rem;">
+                    <i class="fab fa-whatsapp" style="font-size:1.2rem;"></i> Chat on WhatsApp
+                </button>
+            </form>
+
+            <!-- Divider -->
+            <div style="display:flex; align-items:center; gap:0.75rem; margin:1rem 0;">
+                <div style="flex:1; height:1px; background:#e2e8f0;"></div>
+                <span style="font-size:0.75rem; color:#94a3b8; white-space:nowrap;">or get in touch directly</span>
+                <div style="flex:1; height:1px; background:#e2e8f0;"></div>
+            </div>
+
+            <!-- Quick Contact Icons -->
+            <div style="display:flex; gap:0.75rem; justify-content:center;">
+                <a href="https://wa.me/918333879899" target="_blank"
+                    style="flex:1; display:flex; flex-direction:column; align-items:center; gap:0.4rem; padding:0.75rem 0.5rem; background:#f0fdf4; border:1.5px solid #bbf7d0; border-radius:14px; text-decoration:none; transition:all 0.2s; color:#15803d;"
+                    onmouseover="this.style.background='#dcfce7'" onmouseout="this.style.background='#f0fdf4'">
+                    <i class="fab fa-whatsapp" style="font-size:1.5rem;"></i>
+                    <span style="font-size:0.7rem; font-weight:600;">WhatsApp</span>
+                </a>
+                <a href="tel:+918333879899"
+                    style="flex:1; display:flex; flex-direction:column; align-items:center; gap:0.4rem; padding:0.75rem 0.5rem; background:#eff6ff; border:1.5px solid #bfdbfe; border-radius:14px; text-decoration:none; transition:all 0.2s; color:#1d4ed8;"
+                    onmouseover="this.style.background='#dbeafe'" onmouseout="this.style.background='#eff6ff'">
+                    <i class="fas fa-phone" style="font-size:1.4rem;"></i>
+                    <span style="font-size:0.7rem; font-weight:600;">Call Us</span>
+                </a>
+                <a href="mailto:pawanjarugumallipk@gmail.com"
+                    style="flex:1; display:flex; flex-direction:column; align-items:center; gap:0.4rem; padding:0.75rem 0.5rem; background:#fef3c7; border:1.5px solid #fde68a; border-radius:14px; text-decoration:none; transition:all 0.2s; color:#b45309;"
+                    onmouseover="this.style.background='#fde68a'" onmouseout="this.style.background='#fef3c7'">
+                    <i class="fas fa-envelope" style="font-size:1.4rem;"></i>
+                    <span style="font-size:0.7rem; font-weight:600;">Email</span>
+                </a>
+            </div>
+
+            <p style="text-align:center; font-size:0.72rem; color:#94a3b8; margin:0.85rem 0 0;"><i
+                    class="fas fa-shield-alt"></i> Instant response • 100% Secure</p>
+        </div>
+    </div>
+
+    <script>
+        function openAdvisorModal() {
+            document.getElementById('advisorModal').style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+        function closeAdvisorModal() {
+            document.getElementById('advisorModal').style.display = 'none';
+            document.body.style.overflow = '';
+        }
+        document.addEventListener('DOMContentLoaded', function () {
+            const f = document.getElementById('advisorWhatsappForm');
+            if (f) f.addEventListener('submit', function (e) {
+                e.preventDefault();
+                const name = document.getElementById('advUserName').value.trim();
+                const mobile = document.getElementById('advUserMobile').value.trim();
+                const service = document.getElementById('advService').value;
+                if (!name || !mobile) { alert('Please enter your name and mobile number'); return; }
+                const message = `🙏 *ADVISOR ENQUIRY — Truecare Financial*\n\n📛 Name: ${name}\n📱 Phone: ${mobile}\n📋 Interested in: ${service}\n\nPlease contact me. Thank you! 🙏`;
+                window.open('https://wa.me/918333879899?text=' + encodeURIComponent(message), '_blank');
+                closeAdvisorModal();
+            });
+        });
+    </script>
 
     <!-- Scripts -->
     <script src="/static/js/main.js"></script>
@@ -248,6 +349,81 @@
             }, 6000);
         });
     </script>
+    <!-- Static Down Arrow (Kept as requested earlier, just floating) -->
+    <div
+        style="position: fixed; bottom: 4rem; left: 50%; transform: translateX(-50%); z-index: 40; pointer-events: none; animation: bounce 2s infinite; display: flex; align-items: center; justify-content: center;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+            class="lucide lucide-chevron-down text-secondary/60" aria-hidden="true"
+            style="color: #64748b; background: rgba(15,23,42,0.5); border-radius: 50%; padding: 4px; backdrop-filter: blur(4px);">
+            <path d="m6 9 6 6 6-6"></path>
+        </svg>
+    </div>
+    <style>
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translate(-50%, -25%);
+            }
+
+            50% {
+                transform: translate(-50%, 0);
+            }
+        }
+
+        /* Offset floating elements to sit above the new PoweredBy bar */
+        .floating-advisor-btn {
+            bottom: calc(30px + 40px) !important;
+            /* 40px is bar height */
+        }
+
+        @media (max-width: 768px) {
+            .floating-advisor-btn {
+                bottom: calc(15px + 40px) !important;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .floating-advisor-btn {
+                bottom: calc(10px + 32px) !important;
+                /* 32px is mobile bar height */
+            }
+        }
+    </style>
+
+    <!-- PoweredBy Exact Block -->
+    <div
+        style="position: fixed; bottom: 0; left: 0; width: 100%; z-index: 100;  -webkit-backdrop-filter: blur(12px); border-top: 1px solid rgba(255, 255, 255, 0.1); box-shadow: 0 -4px 20px -10px rgba(0,0,0,0.5);">
+        <div style="display: flex; align-items: center; justify-content: center; gap: 0.75rem;">
+            <span style="font-size: 0.75rem; color: #9ca3af; font-weight: 500;">Designed &amp; Developed by</span>
+            <span> <a href="https://crawlup.in" target="_blank"
+                    style="display: inline-flex; align-items: center; text-decoration: none; font-family: sans-serif; font-weight: 700; font-size: 1.125rem; border-radius: 0.5rem; transition: background-color 0.3s;">
+                    <span style="color: #3b82f6;">Crawl</span><span style="color: #f97316;">UP</span>
+                </a>
+
+            </span>
+        </div>
+        <style>
+            @media (max-width: 768px) {
+                div[style*="height: 40px"] {
+                    height: 32px !important;
+                }
+
+                div[style*="padding: 0.375rem"] {
+                    padding: 0.375rem 1rem !important;
+                }
+
+                span[style*="font-size: 0.75rem"] {
+                    font-size: 10px !important;
+                }
+
+                img[alt="Crawlup Logo"] {
+                    height: 1.25rem !important;
+                }
+            }
+        </style>
+    </div>
 </body>
 
 </html>
